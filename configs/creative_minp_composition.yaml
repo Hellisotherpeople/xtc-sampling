@@ -1,0 +1,106 @@
+name: creative_minp_composition
+description: >
+  Min-p × XTC composition study. Min-p is widely adopted in llama.cpp/HF ecosystems
+  and is the most natural comparison point reviewers will ask about. Tests whether
+  XTC provides additive diversity gains on top of min-p, which already does adaptive
+  tail truncation. If XTC is truly a distinct head intervention, it should compose
+  with min-p just as it does with top-p and repetition penalty.
+api_base: http://127.0.0.1:5005
+api_mode: llama_server
+model_name: gemma-3-27b-it-abliterated-v2.q4_k_m.gguf
+prompt_suite: ../prompt_suites/creative_eval_v2.yaml
+samples_per_prompt: 5
+seed_start: 90000
+prompt_seed_stride: 1000
+load_args:
+  gpu_layers: 63
+  ctx_size: 8192
+  threads: 0
+  threads_batch: 0
+  batch_size: 256
+  cache_type: q4_0
+generation_defaults:
+  max_tokens: 160
+  temperature: 1.0
+  top_p: 1.0
+  top_k: 0
+  min_p: 0.0
+  typical_p: 1.0
+  repetition_penalty: 1.0
+  stream: false
+  enable_thinking: false
+semantic:
+  enabled: true
+  batch_size: 16
+  cluster_similarity_threshold: 0.85
+analysis:
+  baseline_condition: baseline
+  significance_metrics:
+    - distinct_2
+    - self_bleu_4
+    - embedding_pairwise_cosine_distance
+    - semantic_cluster_entropy
+    - repeat_trigram_rate
+  bootstrap_trials: 2000
+  permutation_trials: 5000
+  frontiers:
+    - name: semantic_diversity_vs_repetition
+      x_metric: embedding_pairwise_cosine_distance
+      x_goal: higher
+      y_metric: repeat_trigram_rate
+      y_goal: lower
+    - name: lexical_diversity_vs_self_bleu
+      x_metric: distinct_2
+      x_goal: higher
+      y_metric: self_bleu_4
+      y_goal: lower
+conditions:
+  # Pure baseline
+  - name: baseline
+    params:
+      xtc_probability: 0.0
+      xtc_threshold: 0.1
+  # XTC alone (medium)
+  - name: xtc_medium
+    params:
+      xtc_probability: 0.5
+      xtc_threshold: 0.1
+  # Min-p alone (conservative)
+  - name: minp_005
+    params:
+      xtc_probability: 0.0
+      xtc_threshold: 0.1
+      min_p: 0.05
+  # Min-p alone (aggressive)
+  - name: minp_010
+    params:
+      xtc_probability: 0.0
+      xtc_threshold: 0.1
+      min_p: 0.10
+  # Min-p + XTC compositions
+  - name: minp_005_xtc_medium
+    params:
+      xtc_probability: 0.5
+      xtc_threshold: 0.1
+      min_p: 0.05
+  - name: minp_010_xtc_medium
+    params:
+      xtc_probability: 0.5
+      xtc_threshold: 0.1
+      min_p: 0.10
+  # Min-p + XTC strong
+  - name: minp_005_xtc_strong
+    params:
+      xtc_probability: 1.0
+      xtc_threshold: 0.1
+      min_p: 0.05
+  - name: minp_010_xtc_strong
+    params:
+      xtc_probability: 1.0
+      xtc_threshold: 0.1
+      min_p: 0.10
+diagnostics:
+  first_token_xtc: true
+  trace_tokens: 16
+  trace_samples_per_prompt: 1
+  top_logits: 64

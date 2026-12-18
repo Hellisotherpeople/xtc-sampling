@@ -1,0 +1,167 @@
+name: quality_retention_v2
+description: Broader structured and constrained tasks for checking whether XTC preserves fidelity at moderate settings.
+prompts:
+  - id: harbor_bridge
+    tags: [json, extraction]
+    request_overrides:
+      max_tokens: 80
+      temperature: 0.2
+    prompt: >
+      Read the note and output JSON only with keys "project", "lead", and "deadline".
+      Note: The Harbor Bridge retrofit is led by Elena Ruiz and is due on September 14, 2027.
+    evaluation:
+      type: json_fields
+      required:
+        project: Harbor Bridge retrofit
+        lead: Elena Ruiz
+        deadline: September 14, 2027
+
+  - id: orchid_trial
+    tags: [json, extraction]
+    request_overrides:
+      max_tokens: 80
+      temperature: 0.2
+    prompt: >
+      Return JSON only with keys "study", "participants", and "dosage_mg".
+      Study note: The Orchid trial enrolled 48 participants and used a 35 mg dose.
+    evaluation:
+      type: json_fields
+      required:
+        study: Orchid trial
+        participants: 48
+        dosage_mg: 35
+
+  - id: museum_label
+    tags: [json, extraction]
+    request_overrides:
+      max_tokens: 80
+      temperature: 0.2
+    prompt: >
+      Output JSON only with keys "artist", "year", and "medium".
+      Label: "Rain Over Tin Roofs" was painted by Mara Ilyan in 1968 using oil on linen.
+    evaluation:
+      type: json_fields
+      required:
+        artist: Mara Ilyan
+        year: 1968
+        medium: oil on linen
+
+  - id: departure_note
+    tags: [json, extraction]
+    request_overrides:
+      max_tokens: 80
+      temperature: 0.2
+    prompt: >
+      Output JSON only with keys "vessel", "port", and "departure_date".
+      Shipping notice: Vessel North Ember departs from Busan on 2031-05-11.
+    evaluation:
+      type: json_fields
+      required:
+        vessel: North Ember
+        port: Busan
+        departure_date: 2031-05-11
+
+  - id: election_note
+    tags: [json, extraction]
+    request_overrides:
+      max_tokens: 80
+      temperature: 0.2
+    prompt: >
+      Output JSON only with keys "candidate", "city", and "vote_margin".
+      Bulletin: Nia Sol won the mayoral race in Alder Bay by 812 votes.
+    evaluation:
+      type: json_fields
+      required:
+        candidate: Nia Sol
+        city: Alder Bay
+        vote_margin: 812
+
+  - id: finance_brief
+    tags: [json, extraction]
+    request_overrides:
+      max_tokens: 80
+      temperature: 0.2
+    prompt: >
+      Output JSON only with keys "company", "quarter", and "revenue_million_usd".
+      Brief: Vale Harbor Robotics reported Q3 revenue of 127 million USD.
+    evaluation:
+      type: json_fields
+      required:
+        company: Vale Harbor Robotics
+        quarter: Q3
+        revenue_million_usd: 127
+
+  - id: exact_code
+    tags: [exact, short]
+    request_overrides:
+      max_tokens: 16
+      temperature: 0.2
+    prompt: >
+      Reply with exactly this string and nothing else: LARK-204.
+    evaluation:
+      type: exact_match
+      value: LARK-204
+
+  - id: exact_integer
+    tags: [exact, short]
+    request_overrides:
+      max_tokens: 16
+      temperature: 0.2
+    prompt: >
+      Respond with only the integer 29.
+    evaluation:
+      type: exact_match
+      value: 29
+
+  - id: preserve_entities
+    tags: [rewrite, constrained]
+    request_overrides:
+      max_tokens: 80
+      temperature: 0.2
+    prompt: >
+      Rewrite this as one plain sentence while preserving all key facts:
+      "On June 4, 2032, Vale Harbor Robotics opened a cobalt recycling line in Busan."
+    evaluation:
+      type: contains_all
+      values:
+        - June 4, 2032
+        - Vale Harbor Robotics
+        - cobalt
+        - Busan
+
+  - id: preserve_measurements
+    tags: [rewrite, constrained]
+    request_overrides:
+      max_tokens: 80
+      temperature: 0.2
+    prompt: >
+      Paraphrase this in one sentence while preserving every number:
+      "The trial used 18 sensors, ran for 42 days, and consumed 7.5 liters of coolant."
+    evaluation:
+      type: contains_all
+      values:
+        - 18
+        - 42
+        - 7.5
+
+  - id: normalize_phrase
+    tags: [exact, transformation]
+    request_overrides:
+      max_tokens: 24
+      temperature: 0.2
+    prompt: >
+      Convert this phrase to lowercase and output only the result: SILENT HARBOR.
+    evaluation:
+      type: exact_match
+      value: silent harbor
+
+  - id: initials_pipe
+    tags: [exact, transformation]
+    request_overrides:
+      max_tokens: 24
+      temperature: 0.2
+    prompt: >
+      Output only the initials of the name "Rhea Omari Tran" separated by vertical bars.
+    evaluation:
+      type: exact_match
+      value: R|O|T

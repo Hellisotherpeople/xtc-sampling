@@ -1,0 +1,62 @@
+name: creative_calibration_v1
+description: Calibration prompts for matching comparator baselines to XTC on open-ended generation.
+prompts:
+  - id: glass_orchard
+    tags: [description, creative]
+    prompt: >
+      Write one vivid sentence about an orchard made entirely of blown glass during high wind.
+
+  - id: weather_lawyer
+    tags: [dialogue, creative]
+    prompt: >
+      Write a brief exchange between a weather lawyer and a cloud accused of trespassing.
+
+  - id: moon_archive
+    tags: [story, premise]
+    prompt: >
+      Open a story about an archive on the moon where every document predicts a different future.
+
+  - id: impossible_delivery
+    tags: [branding, ideation]
+    prompt: >
+      Invent a company name and a two-sentence pitch for a service that delivers apologies before mistakes happen.
+
+  - id: basalt_dictionary
+    tags: [brainstorming, ideation]
+    prompt: >
+      Give six unusual uses for a dictionary carved from basalt. Avoid generic craft ideas.
+
+  - id: museum_of_hunger
+    tags: [description, style]
+    prompt: >
+      Write a museum caption for an imaginary artwork called "Portrait of a City Learning to Wait."
+
+  - id: harbor_poem
+    tags: [poetry, creative]
+    prompt: >
+      Write a compact free-verse poem about a harbor where anchored ships dream in different languages.
+
+  - id: clocksmith_pitch
+    tags: [premise, creative]
+    prompt: >
+      Pitch a speculative novella in which a clocksmith can repair only lost time, never broken clocks.
+
+  - id: upside_down_cafe
+    tags: [scene, sensory]
+    prompt: >
+      Describe a cafe built into the underside of a bridge during a rainstorm, focusing on texture and sound.
+
+  - id: courier_taglines
+    tags: [branding, ideation]
+    prompt: >
+      Create five taglines for a courier service that specializes in delivering objects with sentimental value.
+
+  - id: lake_cartography
+    tags: [description, style]
+    prompt: >
+      Write one precise but uncanny sentence about a mapmaker drawing a lake that refuses to stay still.
+
+  - id: council_of_keys
+    tags: [story, dialogue]
+    prompt: >
+      Begin a scene in which a council of keys argues over which locked door is most dangerous to open.

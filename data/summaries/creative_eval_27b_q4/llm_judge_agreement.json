@@ -1,0 +1,257 @@
+{
+  "judges": [
+    "anthropic:claude-haiku-4-5-20251001",
+    "anthropic:claude-opus-4-7",
+    "anthropic:claude-sonnet-4-6"
+  ],
+  "per_judge_stats": {
+    "anthropic:claude-haiku-4-5-20251001": {
+      "n_rows": 168,
+      "criteria": {
+        "overall": {
+          "mean": 1.8333333333333333,
+          "std": 0.6042179781166438,
+          "n": 168
+        },
+        "creativity": {
+          "mean": 2.2797619047619047,
+          "std": 0.6067634201833219,
+          "n": 168
+        },
+        "coherence": {
+          "mean": 1.5,
+          "std": 0.7154752000627009,
+          "n": 168
+        },
+        "fluency": {
+          "mean": 2.0,
+          "std": 0.7071067811865476,
+          "n": 168
+        },
+        "repetition": {
+          "mean": 2.011904761904762,
+          "std": 0.5454148185216813,
+          "n": 168
+        },
+        "lexical": {
+          "mean": 2.3095238095238093,
+          "std": 0.5870870479018073,
+          "n": 168
+        },
+        "relevance": {
+          "mean": 2.511904761904762,
+          "std": 0.9573530922865698,
+          "n": 168
+        }
+      }
+    },
+    "anthropic:claude-opus-4-7": {
+      "n_rows": 154,
+      "criteria": {
+        "overall": {
+          "mean": 1.5129870129870129,
+          "std": 0.5251717466388507,
+          "n": 154
+        },
+        "creativity": {
+          "mean": 1.9935064935064934,
+          "std": 0.4339003603191718,
+          "n": 154
+        },
+        "coherence": {
+          "mean": 1.5649350649350648,
+          "std": 0.6234104428055579,
+          "n": 154
+        },
+        "fluency": {
+          "mean": 2.0324675324675323,
+          "std": 0.6285298365546108,
+          "n": 154
+        },
+        "repetition": {
+          "mean": 2.0844155844155843,
+          "std": 0.6927387647019346,
+          "n": 154
+        },
+        "lexical": {
+          "mean": 2.0844155844155843,
+          "std": 0.4406503266837285,
+          "n": 154
+        },
+        "relevance": {
+          "mean": 2.051948051948052,
+          "std": 0.6624649737587973,
+          "n": 154
+        }
+      }
+    },
+    "anthropic:claude-sonnet-4-6": {
+      "n_rows": 168,
+      "criteria": {
+        "overall": {
+          "mean": 1.3928571428571428,
+          "std": 0.5349200461585946,
+          "n": 168
+        },
+        "creativity": {
+          "mean": 2.0357142857142856,
+          "std": 0.6064421727119061,
+          "n": 168
+        },
+        "coherence": {
+          "mean": 1.380952380952381,
+          "std": 0.6153737134914327,
+          "n": 168
+        },
+        "fluency": {
+          "mean": 1.7976190476190477,
+          "std": 0.686255573396778,
+          "n": 168
+        },
+        "repetition": {
+          "mean": 1.7142857142857142,
+          "std": 0.6649638116080449,
+          "n": 168
+        },
+        "lexical": {
+          "mean": 1.8273809523809523,
+          "std": 0.5563167970543468,
+          "n": 168
+        },
+        "relevance": {
+          "mean": 2.0238095238095237,
+          "std": 0.715078924651486,
+          "n": 168
+        }
+      }
+    }
+  },
+  "per_pair": {
+    "anthropic:claude-haiku-4-5-20251001 vs anthropic:claude-opus-4-7": {
+      "n_pairs_shared": 154,
+      "pooled_spearman": 0.6468354564476472,
+      "pooled_exact_agreement": 0.6975881261595547,
+      "per_criterion": {
+        "overall": {
+          "spearman": 0.6149718979405808,
+          "exact_agreement": 0.6753246753246753,
+          "n": 154
+        },
+        "creativity": {
+          "spearman": 0.4960053915139354,
+          "exact_agreement": 0.7012987012987013,
+          "n": 154
+        },
+        "coherence": {
+          "spearman": 0.6921803774048055,
+          "exact_agreement": 0.7792207792207793,
+          "n": 154
+        },
+        "fluency": {
+          "spearman": 0.831093604001637,
+          "exact_agreement": 0.8441558441558441,
+          "n": 154
+        },
+        "repetition": {
+          "spearman": 0.3091818124219376,
+          "exact_agreement": 0.6558441558441559,
+          "n": 154
+        },
+        "lexical": {
+          "spearman": 0.42662111300931793,
+          "exact_agreement": 0.7012987012987013,
+          "n": 154
+        },
+        "relevance": {
+          "spearman": 0.6742778240715516,
+          "exact_agreement": 0.525974025974026,
+          "n": 154
+        }
+      }
+    },
+    "anthropic:claude-haiku-4-5-20251001 vs anthropic:claude-sonnet-4-6": {
+      "n_pairs_shared": 168,
+      "pooled_spearman": 0.6489378058176729,
+      "pooled_exact_agreement": 0.6241496598639455,
+      "per_criterion": {
+        "overall": {
+          "spearman": 0.5353017115935279,
+          "exact_agreement": 0.5595238095238095,
+          "n": 168
+        },
+        "creativity": {
+          "spearman": 0.5232771254106984,
+          "exact_agreement": 0.6488095238095238,
+          "n": 168
+        },
+        "coherence": {
+          "spearman": 0.7833976170490493,
+          "exact_agreement": 0.8214285714285714,
+          "n": 168
+        },
+        "fluency": {
+          "spearman": 0.7469152673623003,
+          "exact_agreement": 0.7380952380952381,
+          "n": 168
+        },
+        "repetition": {
+          "spearman": 0.2502017644522466,
+          "exact_agreement": 0.5654761904761905,
+          "n": 168
+        },
+        "lexical": {
+          "spearman": 0.5333775279675801,
+          "exact_agreement": 0.5238095238095238,
+          "n": 168
+        },
+        "relevance": {
+          "spearman": 0.6755514226958222,
+          "exact_agreement": 0.5119047619047619,
+          "n": 168
+        }
+      }
+    },
+    "anthropic:claude-opus-4-7 vs anthropic:claude-sonnet-4-6": {
+      "n_pairs_shared": 154,
+      "pooled_spearman": 0.67672308275768,
+      "pooled_exact_agreement": 0.7170686456400742,
+      "per_criterion": {
+        "overall": {
+          "spearman": 0.6214700283221832,
+          "exact_agreement": 0.7792207792207793,
+          "n": 154
+        },
+        "creativity": {
+          "spearman": 0.5128801581348663,
+          "exact_agreement": 0.7337662337662337,
+          "n": 154
+        },
+        "coherence": {
+          "spearman": 0.6944972262886355,
+          "exact_agreement": 0.7727272727272727,
+          "n": 154
+        },
+        "fluency": {
+          "spearman": 0.7383268696729836,
+          "exact_agreement": 0.7532467532467533,
+          "n": 154
+        },
+        "repetition": {
+          "spearman": 0.5998640567935511,
+          "exact_agreement": 0.577922077922078,
+          "n": 154
+        },
+        "lexical": {
+          "spearman": 0.4583568953518401,
+          "exact_agreement": 0.6558441558441559,
+          "n": 154
+        },
+        "relevance": {
+          "spearman": 0.7314656079668287,
+          "exact_agreement": 0.7467532467532467,
+          "n": 154
+        }
+      }
+    }
+  }
+}

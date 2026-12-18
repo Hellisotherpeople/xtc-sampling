@@ -1,0 +1,482 @@
+\begin{thebibliography}{65}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ackley et~al.(1985)Ackley, Hinton, and Sejnowski]{ackley1985learning}
+David~H. Ackley, Geoffrey~E. Hinton, and Terrence~J. Sejnowski.
+\newblock A learning algorithm for {Boltzmann} machines.
+\newblock \emph{Cognitive Science}, 9\penalty0 (1):\penalty0 147--169, 1985.
+
+\bibitem[Anderson et~al.(2024)Anderson, Shah, and
+  Kreminski]{anderson2024homogenization}
+Barrett~R. Anderson, Jash~Hemant Shah, and Max Kreminski.
+\newblock Homogenization effects of large language models on human creative
+  ideation.
+\newblock In \emph{Proceedings of the 16th Conference on Creativity \&
+  Cognition}, 2024.
+
+\bibitem[Bai et~al.(2022)Bai, Jones, Ndousse, Askell, Chen, DasSarma, Drain,
+  Fort, Ganguli, Henighan, et~al.]{bai2022training}
+Yuntao Bai, Andy Jones, Kamal Ndousse, Amanda Askell, Anna Chen, Nova DasSarma,
+  Dawn Drain, Stanislav Fort, Deep Ganguli, Tom Henighan, et~al.
+\newblock Training a helpful and harmless assistant with reinforcement learning
+  from human feedback.
+\newblock \emph{arXiv preprint arXiv:2204.05862}, 2022.
+
+\bibitem[Basu et~al.(2021)Basu, Ramachandran, Keskar, and
+  Varshney]{basu2021mirostat}
+Sourya Basu, Govardana~Sachithanandam Ramachandran, Nitish~Shirish Keskar, and
+  Lav~R. Varshney.
+\newblock Mirostat: A neural text decoding algorithm that directly controls
+  perplexity.
+\newblock In \emph{International Conference on Learning Representations}, 2021.
+
+\bibitem[Bengio et~al.(2003)Bengio, Ducharme, Vincent, and
+  Jauvin]{bengio2003neural}
+Yoshua Bengio, R{\'e}jean Ducharme, Pascal Vincent, and Christian Jauvin.
+\newblock A neural probabilistic language model.
+\newblock \emph{Journal of Machine Learning Research}, 3:\penalty0 1137--1155,
+  2003.
+
+\bibitem[Brown et~al.(2020)Brown, Mann, Ryder, Subbiah, Kaplan, Dhariwal,
+  Neelakantan, Shyam, Sastry, Askell, et~al.]{brown2020language}
+Tom~B. Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared Kaplan,
+  Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda
+  Askell, et~al.
+\newblock Language models are few-shot learners.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~33, pages 1877--1901, 2020.
+
+\bibitem[Celikyilmaz et~al.(2020)Celikyilmaz, Clark, and
+  Gao]{celikyilmaz2020evaluation}
+Asli Celikyilmaz, Elizabeth Clark, and Jianfeng Gao.
+\newblock Evaluation of text generation: A survey.
+\newblock \emph{arXiv preprint arXiv:2006.14799}, 2020.
+
+\bibitem[Chen et~al.(2021)Chen, Tworek, Jun, Yuan, de~Oliveira~Pinto, Kaplan,
+  Edwards, Burda, Joseph, Brockman, et~al.]{chen2021evaluating}
+Mark Chen, Jerry Tworek, Heewoo Jun, Qiming Yuan, Henrique~Ponde
+  de~Oliveira~Pinto, Jared Kaplan, Harri Edwards, Yuri Burda, Nicholas Joseph,
+  Greg Brockman, et~al.
+\newblock Evaluating large language models trained on code, 2021.
+\newblock URL \url{https://arxiv.org/abs/2107.03374}.
+
+\bibitem[Chiang and Lee(2023)]{chiang2023closer}
+Cheng-Han Chiang and Hung-yi Lee.
+\newblock Can large language models be an alternative to human evaluations?
+\newblock In \emph{Proceedings of the 61st Annual Meeting of the Association
+  for Computational Linguistics (Volume 1: Long Papers)}, pages 15607--15631,
+  2023.
+
+\bibitem[Chuang et~al.(2024)Chuang, Xie, Luo, Kim, Glass, and
+  He]{chuang2023dola}
+Yung-Sung Chuang, Yujia Xie, Hongyin Luo, Yoon Kim, James~R. Glass, and
+  Pengcheng He.
+\newblock {DoLa}: Decoding by contrasting layers improves factuality in large
+  language models.
+\newblock In \emph{International Conference on Learning Representations}, 2024.
+
+\bibitem[Cobbe et~al.(2021)Cobbe, Kosaraju, Bavarian, Chen, Jun, Kaiser,
+  Plappert, Tworek, Hilton, Nakano, Hesse, and Schulman]{cobbe2021gsm8k}
+Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz
+  Kaiser, Matthias Plappert, Jerry Tworek, Jacob Hilton, Reiichiro Nakano,
+  Christopher Hesse, and John Schulman.
+\newblock Training verifiers to solve math word problems, 2021.
+\newblock URL \url{https://arxiv.org/abs/2110.14168}.
+
+\bibitem[Cover and Thomas(2006)]{cover2006elements}
+Thomas~M. Cover and Joy~A. Thomas.
+\newblock \emph{Elements of Information Theory}.
+\newblock John Wiley \& Sons, Hoboken, NJ, 2nd edition, 2006.
+
+\bibitem[Csisz{\'a}r(1975)]{csiszar1975divergence}
+Imre Csisz{\'a}r.
+\newblock {I}-divergence geometry of probability distributions and minimization
+  problems.
+\newblock \emph{The Annals of Probability}, 3\penalty0 (1):\penalty0 146--158,
+  1975.
+
+\bibitem[{DeepSeek-AI} et~al.(2025){DeepSeek-AI}, Guo, Yang, Zhang, Song, Wang,
+  Zhu, Xu, Zhang, Ma, et~al.]{deepseek2025r1}
+{DeepSeek-AI}, Daya Guo, Dejian Yang, Haowei Zhang, Junxiao Song, Peiyi Wang,
+  Qihao Zhu, Runxin Xu, Ruoyu Zhang, Shirong Ma, et~al.
+\newblock {DeepSeek-R1}: Incentivizing reasoning capability in {LLMs} via
+  reinforcement learning.
+\newblock \emph{arXiv preprint arXiv:2501.12948}, 2025.
+
+\bibitem[Doshi and Hauser(2024)]{doshi2024generative}
+Anil~R. Doshi and Oliver~P. Hauser.
+\newblock Generative {AI} enhances individual creativity but reduces the
+  collective diversity of novel content.
+\newblock \emph{Science Advances}, 10\penalty0 (28):\penalty0 eadn5290, 2024.
+
+\bibitem[Dubois et~al.(2024)Dubois, Galambosi, Liang, and
+  Hashimoto]{dubois2024length}
+Yann Dubois, Bal{\'a}zs Galambosi, Percy Liang, and Tatsunori~B. Hashimoto.
+\newblock Length-controlled {AlpacaEval}: A simple way to debias automatic
+  evaluators.
+\newblock In \emph{Conference on Language Modeling}, 2024.
+
+\bibitem[Fan et~al.(2018)Fan, Lewis, and Dauphin]{fan2018hierarchical}
+Angela Fan, Mike Lewis, and Yann Dauphin.
+\newblock Hierarchical neural story generation.
+\newblock In \emph{Proceedings of the 56th Annual Meeting of the Association
+  for Computational Linguistics (Volume 1: Long Papers)}, pages 889--898, 2018.
+
+\bibitem[Frantar et~al.(2023)Frantar, Ashkboos, Hoefler, and
+  Alistarh]{dettmers2022gptq}
+Elias Frantar, Saleh Ashkboos, Torsten Hoefler, and Dan Alistarh.
+\newblock {GPTQ}: Accurate post-training quantization for generative
+  pre-trained transformers.
+\newblock In \emph{International Conference on Learning Representations}, 2023.
+
+\bibitem[Gatt and Krahmer(2018)]{gatt2018survey}
+Albert Gatt and Emiel Krahmer.
+\newblock Survey of the state of the art in natural language generation: Core
+  tasks, applications and evaluation.
+\newblock \emph{Journal of Artificial Intelligence Research}, 61:\penalty0
+  65--170, 2018.
+
+\bibitem[Grattafiori et~al.(2024)Grattafiori, Dubey, Jauhri, Pandey, Kadian,
+  Al-Dahle, et~al.]{grattafiori2024llama3}
+Aaron Grattafiori, Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey, Abhishek
+  Kadian, Ahmad Al-Dahle, et~al.
+\newblock The {Llama} 3 herd of models, 2024.
+\newblock URL \url{https://arxiv.org/abs/2407.21783}.
+
+\bibitem[Hashimoto et~al.(2019)Hashimoto, Zhang, and
+  Liang]{hashimoto2019unifying}
+Tatsunori~B. Hashimoto, Hugh Zhang, and Percy Liang.
+\newblock Unifying human and statistical evaluation for natural language
+  generation.
+\newblock In \emph{Proceedings of the 2019 Conference of the North American
+  Chapter of the Association for Computational Linguistics: Human Language
+  Technologies}, pages 1689--1701, 2019.
+
+\bibitem[Hendrycks et~al.(2021)Hendrycks, Burns, Basart, Zou, Mazeika, Song,
+  and Steinhardt]{hendrycks2020measuring}
+Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn
+  Song, and Jacob Steinhardt.
+\newblock Measuring massive multitask language understanding.
+\newblock In \emph{International Conference on Learning Representations}, 2021.
+\newblock URL \url{https://openreview.net/forum?id=d7KBjmI3GmQ}.
+
+\bibitem[Hewitt et~al.(2022)Hewitt, Manning, and Liang]{hewitt2022truncation}
+John Hewitt, Christopher~D. Manning, and Percy Liang.
+\newblock Truncation sampling as language model desmoothing.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  {EMNLP} 2022}, pages 3414--3427, 2022.
+
+\bibitem[Holtzman et~al.(2020)Holtzman, Buys, Du, Forbes, and
+  Choi]{holtzman2020curious}
+Ari Holtzman, Jan Buys, Li~Du, Maxwell Forbes, and Yejin Choi.
+\newblock The curious case of neural text degeneration.
+\newblock In \emph{International Conference on Learning Representations}, 2020.
+
+\bibitem[Ippolito et~al.(2022)Ippolito, Yuan, Coenen, and
+  Burnam]{ippolito2023creative}
+Daphne Ippolito, Ann Yuan, Andy Coenen, and Sehmon Burnam.
+\newblock Creative writing with an {AI}-powered writing assistant: Perspectives
+  from professional writers.
+\newblock \emph{arXiv preprint arXiv:2211.05030}, 2022.
+
+\bibitem[Joshi et~al.(2017)Joshi, Choi, Weld, and
+  Zettlemoyer]{joshi2017triviaqa}
+Mandar Joshi, Eunsol Choi, Daniel~S. Weld, and Luke Zettlemoyer.
+\newblock {TriviaQA}: A large scale distantly supervised challenge dataset for
+  reading comprehension.
+\newblock In \emph{Proceedings of the 55th Annual Meeting of the Association
+  for Computational Linguistics (Volume 1: Long Papers)}, pages 1601--1611,
+  2017.
+
+\bibitem[Keskar et~al.(2019)Keskar, McCann, Varshney, Xiong, and
+  Socher]{keskar2019ctrl}
+Nitish~Shirish Keskar, Bryan McCann, Lav~R. Varshney, Caiming Xiong, and
+  Richard Socher.
+\newblock {CTRL}: A conditional transformer language model for controllable
+  generation.
+\newblock \emph{arXiv preprint arXiv:1909.05858}, 2019.
+
+\bibitem[Kirk et~al.(2024)Kirk, Mediratta, Nalmpantis, Luketina, Hambro,
+  Grefenstette, and Raileanu]{kirk2024understanding}
+Robert Kirk, Ishita Mediratta, Christoforos Nalmpantis, Jelena Luketina, Eric
+  Hambro, Edward Grefenstette, and Roberta Raileanu.
+\newblock Understanding the effects of {RLHF} on {LLM} generalisation and
+  diversity.
+\newblock In \emph{International Conference on Learning Representations}, 2024.
+
+\bibitem[Krippendorff(2011)]{krippendorff2011computing}
+Klaus Krippendorff.
+\newblock Computing {Krippendorff's} alpha-reliability.
+\newblock Technical report, Annenberg School for Communication, University of
+  Pennsylvania, 2011.
+
+\bibitem[Lee et~al.(2022)Lee, Ippolito, Nystrom, Zhang, Eck, Callison-Burch,
+  and Carlini]{lee2022deduplicating}
+Katherine Lee, Daphne Ippolito, Andrew Nystrom, Chiyuan Zhang, Douglas Eck,
+  Chris Callison-Burch, and Nicholas Carlini.
+\newblock Deduplicating training data makes language models better.
+\newblock In \emph{Proceedings of the 60th Annual Meeting of the Association
+  for Computational Linguistics (Volume 1: Long Papers)}, pages 8424--8445,
+  2022.
+
+\bibitem[Li et~al.(2016)Li, Galley, Brockett, Gao, and Dolan]{li2016diversity}
+Jiwei Li, Michel Galley, Chris Brockett, Jianfeng Gao, and Bill Dolan.
+\newblock A diversity-promoting objective function for neural conversation
+  models.
+\newblock In \emph{Proceedings of the 2016 Conference of the North American
+  Chapter of the Association for Computational Linguistics: Human Language
+  Technologies}, pages 110--119, 2016.
+
+\bibitem[Li et~al.(2024{\natexlab{a}})Li, Tang, Zhao, Nie, and
+  Wen]{li2022pretrained}
+Junyi Li, Tianyi Tang, Wayne~Xin Zhao, Jian-Yun Nie, and Ji-Rong Wen.
+\newblock Pre-trained language models for text generation: A survey.
+\newblock \emph{{ACM} Computing Surveys}, 56\penalty0 (9):\penalty0 1--39,
+  2024{\natexlab{a}}.
+
+\bibitem[Li et~al.(2023)Li, Holtzman, Fried, Liang, Eisner, Hashimoto,
+  Zettlemoyer, and Lewis]{li2023contrastive}
+Xiang~Lisa Li, Ari Holtzman, Daniel Fried, Percy Liang, Jason Eisner,
+  Tatsunori~B. Hashimoto, Luke Zettlemoyer, and Mike Lewis.
+\newblock Contrastive decoding: Open-ended text generation as optimization.
+\newblock In \emph{Proceedings of the 61st Annual Meeting of the Association
+  for Computational Linguistics (Volume 1: Long Papers)}, pages 12286--12312,
+  2023.
+
+\bibitem[Li et~al.(2024{\natexlab{b}})Li, Xu, Shen, Xu, Gu, Lai, Tao, and
+  Ma]{li2024leveraging}
+Zhen Li, Xiaohan Xu, Tao Shen, Can Xu, Jia-Chen Gu, Yuxuan Lai, Chongyang Tao,
+  and Shuai Ma.
+\newblock Leveraging large language models for {NLG} evaluation: Advances and
+  challenges.
+\newblock In \emph{Proceedings of the 2024 Conference on Empirical Methods in
+  Natural Language Processing}, pages 16028--16045, 2024{\natexlab{b}}.
+
+\bibitem[Lin(2004)]{lin2004rouge}
+Chin-Yew Lin.
+\newblock {ROUGE}: A package for automatic evaluation of summaries.
+\newblock In \emph{Text Summarization Branches Out}, pages 74--81, 2004.
+
+\bibitem[Lin et~al.(2024)Lin, Tang, Tang, Yang, Dang, and Han]{lin2024awq}
+Ji~Lin, Jiaming Tang, Haotian Tang, Shang Yang, Xingyu Dang, and Song Han.
+\newblock {AWQ}: Activation-aware weight quantization for on-device {LLM}
+  compression and acceleration.
+\newblock In \emph{Proceedings of Machine Learning and Systems}, volume~6,
+  pages 87--100, 2024.
+
+\bibitem[Lin et~al.(2022)Lin, Hilton, and Evans]{lin2022truthfulqa}
+Stephanie Lin, Jacob Hilton, and Owain Evans.
+\newblock {TruthfulQA}: Measuring how models mimic human falsehoods.
+\newblock In \emph{Proceedings of the 60th Annual Meeting of the Association
+  for Computational Linguistics (Volume 1: Long Papers)}, pages 3214--3252,
+  2022.
+
+\bibitem[Meister et~al.(2023)Meister, Pimentel, Wiher, and
+  Cotterell]{meister2023typical}
+Clara Meister, Tiago Pimentel, Gian Wiher, and Ryan Cotterell.
+\newblock Locally typical sampling.
+\newblock \emph{Transactions of the Association for Computational Linguistics},
+  11:\penalty0 102--121, 2023.
+
+\bibitem[Mesnard et~al.(2024)Mesnard, Hardin, Dadashi, Bhupatiraju, Pathak,
+  Sifre, Rivi{\`e}re, Kale, Love, Tafti, et~al.]{gemma2024}
+Thomas Mesnard, Cassidy Hardin, Robert Dadashi, Surya Bhupatiraju, Shreya
+  Pathak, Laurent Sifre, Morgane Rivi{\`e}re, Mihir~Sanjay Kale, Juliette Love,
+  Pouya Tafti, et~al.
+\newblock {Gemma}: Open models based on {Gemini} research and technology.
+\newblock \emph{arXiv preprint arXiv:2403.08295}, 2024.
+
+\bibitem[Minaee et~al.(2024)Minaee, Mikolov, Nikzad, Chenaghlu, Socher,
+  Amatriain, and Gao]{minaee2024large}
+Shervin Minaee, Tomas Mikolov, Narjes Nikzad, Meysam Chenaghlu, Richard Socher,
+  Xavier Amatriain, and Jianfeng Gao.
+\newblock Large language models: A survey.
+\newblock \emph{arXiv preprint arXiv:2402.06196}, 2024.
+
+\bibitem[Nguyen et~al.(2025)Nguyen, Baker, Neo, Roush, Kirsch, and
+  Shwartz-Ziv]{ICLR2025_afa5f124}
+Minh~Nhat Nguyen, Andrew Baker, Clement Neo, Allen Roush, Andreas Kirsch, and
+  Ravid Shwartz-Ziv.
+\newblock Turning up the heat: Min-p sampling for creative and coherent {LLM}
+  outputs.
+\newblock In \emph{International Conference on Learning Representations}, pages
+  70333--70366, 2025.
+
+\bibitem[Ouyang et~al.(2022)Ouyang, Wu, Jiang, Almeida, Wainwright, Mishkin,
+  Zhang, Agarwal, Slama, Ray, et~al.]{ouyang2022training}
+Long Ouyang, Jeffrey Wu, Xu~Jiang, Diogo Almeida, Carroll~L. Wainwright, Pamela
+  Mishkin, Chong Zhang, Sandhini Agarwal, Katarina Slama, Alex Ray, et~al.
+\newblock Training language models to follow instructions with human feedback.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~35, pages 27730--27744, 2022.
+
+\bibitem[Padmakumar and He(2024)]{padmakumar2024contentdiversity}
+Vishakh Padmakumar and He~He.
+\newblock Does writing with language models reduce content diversity?
+\newblock In \emph{International Conference on Learning Representations}, 2024.
+
+\bibitem[Paech et~al.(2026)Paech, Roush, Goldfeder, and
+  Shwartz-Ziv]{paech2026antislop}
+Samuel Paech, Allen Roush, Judah Goldfeder, and Ravid Shwartz-Ziv.
+\newblock Antislop: A comprehensive framework for identifying and eliminating
+  repetitive patterns in language models.
+\newblock In \emph{International Conference on Learning Representations}, pages
+  42490--42525, 2026.
+
+\bibitem[Papineni et~al.(2002)Papineni, Roukos, Ward, and
+  Zhu]{papineni2002bleu}
+Kishore Papineni, Salim Roukos, Todd Ward, and Wei-Jing Zhu.
+\newblock {BLEU}: A method for automatic evaluation of machine translation.
+\newblock In \emph{Proceedings of the 40th Annual Meeting of the Association
+  for Computational Linguistics}, pages 311--318, 2002.
+
+\bibitem[Pillutla et~al.(2021)Pillutla, Swayamdipta, Zellers, Thickstun,
+  Welleck, Choi, and Harchaoui]{pillutla2021mauve}
+Krishna Pillutla, Swabha Swayamdipta, Rowan Zellers, John Thickstun, Sean
+  Welleck, Yejin Choi, and Zaid Harchaoui.
+\newblock {MAUVE}: Measuring the gap between neural text and human text using
+  divergence frontiers.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~34, pages 4816--4828, 2021.
+
+\bibitem[Qin et~al.(2022)Qin, Welleck, Khashabi, and Choi]{qin2022cold}
+Lianhui Qin, Sean Welleck, Daniel Khashabi, and Yejin Choi.
+\newblock {COLD} decoding: Energy-based constrained text generation with
+  {Langevin} dynamics.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~35, 2022.
+
+\bibitem[Radford et~al.(2019)Radford, Wu, Child, Luan, Amodei, and
+  Sutskever]{radford2019language}
+Alec Radford, Jeffrey Wu, Rewon Child, David Luan, Dario Amodei, and Ilya
+  Sutskever.
+\newblock Language models are unsupervised multitask learners.
+\newblock \emph{{OpenAI} Technical Report}, 2019.
+
+\bibitem[Renze and Guven(2024)]{renze2024effect}
+Matthew Renze and Erhan Guven.
+\newblock The effect of sampling temperature on problem solving in large
+  language models.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  {EMNLP} 2024}, 2024.
+
+\bibitem[Shaib et~al.(2024)Shaib, Elazar, Li, and Wallace]{shaib2024templates}
+Chantal Shaib, Yanai Elazar, Junyi~Jessy Li, and Byron~C. Wallace.
+\newblock Detection and measurement of syntactic templates in generated text.
+\newblock In \emph{Proceedings of the 2024 Conference on Empirical Methods in
+  Natural Language Processing}, pages 6416--6431, 2024.
+
+\bibitem[Shaib et~al.(2025)Shaib, Barrow, Sun, Siu, Wallace, and
+  Nenkova]{shaib2024diversity}
+Chantal Shaib, Joe Barrow, Jiuding Sun, Alexa~F. Siu, Byron~C. Wallace, and Ani
+  Nenkova.
+\newblock Standardizing the measurement of text diversity: A tool and
+  comparative analysis.
+\newblock In \emph{Proceedings of {IJCNLP-AACL} 2025: System Demonstrations},
+  2025.
+
+\bibitem[Shannon(1948)]{shannon1948mathematical}
+Claude~E. Shannon.
+\newblock A mathematical theory of communication.
+\newblock \emph{The Bell System Technical Journal}, 27\penalty0 (3):\penalty0
+  379--423, 1948.
+
+\bibitem[Sourati et~al.(2025)Sourati, Ziabari, and
+  Dehghani]{sourati2025homogenizing}
+Zhivar Sourati, Alireza~S. Ziabari, and Morteza Dehghani.
+\newblock The homogenizing effect of large language models on human expression
+  and thought.
+\newblock \emph{arXiv preprint arXiv:2508.01491}, 2025.
+
+\bibitem[Su et~al.(2022)Su, Lan, Wang, Yogatama, Kong, and
+  Collier]{su2022contrastive}
+Yixuan Su, Tian Lan, Yan Wang, Dani Yogatama, Lingpeng Kong, and Nigel Collier.
+\newblock A contrastive framework for neural text generation.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~35, pages 21548--21561, 2022.
+
+\bibitem[Vaswani et~al.(2017)Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez,
+  Kaiser, and Polosukhin]{vaswani2017attention}
+Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones,
+  Aidan~N. Gomez, Lukasz Kaiser, and Illia Polosukhin.
+\newblock Attention is all you need.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~30, pages 5998--6008, 2017.
+
+\bibitem[Vijayakumar et~al.(2018)Vijayakumar, Cogswell, Selvaraju, Sun, Lee,
+  Crandall, and Batra]{vijayakumar2018diverse}
+Ashwin~K. Vijayakumar, Michael Cogswell, Ramprasaath~R. Selvaraju, Qing Sun,
+  Stefan Lee, David~J. Crandall, and Dhruv Batra.
+\newblock Diverse beam search: Decoding diverse solutions from neural sequence
+  models.
+\newblock In \emph{Proceedings of the Thirty-Second {AAAI} Conference on
+  Artificial Intelligence}, 2018.
+
+\bibitem[Wang et~al.(2024)Wang, Yu, Zeng, Yang, Wang, Chen, Jiang, Xie, Wang,
+  Xie, et~al.]{wang2024pandalm}
+Yidong Wang, Zhuohao Yu, Zhengran Zeng, Linyi Yang, Cunxiang Wang, Hao Chen,
+  Chaoya Jiang, Rui Xie, Jindong Wang, Xing Xie, et~al.
+\newblock {PandaLM}: An automatic evaluation benchmark for {LLM} instruction
+  tuning optimization.
+\newblock In \emph{International Conference on Learning Representations}, 2024.
+
+\bibitem[Welleck et~al.(2020)Welleck, Kulikov, Roller, Dinan, Cho, and
+  Weston]{welleck2020neural}
+Sean Welleck, Ilia Kulikov, Stephen Roller, Emily Dinan, Kyunghyun Cho, and
+  Jason Weston.
+\newblock Neural text generation with unlikelihood training.
+\newblock In \emph{International Conference on Learning Representations}, 2020.
+
+\bibitem[Wiher et~al.(2022)Wiher, Meister, and Cotterell]{wiher2022decoding}
+Gian Wiher, Clara Meister, and Ryan Cotterell.
+\newblock On decoding strategies for neural text generators.
+\newblock \emph{Transactions of the Association for Computational Linguistics},
+  10:\penalty0 997--1012, 2022.
+
+\bibitem[Yang and Klein(2021)]{Yang_2021}
+Kevin Yang and Dan Klein.
+\newblock {FUDGE}: Controlled text generation with future discriminators.
+\newblock In \emph{Proceedings of the 2021 Conference of the North American
+  Chapter of the Association for Computational Linguistics: Human Language
+  Technologies}, pages 3511--3535, 2021.
+
+\bibitem[Yuan et~al.(2022)Yuan, Coenen, Reif, and Ippolito]{yuan2022wordcraft}
+Ann Yuan, Andy Coenen, Emily Reif, and Daphne Ippolito.
+\newblock Wordcraft: Story writing with large language models.
+\newblock In \emph{27th International Conference on Intelligent User
+  Interfaces}, pages 841--852, 2022.
+
+\bibitem[Zhang et~al.(2020)Zhang, Kishore, Wu, Weinberger, and
+  Artzi]{zhang2020bertscore}
+Tianyi Zhang, Varsha Kishore, Felix Wu, Kilian~Q. Weinberger, and Yoav Artzi.
+\newblock {BERTScore}: Evaluating text generation with {BERT}.
+\newblock In \emph{International Conference on Learning Representations}, 2020.
+
+\bibitem[Zhao et~al.(2023)Zhao, Zhou, Li, Tang, Dong, Hou, Zhang, Min, Zhang,
+  Liu, et~al.]{zhao2023survey}
+Wayne~Xin Zhao, Kun Zhou, Junyi Li, Tianyi Tang, Zican Dong, Yupeng Hou,
+  Beichen Zhang, Yingqian Min, Junjie Zhang, Peiyu Liu, et~al.
+\newblock A survey of large language models.
+\newblock \emph{arXiv preprint arXiv:2303.18223}, 2023.
+
+\bibitem[Zheng et~al.(2023)Zheng, Chiang, Sheng, Zhuang, Wu, Zhuang, Lin, Li,
+  Li, Xing, et~al.]{zheng2023judging}
+Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, Siyuan Zhuang, Zhanghao Wu, Yonghao
+  Zhuang, Zi~Lin, Zhuohan Li, Dacheng Li, Eric Xing, et~al.
+\newblock Judging {LLM}-as-a-judge with {MT-Bench} and {Chatbot Arena}.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~36, pages 46595--46623, 2023.
+
+\bibitem[Zhu et~al.(2018)Zhu, Lu, Zheng, Guo, Zhang, Wang, and
+  Yu]{zhu2018texygen}
+Yaoming Zhu, Sidi Lu, Lei Zheng, Jiaxian Guo, Weinan Zhang, Jun Wang, and Yong
+  Yu.
+\newblock Texygen: A benchmarking platform for text generation models.
+\newblock In \emph{The 41st International {ACM} {SIGIR} Conference on Research
+  and Development in Information Retrieval}, pages 1097--1100, 2018.
+
+\end{thebibliography}

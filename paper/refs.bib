@@ -1,0 +1,620 @@
+% refs.bib -- normalized for BibTeX + natbib (plainnat).
+% Field conventions: plain BibTeX only (year/journal/booktitle/number/address);
+% no biblatex-only fields (date/journaltitle/issue/eprintclass/location).
+% Acronyms and proper nouns are brace-protected because plainnat lowercases titles.
+
+% ---------------------------------------------------------------------------
+% Decoding and sampling strategies
+% ---------------------------------------------------------------------------
+
+@inproceedings{fan2018hierarchical,
+  author    = {Fan, Angela and Lewis, Mike and Dauphin, Yann},
+  title     = {Hierarchical Neural Story Generation},
+  booktitle = {Proceedings of the 56th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages     = {889--898},
+  year      = {2018}
+}
+
+@inproceedings{holtzman2020curious,
+  author    = {Holtzman, Ari and Buys, Jan and Du, Li and Forbes, Maxwell and Choi, Yejin},
+  title     = {The Curious Case of Neural Text Degeneration},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2020}
+}
+
+@inproceedings{hewitt2022truncation,
+  author    = {Hewitt, John and Manning, Christopher D. and Liang, Percy},
+  title     = {Truncation Sampling as Language Model Desmoothing},
+  booktitle = {Findings of the Association for Computational Linguistics: {EMNLP} 2022},
+  pages     = {3414--3427},
+  year      = {2022}
+}
+
+@inproceedings{basu2021mirostat,
+  author    = {Basu, Sourya and Ramachandran, Govardana Sachithanandam and Keskar, Nitish Shirish and Varshney, Lav R.},
+  title     = {Mirostat: A Neural Text Decoding Algorithm that Directly Controls Perplexity},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2021}
+}
+
+@article{meister2023typical,
+  author  = {Meister, Clara and Pimentel, Tiago and Wiher, Gian and Cotterell, Ryan},
+  title   = {Locally Typical Sampling},
+  journal = {Transactions of the Association for Computational Linguistics},
+  volume  = {11},
+  pages   = {102--121},
+  year    = {2023}
+}
+
+@inproceedings{ICLR2025_afa5f124,
+  author    = {Nguyen, Minh Nhat and Baker, Andrew and Neo, Clement and Roush, Allen and Kirsch, Andreas and Shwartz-Ziv, Ravid},
+  title     = {Turning Up the Heat: Min-p Sampling for Creative and Coherent {LLM} Outputs},
+  booktitle = {International Conference on Learning Representations},
+  pages     = {70333--70366},
+  year      = {2025}
+}
+
+@inproceedings{li2023contrastive,
+  author    = {Li, Xiang Lisa and Holtzman, Ari and Fried, Daniel and Liang, Percy and Eisner, Jason and Hashimoto, Tatsunori B. and Zettlemoyer, Luke and Lewis, Mike},
+  title     = {Contrastive Decoding: Open-Ended Text Generation as Optimization},
+  booktitle = {Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages     = {12286--12312},
+  year      = {2023}
+}
+
+@inproceedings{su2022contrastive,
+  author    = {Su, Yixuan and Lan, Tian and Wang, Yan and Yogatama, Dani and Kong, Lingpeng and Collier, Nigel},
+  title     = {A Contrastive Framework for Neural Text Generation},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {35},
+  pages     = {21548--21561},
+  year      = {2022}
+}
+
+@inproceedings{vijayakumar2018diverse,
+  author    = {Vijayakumar, Ashwin K. and Cogswell, Michael and Selvaraju, Ramprasaath R. and Sun, Qing and Lee, Stefan and Crandall, David J. and Batra, Dhruv},
+  title     = {Diverse Beam Search: Decoding Diverse Solutions from Neural Sequence Models},
+  booktitle = {Proceedings of the Thirty-Second {AAAI} Conference on Artificial Intelligence},
+  year      = {2018}
+}
+
+@inproceedings{welleck2020neural,
+  author    = {Welleck, Sean and Kulikov, Ilia and Roller, Stephen and Dinan, Emily and Cho, Kyunghyun and Weston, Jason},
+  title     = {Neural Text Generation with Unlikelihood Training},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2020}
+}
+
+@inproceedings{chuang2023dola,
+  author    = {Chuang, Yung-Sung and Xie, Yujia and Luo, Hongyin and Kim, Yoon and Glass, James R. and He, Pengcheng},
+  title     = {{DoLa}: Decoding by Contrasting Layers Improves Factuality in Large Language Models},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2024}
+}
+
+@inproceedings{Yang_2021,
+  author    = {Yang, Kevin and Klein, Dan},
+  title     = {{FUDGE}: Controlled Text Generation With Future Discriminators},
+  booktitle = {Proceedings of the 2021 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies},
+  pages     = {3511--3535},
+  year      = {2021}
+}
+
+@inproceedings{qin2022cold,
+  author    = {Qin, Lianhui and Welleck, Sean and Khashabi, Daniel and Choi, Yejin},
+  title     = {{COLD} Decoding: Energy-Based Constrained Text Generation with {Langevin} Dynamics},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {35},
+  year      = {2022}
+}
+
+@article{keskar2019ctrl,
+  author  = {Keskar, Nitish Shirish and McCann, Bryan and Varshney, Lav R. and Xiong, Caiming and Socher, Richard},
+  title   = {{CTRL}: A Conditional Transformer Language Model for Controllable Generation},
+  journal = {arXiv preprint arXiv:1909.05858},
+  year    = {2019}
+}
+
+@article{wiher2022decoding,
+  author  = {Wiher, Gian and Meister, Clara and Cotterell, Ryan},
+  title   = {On Decoding Strategies for Neural Text Generators},
+  journal = {Transactions of the Association for Computational Linguistics},
+  volume  = {10},
+  pages   = {997--1012},
+  year    = {2022}
+}
+
+@article{fu2021theoretical,
+  author  = {Fu, Zihao and Lam, Wai and So, Anthony Man-Cho and Shi, Bei},
+  title   = {A Theoretical Analysis of the Repetition Problem in Text Generation},
+  journal = {Proceedings of the {AAAI} Conference on Artificial Intelligence},
+  volume  = {35},
+  number  = {14},
+  pages   = {12848--12856},
+  year    = {2021}
+}
+
+@inproceedings{paech2026antislop,
+  author    = {Paech, Samuel and Roush, Allen and Goldfeder, Judah and Shwartz-Ziv, Ravid},
+  title     = {Antislop: A Comprehensive Framework for Identifying and Eliminating Repetitive Patterns in Language Models},
+  booktitle = {International Conference on Learning Representations},
+  pages     = {42490--42525},
+  year      = {2026}
+}
+
+@inproceedings{leviathan2023fast,
+  author    = {Leviathan, Yaniv and Kalman, Matan and Matias, Yossi},
+  title     = {Fast Inference from Transformers via Speculative Decoding},
+  booktitle = {Proceedings of the 40th International Conference on Machine Learning},
+  pages     = {19274--19286},
+  year      = {2023}
+}
+
+% ---------------------------------------------------------------------------
+% Diversity, homogenization, and creative writing
+% ---------------------------------------------------------------------------
+
+@inproceedings{li2016diversity,
+  author    = {Li, Jiwei and Galley, Michel and Brockett, Chris and Gao, Jianfeng and Dolan, Bill},
+  title     = {A Diversity-Promoting Objective Function for Neural Conversation Models},
+  booktitle = {Proceedings of the 2016 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies},
+  pages     = {110--119},
+  year      = {2016}
+}
+
+@inproceedings{shaib2024diversity,
+  author    = {Shaib, Chantal and Barrow, Joe and Sun, Jiuding and Siu, Alexa F. and Wallace, Byron C. and Nenkova, Ani},
+  title     = {Standardizing the Measurement of Text Diversity: A Tool and Comparative Analysis},
+  booktitle = {Proceedings of {IJCNLP-AACL} 2025: System Demonstrations},
+  year      = {2025}
+}
+
+@inproceedings{shaib2024templates,
+  author    = {Shaib, Chantal and Elazar, Yanai and Li, Junyi Jessy and Wallace, Byron C.},
+  title     = {Detection and Measurement of Syntactic Templates in Generated Text},
+  booktitle = {Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing},
+  pages     = {6416--6431},
+  year      = {2024}
+}
+
+@inproceedings{padmakumar2024contentdiversity,
+  author    = {Padmakumar, Vishakh and He, He},
+  title     = {Does Writing with Language Models Reduce Content Diversity?},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2024}
+}
+
+@article{doshi2024generative,
+  author  = {Doshi, Anil R. and Hauser, Oliver P.},
+  title   = {Generative {AI} Enhances Individual Creativity but Reduces the Collective Diversity of Novel Content},
+  journal = {Science Advances},
+  volume  = {10},
+  number  = {28},
+  pages   = {eadn5290},
+  year    = {2024}
+}
+
+@inproceedings{anderson2024homogenization,
+  author    = {Anderson, Barrett R. and Shah, Jash Hemant and Kreminski, Max},
+  title     = {Homogenization Effects of Large Language Models on Human Creative Ideation},
+  booktitle = {Proceedings of the 16th Conference on Creativity \& Cognition},
+  year      = {2024}
+}
+
+@article{sourati2025homogenizing,
+  author  = {Sourati, Zhivar and Ziabari, Alireza S. and Dehghani, Morteza},
+  title   = {The Homogenizing Effect of Large Language Models on Human Expression and Thought},
+  journal = {arXiv preprint arXiv:2508.01491},
+  year    = {2025}
+}
+
+@inproceedings{yuan2022wordcraft,
+  author    = {Yuan, Ann and Coenen, Andy and Reif, Emily and Ippolito, Daphne},
+  title     = {Wordcraft: Story Writing With Large Language Models},
+  booktitle = {27th International Conference on Intelligent User Interfaces},
+  pages     = {841--852},
+  year      = {2022}
+}
+
+@article{ippolito2023creative,
+  author  = {Ippolito, Daphne and Yuan, Ann and Coenen, Andy and Burnam, Sehmon},
+  title   = {Creative Writing with an {AI}-Powered Writing Assistant: Perspectives from Professional Writers},
+  journal = {arXiv preprint arXiv:2211.05030},
+  year    = {2022}
+}
+
+@inproceedings{zhang2021trading,
+  author    = {Zhang, Hugh and Duckworth, Daniel and Ippolito, Daphne and Neelakantan, Arvind},
+  title     = {Trading Off Diversity and Quality in Natural Language Generation},
+  booktitle = {Proceedings of the Workshop on Human Evaluation of {NLP} Systems},
+  year      = {2021}
+}
+
+@inproceedings{kirk2024understanding,
+  author    = {Kirk, Robert and Mediratta, Ishita and Nalmpantis, Christoforos and Luketina, Jelena and Hambro, Eric and Grefenstette, Edward and Raileanu, Roberta},
+  title     = {Understanding the Effects of {RLHF} on {LLM} Generalisation and Diversity},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2024}
+}
+
+@misc{creative-writing-bench-v3,
+  author       = {Paech, Samuel J.},
+  title        = {{EQ-Bench} Creative Writing Benchmark v3},
+  howpublished = {\url{https://github.com/EQ-bench/creative-writing-bench}},
+  year         = {2025},
+  note         = {GitHub repository}
+}
+
+% ---------------------------------------------------------------------------
+% Information theory
+% ---------------------------------------------------------------------------
+
+@article{shannon1948mathematical,
+  author  = {Shannon, Claude E.},
+  title   = {A Mathematical Theory of Communication},
+  journal = {The Bell System Technical Journal},
+  volume  = {27},
+  number  = {3},
+  pages   = {379--423},
+  year    = {1948}
+}
+
+@article{csiszar1975divergence,
+  author  = {Csisz{\'a}r, Imre},
+  title   = {{I}-Divergence Geometry of Probability Distributions and Minimization Problems},
+  journal = {The Annals of Probability},
+  volume  = {3},
+  number  = {1},
+  pages   = {146--158},
+  year    = {1975}
+}
+
+@book{cover2006elements,
+  author    = {Cover, Thomas M. and Thomas, Joy A.},
+  title     = {Elements of Information Theory},
+  publisher = {John Wiley \& Sons},
+  address   = {Hoboken, NJ},
+  edition   = {2nd},
+  year      = {2006}
+}
+
+@article{ackley1985learning,
+  author  = {Ackley, David H. and Hinton, Geoffrey E. and Sejnowski, Terrence J.},
+  title   = {A Learning Algorithm for {Boltzmann} Machines},
+  journal = {Cognitive Science},
+  volume  = {9},
+  number  = {1},
+  pages   = {147--169},
+  year    = {1985}
+}
+
+% ---------------------------------------------------------------------------
+% Language models
+% ---------------------------------------------------------------------------
+
+@article{bengio2003neural,
+  author  = {Bengio, Yoshua and Ducharme, R{\'e}jean and Vincent, Pascal and Jauvin, Christian},
+  title   = {A Neural Probabilistic Language Model},
+  journal = {Journal of Machine Learning Research},
+  volume  = {3},
+  pages   = {1137--1155},
+  year    = {2003}
+}
+
+@inproceedings{vaswani2017attention,
+  author    = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, Lukasz and Polosukhin, Illia},
+  title     = {Attention Is All You Need},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {30},
+  pages     = {5998--6008},
+  year      = {2017}
+}
+
+@article{radford2019language,
+  author  = {Radford, Alec and Wu, Jeffrey and Child, Rewon and Luan, David and Amodei, Dario and Sutskever, Ilya},
+  title   = {Language Models are Unsupervised Multitask Learners},
+  journal = {{OpenAI} Technical Report},
+  year    = {2019}
+}
+
+@inproceedings{brown2020language,
+  author    = {Brown, Tom B. and Mann, Benjamin and Ryder, Nick and Subbiah, Melanie and Kaplan, Jared and Dhariwal, Prafulla and Neelakantan, Arvind and Shyam, Pranav and Sastry, Girish and Askell, Amanda and others},
+  title     = {Language Models are Few-Shot Learners},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {33},
+  pages     = {1877--1901},
+  year      = {2020}
+}
+
+@article{touvron2023llama,
+  author  = {Touvron, Hugo and Lavril, Thibaut and Izacard, Gautier and Martinet, Xavier and Lachaux, Marie-Anne and Lacroix, Timoth{\'e}e and Rozi{\`e}re, Baptiste and Goyal, Naman and Hambro, Eric and Azhar, Faisal and others},
+  title   = {{LLaMA}: Open and Efficient Foundation Language Models},
+  journal = {arXiv preprint arXiv:2302.13971},
+  year    = {2023}
+}
+
+@article{touvron2023llama2,
+  author  = {Touvron, Hugo and Martin, Louis and Stone, Kevin and Albert, Peter and Almahairi, Amjad and Babaei, Yasmine and Bashlykov, Nikolay and Batra, Soumya and Bhargava, Prajjwal and Bhosale, Shruti and others},
+  title   = {{Llama} 2: Open Foundation and Fine-Tuned Chat Models},
+  journal = {arXiv preprint arXiv:2307.09288},
+  year    = {2023}
+}
+
+@article{gemma2024,
+  author  = {Mesnard, Thomas and Hardin, Cassidy and Dadashi, Robert and Bhupatiraju, Surya and Pathak, Shreya and Sifre, Laurent and Rivi{\`e}re, Morgane and Kale, Mihir Sanjay and Love, Juliette and Tafti, Pouya and others},
+  title   = {{Gemma}: Open Models Based on {Gemini} Research and Technology},
+  journal = {arXiv preprint arXiv:2403.08295},
+  year    = {2024}
+}
+
+@article{deepseek2025r1,
+  author  = {{DeepSeek-AI} and Guo, Daya and Yang, Dejian and Zhang, Haowei and Song, Junxiao and Wang, Peiyi and Zhu, Qihao and Xu, Runxin and Zhang, Ruoyu and Ma, Shirong and others},
+  title   = {{DeepSeek-R1}: Incentivizing Reasoning Capability in {LLMs} via Reinforcement Learning},
+  journal = {arXiv preprint arXiv:2501.12948},
+  year    = {2025}
+}
+
+@inproceedings{ouyang2022training,
+  author    = {Ouyang, Long and Wu, Jeffrey and Jiang, Xu and Almeida, Diogo and Wainwright, Carroll L. and Mishkin, Pamela and Zhang, Chong and Agarwal, Sandhini and Slama, Katarina and Ray, Alex and others},
+  title     = {Training Language Models to Follow Instructions with Human Feedback},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {35},
+  pages     = {27730--27744},
+  year      = {2022}
+}
+
+@article{bai2022training,
+  author  = {Bai, Yuntao and Jones, Andy and Ndousse, Kamal and Askell, Amanda and Chen, Anna and DasSarma, Nova and Drain, Dawn and Fort, Stanislav and Ganguli, Deep and Henighan, Tom and others},
+  title   = {Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback},
+  journal = {arXiv preprint arXiv:2204.05862},
+  year    = {2022}
+}
+
+@article{kadavath2022language,
+  author  = {Kadavath, Saurav and Conerly, Tom and Askell, Amanda and Henighan, Tom and Drain, Dawn and Perez, Ethan and Schiefer, Nicholas and Hatfield-Dodds, Zac and DasSarma, Nova and Tran-Johnson, Eli and others},
+  title   = {Language Models (Mostly) Know What They Know},
+  journal = {arXiv preprint arXiv:2207.05221},
+  year    = {2022}
+}
+
+@inproceedings{lee2022deduplicating,
+  author    = {Lee, Katherine and Ippolito, Daphne and Nystrom, Andrew and Zhang, Chiyuan and Eck, Douglas and Callison-Burch, Chris and Carlini, Nicholas},
+  title     = {Deduplicating Training Data Makes Language Models Better},
+  booktitle = {Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages     = {8424--8445},
+  year      = {2022}
+}
+
+% ---------------------------------------------------------------------------
+% Quantization
+% ---------------------------------------------------------------------------
+
+@inproceedings{dettmers2022gptq,
+  author    = {Frantar, Elias and Ashkboos, Saleh and Hoefler, Torsten and Alistarh, Dan},
+  title     = {{GPTQ}: Accurate Post-Training Quantization for Generative Pre-trained Transformers},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2023}
+}
+
+@inproceedings{lin2024awq,
+  author    = {Lin, Ji and Tang, Jiaming and Tang, Haotian and Yang, Shang and Dang, Xingyu and Han, Song},
+  title     = {{AWQ}: Activation-Aware Weight Quantization for On-Device {LLM} Compression and Acceleration},
+  booktitle = {Proceedings of Machine Learning and Systems},
+  volume    = {6},
+  pages     = {87--100},
+  year      = {2024}
+}
+
+% ---------------------------------------------------------------------------
+% Evaluation
+% ---------------------------------------------------------------------------
+
+@inproceedings{papineni2002bleu,
+  author    = {Papineni, Kishore and Roukos, Salim and Ward, Todd and Zhu, Wei-Jing},
+  title     = {{BLEU}: A Method for Automatic Evaluation of Machine Translation},
+  booktitle = {Proceedings of the 40th Annual Meeting of the Association for Computational Linguistics},
+  pages     = {311--318},
+  year      = {2002}
+}
+
+@inproceedings{lin2004rouge,
+  author    = {Lin, Chin-Yew},
+  title     = {{ROUGE}: A Package for Automatic Evaluation of Summaries},
+  booktitle = {Text Summarization Branches Out},
+  pages     = {74--81},
+  year      = {2004}
+}
+
+@inproceedings{zhang2020bertscore,
+  author    = {Zhang, Tianyi and Kishore, Varsha and Wu, Felix and Weinberger, Kilian Q. and Artzi, Yoav},
+  title     = {{BERTScore}: Evaluating Text Generation with {BERT}},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2020}
+}
+
+@inproceedings{pillutla2021mauve,
+  author    = {Pillutla, Krishna and Swayamdipta, Swabha and Zellers, Rowan and Thickstun, John and Welleck, Sean and Choi, Yejin and Harchaoui, Zaid},
+  title     = {{MAUVE}: Measuring the Gap Between Neural Text and Human Text using Divergence Frontiers},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {34},
+  pages     = {4816--4828},
+  year      = {2021}
+}
+
+@inproceedings{zhu2018texygen,
+  author    = {Zhu, Yaoming and Lu, Sidi and Zheng, Lei and Guo, Jiaxian and Zhang, Weinan and Wang, Jun and Yu, Yong},
+  title     = {Texygen: A Benchmarking Platform for Text Generation Models},
+  booktitle = {The 41st International {ACM} {SIGIR} Conference on Research and Development in Information Retrieval},
+  pages     = {1097--1100},
+  year      = {2018}
+}
+
+@inproceedings{hashimoto2019unifying,
+  author    = {Hashimoto, Tatsunori B. and Zhang, Hugh and Liang, Percy},
+  title     = {Unifying Human and Statistical Evaluation for Natural Language Generation},
+  booktitle = {Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies},
+  pages     = {1689--1701},
+  year      = {2019}
+}
+
+@inproceedings{zheng2023judging,
+  author    = {Zheng, Lianmin and Chiang, Wei-Lin and Sheng, Ying and Zhuang, Siyuan and Wu, Zhanghao and Zhuang, Yonghao and Lin, Zi and Li, Zhuohan and Li, Dacheng and Xing, Eric and others},
+  title     = {Judging {LLM}-as-a-Judge with {MT-Bench} and {Chatbot Arena}},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {36},
+  pages     = {46595--46623},
+  year      = {2023}
+}
+
+@inproceedings{chiang2023closer,
+  author    = {Chiang, Cheng-Han and Lee, Hung-yi},
+  title     = {Can Large Language Models Be an Alternative to Human Evaluations?},
+  booktitle = {Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages     = {15607--15631},
+  year      = {2023}
+}
+
+@inproceedings{dubois2024length,
+  author    = {Dubois, Yann and Galambosi, Bal{\'a}zs and Liang, Percy and Hashimoto, Tatsunori B.},
+  title     = {Length-Controlled {AlpacaEval}: A Simple Way to Debias Automatic Evaluators},
+  booktitle = {Conference on Language Modeling},
+  year      = {2024}
+}
+
+@inproceedings{wang2024pandalm,
+  author    = {Wang, Yidong and Yu, Zhuohao and Zeng, Zhengran and Yang, Linyi and Wang, Cunxiang and Chen, Hao and Jiang, Chaoya and Xie, Rui and Wang, Jindong and Xie, Xing and others},
+  title     = {{PandaLM}: An Automatic Evaluation Benchmark for {LLM} Instruction Tuning Optimization},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2024}
+}
+
+@inproceedings{li2024leveraging,
+  author    = {Li, Zhen and Xu, Xiaohan and Shen, Tao and Xu, Can and Gu, Jia-Chen and Lai, Yuxuan and Tao, Chongyang and Ma, Shuai},
+  title     = {Leveraging Large Language Models for {NLG} Evaluation: Advances and Challenges},
+  booktitle = {Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing},
+  pages     = {16028--16045},
+  year      = {2024}
+}
+
+@inproceedings{renze2024effect,
+  author    = {Renze, Matthew and Guven, Erhan},
+  title     = {The Effect of Sampling Temperature on Problem Solving in Large Language Models},
+  booktitle = {Findings of the Association for Computational Linguistics: {EMNLP} 2024},
+  year      = {2024}
+}
+
+@article{zhou2023instructionfollowing,
+  author  = {Zhou, Jeffrey and Lu, Tianjian and Mishra, Swaroop and Brahma, Siddhartha and Basu, Sujoy and Luan, Yi and Zhou, Denny and Hou, Le},
+  title   = {Instruction-Following Evaluation for Large Language Models},
+  journal = {arXiv preprint arXiv:2311.07911},
+  year    = {2023}
+}
+
+@techreport{krippendorff2011computing,
+  author      = {Krippendorff, Klaus},
+  title       = {Computing {Krippendorff's} Alpha-Reliability},
+  institution = {Annenberg School for Communication, University of Pennsylvania},
+  year        = {2011}
+}
+
+% ---------------------------------------------------------------------------
+% Surveys
+% ---------------------------------------------------------------------------
+
+@article{gatt2018survey,
+  author  = {Gatt, Albert and Krahmer, Emiel},
+  title   = {Survey of the State of the Art in Natural Language Generation: Core Tasks, Applications and Evaluation},
+  journal = {Journal of Artificial Intelligence Research},
+  volume  = {61},
+  pages   = {65--170},
+  year    = {2018}
+}
+
+@article{celikyilmaz2020evaluation,
+  author  = {Celikyilmaz, Asli and Clark, Elizabeth and Gao, Jianfeng},
+  title   = {Evaluation of Text Generation: A Survey},
+  journal = {arXiv preprint arXiv:2006.14799},
+  year    = {2020}
+}
+
+@article{minaee2024large,
+  author  = {Minaee, Shervin and Mikolov, Tomas and Nikzad, Narjes and Chenaghlu, Meysam and Socher, Richard and Amatriain, Xavier and Gao, Jianfeng},
+  title   = {Large Language Models: A Survey},
+  journal = {arXiv preprint arXiv:2402.06196},
+  year    = {2024}
+}
+
+@article{zhao2023survey,
+  author  = {Zhao, Wayne Xin and Zhou, Kun and Li, Junyi and Tang, Tianyi and Dong, Zican and Hou, Yupeng and Zhang, Beichen and Min, Yingqian and Zhang, Junjie and Liu, Peiyu and others},
+  title   = {A Survey of Large Language Models},
+  journal = {arXiv preprint arXiv:2303.18223},
+  year    = {2023}
+}
+
+@article{li2022pretrained,
+  author  = {Li, Junyi and Tang, Tianyi and Zhao, Wayne Xin and Nie, Jian-Yun and Wen, Ji-Rong},
+  title   = {Pre-trained Language Models for Text Generation: A Survey},
+  journal = {{ACM} Computing Surveys},
+  volume  = {56},
+  number  = {9},
+  pages   = {1--39},
+  year    = {2024}
+}
+
+% ---------------------------------------------------------------------------
+% Capability benchmarks and additional models
+% ---------------------------------------------------------------------------
+
+@misc{grattafiori2024llama3,
+  title         = {The {Llama} 3 Herd of Models},
+  author        = {Aaron Grattafiori and Abhimanyu Dubey and Abhinav Jauhri and Abhinav Pandey and Abhishek Kadian and Ahmad Al-Dahle and others},
+  year          = {2024},
+  eprint        = {2407.21783},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2407.21783}
+}
+
+@inproceedings{hendrycks2020measuring,
+  title     = {Measuring Massive Multitask Language Understanding},
+  author    = {Dan Hendrycks and Collin Burns and Steven Basart and Andy Zou and Mantas Mazeika and Dawn Song and Jacob Steinhardt},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2021},
+  url       = {https://openreview.net/forum?id=d7KBjmI3GmQ}
+}
+
+@misc{cobbe2021gsm8k,
+  title         = {Training Verifiers to Solve Math Word Problems},
+  author        = {Karl Cobbe and Vineet Kosaraju and Mohammad Bavarian and Mark Chen and Heewoo Jun and Lukasz Kaiser and Matthias Plappert and Jerry Tworek and Jacob Hilton and Reiichiro Nakano and Christopher Hesse and John Schulman},
+  year          = {2021},
+  eprint        = {2110.14168},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2110.14168}
+}
+
+@inproceedings{lin2022truthfulqa,
+  title     = {{TruthfulQA}: Measuring How Models Mimic Human Falsehoods},
+  author    = {Stephanie Lin and Jacob Hilton and Owain Evans},
+  booktitle = {Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages     = {3214--3252},
+  year      = {2022}
+}
+
+@inproceedings{joshi2017triviaqa,
+  title     = {{TriviaQA}: A Large Scale Distantly Supervised Challenge Dataset for Reading Comprehension},
+  author    = {Mandar Joshi and Eunsol Choi and Daniel S. Weld and Luke Zettlemoyer},
+  booktitle = {Proceedings of the 55th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages     = {1601--1611},
+  year      = {2017}
+}
+
+@misc{chen2021evaluating,
+  title         = {Evaluating Large Language Models Trained on Code},
+  author        = {Mark Chen and Jerry Tworek and Heewoo Jun and Qiming Yuan and Henrique Ponde de Oliveira Pinto and Jared Kaplan and Harri Edwards and Yuri Burda and Nicholas Joseph and Greg Brockman and others},
+  year          = {2021},
+  eprint        = {2107.03374},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2107.03374}
+}

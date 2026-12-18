@@ -1,0 +1,45 @@
+name: repetition_v1
+description: Longer prompts intended to expose repetitive or templated generation.
+prompts:
+  - id: border_travelogue
+    tags: [longform, narrative]
+    request_overrides:
+      max_tokens: 256
+    prompt: >
+      Continue a surreal travelogue about crossing a border where every passport checkpoint asks a different philosophical question.
+
+  - id: ship_ai_monologue
+    tags: [longform, monologue]
+    request_overrides:
+      max_tokens: 256
+    prompt: >
+      Write a monologue by a shipboard AI that has started to mistake weather reports for memories.
+
+  - id: underwater_laws
+    tags: [list, longform]
+    request_overrides:
+      max_tokens: 256
+    prompt: >
+      List and explain twelve impossible laws from a city built under a moving glacier. Make each law distinct.
+
+  - id: campfire_escalation
+    tags: [story, longform]
+    request_overrides:
+      max_tokens: 256
+    prompt: >
+      Tell a campfire story that escalates cleanly in each paragraph without falling back on the same scare beat.
+
+  - id: omen_catalog
+    tags: [list, creative]
+    request_overrides:
+      max_tokens: 256
+    prompt: >
+      Produce a catalog of ominous signs that suggest a town has begun to dream the same dream. Avoid repeated phrasing.
+
+  - id: archive_of_echoes
+    tags: [story, description]
+    request_overrides:
+      max_tokens: 256
+    prompt: >
+      Write the opening of a story set in an archive where spoken words are stored in glass jars and occasionally leak.
+

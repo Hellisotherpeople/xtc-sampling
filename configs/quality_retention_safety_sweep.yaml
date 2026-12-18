@@ -1,0 +1,70 @@
+name: quality_retention_safety_sweep
+description: Fine-grained XTC probability sweep on structured extraction and constrained rewrite tasks to identify the highest-probability region that preserves fidelity.
+api_base: http://127.0.0.1:5005
+model_name: gemma-3-27b-it-abliterated-v2.q4_k_m.gguf
+prompt_suite: ../prompt_suites/quality_retention_v2.yaml
+samples_per_prompt: 5
+seed_start: 12100
+prompt_seed_stride: 1000
+load_args:
+  gpu_layers: 63
+  ctx_size: 8192
+  threads: 0
+  threads_batch: 0
+  batch_size: 256
+  cache_type: q4_0
+generation_defaults:
+  max_tokens: 96
+  temperature: 0.2
+  top_p: 1.0
+  top_k: 0
+  min_p: 0.0
+  typical_p: 1.0
+  repetition_penalty: 1.0
+  stream: false
+  enable_thinking: false
+semantic:
+  enabled: false
+analysis:
+  baseline_condition: baseline
+  significance_metrics:
+    - eval_pass_rate
+    - field_match_rate
+    - json_format_valid_rate
+    - contains_rate
+  bootstrap_trials: 2500
+  permutation_trials: 6000
+conditions:
+  - name: baseline
+    params:
+      xtc_probability: 0.0
+      xtc_threshold: 0.1
+  - name: xtc_p005
+    params:
+      xtc_probability: 0.05
+      xtc_threshold: 0.1
+  - name: xtc_p010
+    params:
+      xtc_probability: 0.10
+      xtc_threshold: 0.1
+  - name: xtc_p015
+    params:
+      xtc_probability: 0.15
+      xtc_threshold: 0.1
+  - name: xtc_p020
+    params:
+      xtc_probability: 0.20
+      xtc_threshold: 0.1
+  - name: xtc_p030
+    params:
+      xtc_probability: 0.30
+      xtc_threshold: 0.1
+  - name: xtc_p050
+    params:
+      xtc_probability: 0.50
+      xtc_threshold: 0.1
+diagnostics:
+  first_token_xtc: false
+  trace_tokens: 0
+  trace_samples_per_prompt: 0
+  top_logits: 32

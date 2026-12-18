@@ -1,0 +1,278 @@
+{
+  "temp_110": {
+    "unique_rate": {
+      "goal": "higher",
+      "mean_diff_condition_minus_baseline": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "p_value_two_sided": 1.0,
+      "paired_prompt_count": 24,
+      "wins": 0,
+      "ties": 24,
+      "losses": 0
+    },
+    "distinct_2": {
+      "goal": "higher",
+      "mean_diff_condition_minus_baseline": 0.019045686013678637,
+      "ci_low": 0.007394642261135596,
+      "ci_high": 0.029465130702857834,
+      "p_value_two_sided": 0.003199360127974405,
+      "paired_prompt_count": 24,
+      "wins": 20,
+      "ties": 0,
+      "losses": 4
+    },
+    "self_bleu_4": {
+      "goal": "lower",
+      "mean_diff_condition_minus_baseline": -0.031482788147921825,
+      "ci_low": -0.047322341716733815,
+      "ci_high": -0.01470583980427471,
+      "p_value_two_sided": 0.0015996800639872025,
+      "paired_prompt_count": 24,
+      "wins": 20,
+      "ties": 0,
+      "losses": 4
+    },
+    "repeat_trigram_rate": {
+      "goal": "lower",
+      "mean_diff_condition_minus_baseline": -0.0013528210715126098,
+      "ci_low": -0.006310731270058704,
+      "ci_high": 0.0025669544887654996,
+      "p_value_two_sided": 0.6836632673465307,
+      "paired_prompt_count": 24,
+      "wins": 11,
+      "ties": 2,
+      "losses": 11
+    }
+  },
+  "top_p_095": {
+    "unique_rate": {
+      "goal": "higher",
+      "mean_diff_condition_minus_baseline": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "p_value_two_sided": 1.0,
+      "paired_prompt_count": 24,
+      "wins": 0,
+      "ties": 24,
+      "losses": 0
+    },
+    "distinct_2": {
+      "goal": "higher",
+      "mean_diff_condition_minus_baseline": -0.02531319077084147,
+      "ci_low": -0.04159443072920642,
+      "ci_high": -0.009528314551515527,
+      "p_value_two_sided": 0.00599880023995201,
+      "paired_prompt_count": 24,
+      "wins": 8,
+      "ties": 0,
+      "losses": 16
+    },
+    "self_bleu_4": {
+      "goal": "lower",
+      "mean_diff_condition_minus_baseline": 0.030363879399333663,
+      "ci_low": 0.006121438948909194,
+      "ci_high": 0.05744934510378837,
+      "p_value_two_sided": 0.028394321135772844,
+      "paired_prompt_count": 24,
+      "wins": 8,
+      "ties": 0,
+      "losses": 16
+    },
+    "repeat_trigram_rate": {
+      "goal": "lower",
+      "mean_diff_condition_minus_baseline": 0.0009421716772436064,
+      "ci_low": -0.003077873183381686,
+      "ci_high": 0.0057808852911164455,
+      "p_value_two_sided": 0.7202559488102379,
+      "paired_prompt_count": 24,
+      "wins": 12,
+      "ties": 2,
+      "losses": 10
+    }
+  },
+  "typical_095": {
+    "unique_rate": {
+      "goal": "higher",
+      "mean_diff_condition_minus_baseline": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "p_value_two_sided": 1.0,
+      "paired_prompt_count": 24,
+      "wins": 0,
+      "ties": 24,
+      "losses": 0
+    },
+    "distinct_2": {
+      "goal": "higher",
+      "mean_diff_condition_minus_baseline": -0.030671040312804893,
+      "ci_low": -0.05188058466380778,
+      "ci_high": -0.01054232604523006,
+      "p_value_two_sided": 0.010197960407918417,
+      "paired_prompt_count": 24,
+      "wins": 7,
+      "ties": 0,
+      "losses": 17
+    },
+    "self_bleu_4": {
+      "goal": "lower",
+      "mean_diff_condition_minus_baseline": 0.032867566383959886,
+      "ci_low": 0.0042872831255899475,
+      "ci_high": 0.06061455528174364,
+      "p_value_two_sided": 0.033393321335732855,
+      "paired_prompt_count": 24,
+      "wins": 8,
+      "ties": 0,
+      "losses": 16
+    },
+    "repeat_trigram_rate": {
+      "goal": "lower",
+      "mean_diff_condition_minus_baseline": -0.0006587797286825882,
+      "ci_low": -0.0035537528511678405,
+      "ci_high": 0.0022037787549871388,
+      "p_value_two_sided": 0.6638672265546891,
+      "paired_prompt_count": 24,
+      "wins": 9,
+      "ties": 2,
+      "losses": 13
+    }
+  },
+  "xtc_light": {
+    "unique_rate": {
+      "goal": "higher",
+      "mean_diff_condition_minus_baseline": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "p_value_two_sided": 1.0,
+      "paired_prompt_count": 24,
+      "wins": 0,
+      "ties": 24,
+      "losses": 0
+    },
+    "distinct_2": {
+      "goal": "higher",
+      "mean_diff_condition_minus_baseline": 0.03645695498512109,
+      "ci_low": 0.02481448947702817,
+      "ci_high": 0.04815823172718313,
+      "p_value_two_sided": 0.0001999600079984003,
+      "paired_prompt_count": 24,
+      "wins": 22,
+      "ties": 0,
+      "losses": 2
+    },
+    "self_bleu_4": {
+      "goal": "lower",
+      "mean_diff_condition_minus_baseline": -0.05909245655324535,
+      "ci_low": -0.07524297767288,
+      "ci_high": -0.04254091071105848,
+      "p_value_two_sided": 0.0001999600079984003,
+      "paired_prompt_count": 24,
+      "wins": 22,
+      "ties": 0,
+      "losses": 2
+    },
+    "repeat_trigram_rate": {
+      "goal": "lower",
+      "mean_diff_condition_minus_baseline": -0.005710510198943708,
+      "ci_low": -0.014391131088221829,
+      "ci_high": 0.00019421923879818547,
+      "p_value_two_sided": 0.10997800439912017,
+      "paired_prompt_count": 24,
+      "wins": 15,
+      "ties": 1,
+      "losses": 8
+    }
+  },
+  "xtc_medium": {
+    "unique_rate": {
+      "goal": "higher",
+      "mean_diff_condition_minus_baseline": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "p_value_two_sided": 1.0,
+      "paired_prompt_count": 24,
+      "wins": 0,
+      "ties": 24,
+      "losses": 0
+    },
+    "distinct_2": {
+      "goal": "higher",
+      "mean_diff_condition_minus_baseline": 0.0449918136866988,
+      "ci_low": 0.03306468505823929,
+      "ci_high": 0.056036177187066924,
+      "p_value_two_sided": 0.0001999600079984003,
+      "paired_prompt_count": 24,
+      "wins": 23,
+      "ties": 0,
+      "losses": 1
+    },
+    "self_bleu_4": {
+      "goal": "lower",
+      "mean_diff_condition_minus_baseline": -0.07000008163625901,
+      "ci_low": -0.0844793342034199,
+      "ci_high": -0.05670067061236084,
+      "p_value_two_sided": 0.0001999600079984003,
+      "paired_prompt_count": 24,
+      "wins": 24,
+      "ties": 0,
+      "losses": 0
+    },
+    "repeat_trigram_rate": {
+      "goal": "lower",
+      "mean_diff_condition_minus_baseline": -0.004347458134017712,
+      "ci_low": -0.012800189921397776,
+      "ci_high": 0.0021505562893301237,
+      "p_value_two_sided": 0.3613277344531094,
+      "paired_prompt_count": 24,
+      "wins": 13,
+      "ties": 2,
+      "losses": 9
+    }
+  },
+  "xtc_strong": {
+    "unique_rate": {
+      "goal": "higher",
+      "mean_diff_condition_minus_baseline": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "p_value_two_sided": 1.0,
+      "paired_prompt_count": 24,
+      "wins": 0,
+      "ties": 24,
+      "losses": 0
+    },
+    "distinct_2": {
+      "goal": "higher",
+      "mean_diff_condition_minus_baseline": 0.08571201598454255,
+      "ci_low": 0.06948249217674629,
+      "ci_high": 0.10574427960989562,
+      "p_value_two_sided": 0.0001999600079984003,
+      "paired_prompt_count": 24,
+      "wins": 24,
+      "ties": 0,
+      "losses": 0
+    },
+    "self_bleu_4": {
+      "goal": "lower",
+      "mean_diff_condition_minus_baseline": -0.11375660983338447,
+      "ci_low": -0.1301886820750082,
+      "ci_high": -0.09839250115211631,
+      "p_value_two_sided": 0.0001999600079984003,
+      "paired_prompt_count": 24,
+      "wins": 24,
+      "ties": 0,
+      "losses": 0
+    },
+    "repeat_trigram_rate": {
+      "goal": "lower",
+      "mean_diff_condition_minus_baseline": -0.01093937946692144,
+      "ci_low": -0.027563118302714584,
+      "ci_high": -0.0002541907280518593,
+      "p_value_two_sided": 0.07438512297540492,
+      "paired_prompt_count": 24,
+      "wins": 14,
+      "ties": 2,
+      "losses": 8
+    }
+  }
+}

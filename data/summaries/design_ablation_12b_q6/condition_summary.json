@@ -1,0 +1,762 @@
+{
+  "baseline_custom": {
+    "chamfer_dist": {
+      "mean": 0.1592120743128163,
+      "ci95": 0.02451897004017777,
+      "count": 24
+    },
+    "compression_gzip": {
+      "mean": 3.011836116798229,
+      "ci95": 0.6736038124882008,
+      "count": 24
+    },
+    "compression_xz": {
+      "mean": 2.8071681502465387,
+      "ci95": 0.5836311903477962,
+      "count": 24
+    },
+    "distinct_1": {
+      "mean": 0.25518008954187843,
+      "ci95": 0.04801384206331009,
+      "count": 24
+    },
+    "distinct_2": {
+      "mean": 0.5036577663552041,
+      "ci95": 0.09229720088364213,
+      "count": 24
+    },
+    "distinct_3": {
+      "mean": 0.6009034944217204,
+      "ci95": 0.10692291037907867,
+      "count": 24
+    },
+    "duplicate_sentence_rate": {
+      "mean": 0.0,
+      "ci95": 0.0,
+      "count": 24
+    },
+    "embedding_pairwise_cosine_distance": {
+      "mean": 0.2177670444530193,
+      "ci95": 0.030673250483192055,
+      "count": 24
+    },
+    "homogenization_bleu": {
+      "mean": 0.3138544816541963,
+      "ci95": 0.07607162002013482,
+      "count": 24
+    },
+    "homogenization_rougel": {
+      "mean": 0.4308316600675948,
+      "ci95": 0.06741262908089374,
+      "count": 24
+    },
+    "max_token_run": {
+      "mean": 80.83333333333333,
+      "ci95": 74.56498825085565,
+      "count": 24
+    },
+    "mean_completion_tokens": {
+      "mean": 160.0,
+      "ci95": 0.0,
+      "count": 24
+    },
+    "mean_length_tokens": {
+      "mean": 255.70000000000002,
+      "ci95": 76.5136666212389,
+      "count": 24
+    },
+    "ngram_diversity_3": {
+      "mean": 1.3635451198918507,
+      "ci95": 0.24636684258432417,
+      "count": 24
+    },
+    "ngram_diversity_4": {
+      "mean": 2.0203286375340186,
+      "ci95": 0.3564702301520706,
+      "count": 24
+    },
+    "outputs": {
+      "mean": 5.0,
+      "ci95": 0.0,
+      "count": 24
+    },
+    "pairwise_jaccard_2": {
+      "mean": 0.16158532984111706,
+      "ci95": 0.028776081961763744,
+      "count": 24
+    },
+    "pairwise_rouge_l": {
+      "mean": 0.4308316600675948,
+      "ci95": 0.06741262908089374,
+      "count": 24
+    },
+    "remote_clique": {
+      "mean": 0.17421363556241543,
+      "ci95": 0.024538600386553647,
+      "count": 24
+    },
+    "repeat_bigram_rate": {
+      "mean": 0.2882738902305647,
+      "ci95": 0.10106664840307067,
+      "count": 24
+    },
+    "repeat_trigram_rate": {
+      "mean": 0.21973606548677727,
+      "ci95": 0.10635229835407889,
+      "count": 24
+    },
+    "self_bleu_4": {
+      "mean": 0.4818934792274607,
+      "ci95": 0.08239420791175929,
+      "count": 24
+    },
+    "self_repetition": {
+      "mean": 4.369005863065761,
+      "ci95": 0.3609864348547152,
+      "count": 24
+    },
+    "semantic_cluster_count": {
+      "mean": 3.4166666666666665,
+      "ci95": 0.5265139202457618,
+      "count": 24
+    },
+    "semantic_cluster_entropy": {
+      "mean": 1.5469804410517953,
+      "ci95": 0.29106191761995837,
+      "count": 24
+    },
+    "stop_rate": {
+      "mean": 0.0,
+      "ci95": 0.0,
+      "count": 24
+    },
+    "template_rate": {
+      "mean": 1.0,
+      "ci95": 0.0,
+      "count": 24
+    },
+    "templates_per_token": {
+      "mean": 0.23647720391298332,
+      "ci95": 0.04516300003975168,
+      "count": 24
+    },
+    "tokens_per_second": {
+      "mean": 14.207676257565575,
+      "ci95": 0.35232063903403865,
+      "count": 24
+    },
+    "unique_rate": {
+      "mean": 1.0,
+      "ci95": 0.0,
+      "count": 24
+    }
+  },
+  "xtc_drop_top1_only": {
+    "chamfer_dist": {
+      "mean": 0.17171873113164782,
+      "ci95": 0.021439036919951387,
+      "count": 24
+    },
+    "compression_gzip": {
+      "mean": 2.519992981852423,
+      "ci95": 0.3082157435363066,
+      "count": 24
+    },
+    "compression_xz": {
+      "mean": 2.3897695766026716,
+      "ci95": 0.27992718780088843,
+      "count": 24
+    },
+    "distinct_1": {
+      "mean": 0.2814237895084479,
+      "ci95": 0.0453327300897711,
+      "count": 24
+    },
+    "distinct_2": {
+      "mean": 0.5508938446447589,
+      "ci95": 0.08581584047257254,
+      "count": 24
+    },
+    "distinct_3": {
+      "mean": 0.6433381315080401,
+      "ci95": 0.09668788772169318,
+      "count": 24
+    },
+    "duplicate_sentence_rate": {
+      "mean": 0.0,
+      "ci95": 0.0,
+      "count": 24
+    },
+    "embedding_pairwise_cosine_distance": {
+      "mean": 0.22155532422142804,
+      "ci95": 0.02657196690678827,
+      "count": 24
+    },
+    "homogenization_bleu": {
+      "mean": 0.24632236553083656,
+      "ci95": 0.03718194576353403,
+      "count": 24
+    },
+    "homogenization_rougel": {
+      "mean": 0.37039688693329176,
+      "ci95": 0.0360579744224048,
+      "count": 24
+    },
+    "max_token_run": {
+      "mean": 51.68333333333334,
+      "ci95": 47.620231121222496,
+      "count": 24
+    },
+    "mean_completion_tokens": {
+      "mean": 160.0,
+      "ci95": 0.0,
+      "count": 24
+    },
+    "mean_length_tokens": {
+      "mean": 232.875,
+      "ci95": 55.281824372279324,
+      "count": 24
+    },
+    "ngram_diversity_3": {
+      "mean": 1.479258834218261,
+      "ci95": 0.22702138435821578,
+      "count": 24
+    },
+    "ngram_diversity_4": {
+      "mean": 2.1767664306442667,
+      "ci95": 0.3263776753767288,
+      "count": 24
+    },
+    "outputs": {
+      "mean": 5.0,
+      "ci95": 0.0,
+      "count": 24
+    },
+    "pairwise_jaccard_2": {
+      "mean": 0.12590243653199287,
+      "ci95": 0.020152053318433717,
+      "count": 24
+    },
+    "pairwise_rouge_l": {
+      "mean": 0.37039688693329176,
+      "ci95": 0.0360579744224048,
+      "count": 24
+    },
+    "remote_clique": {
+      "mean": 0.17724425937714242,
+      "ci95": 0.021257573525430614,
+      "count": 24
+    },
+    "repeat_bigram_rate": {
+      "mean": 0.26234731453179433,
+      "ci95": 0.09112543867868135,
+      "count": 24
+    },
+    "repeat_trigram_rate": {
+      "mean": 0.19747231329722723,
+      "ci95": 0.09404983091726479,
+      "count": 24
+    },
+    "self_bleu_4": {
+      "mean": 0.42142189235584887,
+      "ci95": 0.06576715758447657,
+      "count": 24
+    },
+    "self_repetition": {
+      "mean": 4.286278989446846,
+      "ci95": 0.2909333083015274,
+      "count": 24
+    },
+    "semantic_cluster_count": {
+      "mean": 3.5833333333333335,
+      "ci95": 0.552317471543297,
+      "count": 24
+    },
+    "semantic_cluster_entropy": {
+      "mean": 1.6136471077182215,
+      "ci95": 0.30246366329115537,
+      "count": 24
+    },
+    "stop_rate": {
+      "mean": 0.0,
+      "ci95": 0.0,
+      "count": 24
+    },
+    "template_rate": {
+      "mean": 1.0,
+      "ci95": 0.0,
+      "count": 24
+    },
+    "templates_per_token": {
+      "mean": 0.21958542412584106,
+      "ci95": 0.04291415389675208,
+      "count": 24
+    },
+    "tokens_per_second": {
+      "mean": 14.259944403965969,
+      "ci95": 0.3032155287970414,
+      "count": 24
+    },
+    "unique_rate": {
+      "mean": 1.0,
+      "ci95": 0.0,
+      "count": 24
+    }
+  },
+  "xtc_keep_least": {
+    "chamfer_dist": {
+      "mean": 0.19189715748446137,
+      "ci95": 0.02198624199245413,
+      "count": 24
+    },
+    "compression_gzip": {
+      "mean": 2.2519682555109246,
+      "ci95": 0.08065578446737777,
+      "count": 24
+    },
+    "compression_xz": {
+      "mean": 2.151349615368492,
+      "ci95": 0.07579827104373106,
+      "count": 24
+    },
+    "distinct_1": {
+      "mean": 0.30271567677722655,
+      "ci95": 0.04347967669999434,
+      "count": 24
+    },
+    "distinct_2": {
+      "mean": 0.5757465995420529,
+      "ci95": 0.07607198574090253,
+      "count": 24
+    },
+    "distinct_3": {
+      "mean": 0.6700005199079927,
+      "ci95": 0.08020182554397155,
+      "count": 24
+    },
+    "duplicate_sentence_rate": {
+      "mean": 0.0,
+      "ci95": 0.0,
+      "count": 24
+    },
+    "embedding_pairwise_cosine_distance": {
+      "mean": 0.24134195996276142,
+      "ci95": 0.026836682998175633,
+      "count": 24
+    },
+    "homogenization_bleu": {
+      "mean": 0.2371492746187588,
+      "ci95": 0.036728256035920274,
+      "count": 24
+    },
+    "homogenization_rougel": {
+      "mean": 0.3517924640363315,
+      "ci95": 0.03350006695208923,
+      "count": 24
+    },
+    "max_token_run": {
+      "mean": 20.116666666666667,
+      "ci95": 18.402863582569083,
+      "count": 24
+    },
+    "mean_completion_tokens": {
+      "mean": 160.0,
+      "ci95": 0.0,
+      "count": 24
+    },
+    "mean_length_tokens": {
+      "mean": 208.3,
+      "ci95": 27.345112752012746,
+      "count": 24
+    },
+    "ngram_diversity_3": {
+      "mean": 1.5519310757938518,
+      "ci95": 0.19863610223454892,
+      "count": 24
+    },
+    "ngram_diversity_4": {
+      "mean": 2.282717602091827,
+      "ci95": 0.27594638961758483,
+      "count": 24
+    },
+    "outputs": {
+      "mean": 5.0,
+      "ci95": 0.0,
+      "count": 24
+    },
+    "pairwise_jaccard_2": {
+      "mean": 0.1171381426751468,
+      "ci95": 0.018612854448354338,
+      "count": 24
+    },
+    "pairwise_rouge_l": {
+      "mean": 0.3517924640363315,
+      "ci95": 0.03350006695208923,
+      "count": 24
+    },
+    "remote_clique": {
+      "mean": 0.19307356797020914,
+      "ci95": 0.0214693463985405,
+      "count": 24
+    },
+    "repeat_bigram_rate": {
+      "mean": 0.24425772864764322,
+      "ci95": 0.07743665733976934,
+      "count": 24
+    },
+    "repeat_trigram_rate": {
+      "mean": 0.17509284148632454,
+      "ci95": 0.07345636875290619,
+      "count": 24
+    },
+    "self_bleu_4": {
+      "mean": 0.3749622569803132,
+      "ci95": 0.049154547910842,
+      "count": 24
+    },
+    "self_repetition": {
+      "mean": 4.291759958710962,
+      "ci95": 0.27309991427375,
+      "count": 24
+    },
+    "semantic_cluster_count": {
+      "mean": 4.166666666666667,
+      "ci95": 0.46697091531356894,
+      "count": 24
+    },
+    "semantic_cluster_entropy": {
+      "mean": 1.91259963255838,
+      "ci95": 0.2538432161369136,
+      "count": 24
+    },
+    "stop_rate": {
+      "mean": 0.0,
+      "ci95": 0.0,
+      "count": 24
+    },
+    "template_rate": {
+      "mean": 0.9916666666666667,
+      "ci95": 0.016333333333333328,
+      "count": 24
+    },
+    "templates_per_token": {
+      "mean": 0.2173207280126652,
+      "ci95": 0.04112622602590996,
+      "count": 24
+    },
+    "tokens_per_second": {
+      "mean": 14.2885827207761,
+      "ci95": 0.2213890165743846,
+      "count": 24
+    },
+    "unique_rate": {
+      "mean": 1.0,
+      "ci95": 0.0,
+      "count": 24
+    }
+  },
+  "xtc_keep_random": {
+    "chamfer_dist": {
+      "mean": 0.18624775461311133,
+      "ci95": 0.02347508252057667,
+      "count": 24
+    },
+    "compression_gzip": {
+      "mean": 2.5122508451358225,
+      "ci95": 0.2777443191620099,
+      "count": 24
+    },
+    "compression_xz": {
+      "mean": 2.380924341743786,
+      "ci95": 0.24712215656583708,
+      "count": 24
+    },
+    "distinct_1": {
+      "mean": 0.2726301679605585,
+      "ci95": 0.04922142386378716,
+      "count": 24
+    },
+    "distinct_2": {
+      "mean": 0.529460521197714,
+      "ci95": 0.09159461951404962,
+      "count": 24
+    },
+    "distinct_3": {
+      "mean": 0.6217329045665806,
+      "ci95": 0.10244033416863321,
+      "count": 24
+    },
+    "duplicate_sentence_rate": {
+      "mean": 0.0008333333333333334,
+      "ci95": 0.0016333333333333336,
+      "count": 24
+    },
+    "embedding_pairwise_cosine_distance": {
+      "mean": 0.24659664896345007,
+      "ci95": 0.03301293815931285,
+      "count": 24
+    },
+    "homogenization_bleu": {
+      "mean": 0.23311274465020124,
+      "ci95": 0.05667075567679858,
+      "count": 24
+    },
+    "homogenization_rougel": {
+      "mean": 0.36170833042967737,
+      "ci95": 0.05300617878777897,
+      "count": 24
+    },
+    "max_token_run": {
+      "mean": 56.53333333333333,
+      "ci95": 43.52231613792702,
+      "count": 24
+    },
+    "mean_completion_tokens": {
+      "mean": 160.0,
+      "ci95": 0.0,
+      "count": 24
+    },
+    "mean_length_tokens": {
+      "mean": 238.3,
+      "ci95": 51.325907742242784,
+      "count": 24
+    },
+    "ngram_diversity_3": {
+      "mean": 1.4270801310073908,
+      "ci95": 0.24236756622424452,
+      "count": 24
+    },
+    "ngram_diversity_4": {
+      "mean": 2.1018653475622613,
+      "ci95": 0.346695642957734,
+      "count": 24
+    },
+    "outputs": {
+      "mean": 5.0,
+      "ci95": 0.0,
+      "count": 24
+    },
+    "pairwise_jaccard_2": {
+      "mean": 0.11966940636144248,
+      "ci95": 0.023043351014571868,
+      "count": 24
+    },
+    "pairwise_rouge_l": {
+      "mean": 0.36170833042967737,
+      "ci95": 0.05300617878777897,
+      "count": 24
+    },
+    "remote_clique": {
+      "mean": 0.19727731917076005,
+      "ci95": 0.026410350527450277,
+      "count": 24
+    },
+    "repeat_bigram_rate": {
+      "mean": 0.27784813532923247,
+      "ci95": 0.09199080159503505,
+      "count": 24
+    },
+    "repeat_trigram_rate": {
+      "mean": 0.21196692962801145,
+      "ci95": 0.09341200227694664,
+      "count": 24
+    },
+    "self_bleu_4": {
+      "mean": 0.39155351691391027,
+      "ci95": 0.0706363956112523,
+      "count": 24
+    },
+    "self_repetition": {
+      "mean": 4.0614955479422274,
+      "ci95": 0.3829097927279971,
+      "count": 24
+    },
+    "semantic_cluster_count": {
+      "mean": 4.0,
+      "ci95": 0.540643738680023,
+      "count": 24
+    },
+    "semantic_cluster_entropy": {
+      "mean": 1.8095618994203448,
+      "ci95": 0.30026902702435376,
+      "count": 24
+    },
+    "stop_rate": {
+      "mean": 0.0,
+      "ci95": 0.0,
+      "count": 24
+    },
+    "template_rate": {
+      "mean": 0.975,
+      "ci95": 0.03588164926007706,
+      "count": 24
+    },
+    "templates_per_token": {
+      "mean": 0.18399611608799746,
+      "ci95": 0.041422745354689955,
+      "count": 24
+    },
+    "tokens_per_second": {
+      "mean": 14.234481208135666,
+      "ci95": 0.28228082051285963,
+      "count": 24
+    },
+    "unique_rate": {
+      "mean": 1.0,
+      "ci95": 0.0,
+      "count": 24
+    }
+  },
+  "xtc_keep_second": {
+    "chamfer_dist": {
+      "mean": 0.18009639482102222,
+      "ci95": 0.026732109119380863,
+      "count": 24
+    },
+    "compression_gzip": {
+      "mean": 2.420244644342962,
+      "ci95": 0.24374815995548516,
+      "count": 24
+    },
+    "compression_xz": {
+      "mean": 2.293479777214613,
+      "ci95": 0.22047431944298007,
+      "count": 24
+    },
+    "distinct_1": {
+      "mean": 0.28646196929610274,
+      "ci95": 0.040546490336224233,
+      "count": 24
+    },
+    "distinct_2": {
+      "mean": 0.5524923005149153,
+      "ci95": 0.0748340593811769,
+      "count": 24
+    },
+    "distinct_3": {
+      "mean": 0.6430051681581136,
+      "ci95": 0.08360590030289017,
+      "count": 24
+    },
+    "duplicate_sentence_rate": {
+      "mean": 0.0008333333333333334,
+      "ci95": 0.0016333333333333336,
+      "count": 24
+    },
+    "embedding_pairwise_cosine_distance": {
+      "mean": 0.22829152152088214,
+      "ci95": 0.03022534563011389,
+      "count": 24
+    },
+    "homogenization_bleu": {
+      "mean": 0.2646800094078881,
+      "ci95": 0.0466909555514683,
+      "count": 24
+    },
+    "homogenization_rougel": {
+      "mean": 0.3821836109127539,
+      "ci95": 0.04451975350554243,
+      "count": 24
+    },
+    "max_token_run": {
+      "mean": 25.866666666666667,
+      "ci95": 28.047585873190755,
+      "count": 24
+    },
+    "mean_completion_tokens": {
+      "mean": 160.0,
+      "ci95": 0.0,
+      "count": 24
+    },
+    "mean_length_tokens": {
+      "mean": 218.45833333333331,
+      "ci95": 47.062455809039314,
+      "count": 24
+    },
+    "ngram_diversity_3": {
+      "mean": 1.485380808538424,
+      "ci95": 0.19798817291210186,
+      "count": 24
+    },
+    "ngram_diversity_4": {
+      "mean": 2.1830245223323024,
+      "ci95": 0.28281631640898025,
+      "count": 24
+    },
+    "outputs": {
+      "mean": 5.0,
+      "ci95": 0.0,
+      "count": 24
+    },
+    "pairwise_jaccard_2": {
+      "mean": 0.13014585467316755,
+      "ci95": 0.021528662378389456,
+      "count": 24
+    },
+    "pairwise_rouge_l": {
+      "mean": 0.3821836109127539,
+      "ci95": 0.04451975350554243,
+      "count": 24
+    },
+    "remote_clique": {
+      "mean": 0.1826332172167057,
+      "ci95": 0.024180276504091113,
+      "count": 24
+    },
+    "repeat_bigram_rate": {
+      "mean": 0.26033479261449854,
+      "ci95": 0.08087255810780719,
+      "count": 24
+    },
+    "repeat_trigram_rate": {
+      "mean": 0.1947649338303115,
+      "ci95": 0.08268627879472358,
+      "count": 24
+    },
+    "self_bleu_4": {
+      "mean": 0.41990636350155675,
+      "ci95": 0.06288979414131207,
+      "count": 24
+    },
+    "self_repetition": {
+      "mean": 4.362970606618706,
+      "ci95": 0.2989307413151952,
+      "count": 24
+    },
+    "semantic_cluster_count": {
+      "mean": 3.5833333333333335,
+      "ci95": 0.588906708325785,
+      "count": 24
+    },
+    "semantic_cluster_entropy": {
+      "mean": 1.6065241662826706,
+      "ci95": 0.32640734287358786,
+      "count": 24
+    },
+    "stop_rate": {
+      "mean": 0.0,
+      "ci95": 0.0,
+      "count": 24
+    },
+    "template_rate": {
+      "mean": 1.0,
+      "ci95": 0.0,
+      "count": 24
+    },
+    "templates_per_token": {
+      "mean": 0.237450528654693,
+      "ci95": 0.04800329111118349,
+      "count": 24
+    },
+    "tokens_per_second": {
+      "mean": 14.293623009703989,
+      "ci95": 0.30120066768171777,
+      "count": 24
+    },
+    "unique_rate": {
+      "mean": 1.0,
+      "ci95": 0.0,
+      "count": 24
+    }
+  }
+}

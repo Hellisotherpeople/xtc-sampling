@@ -1,0 +1,122 @@
+name: creative_eval_v2
+description: Broader evaluation suite for the main open-ended diversity and interestingness claims.
+prompts:
+  - id: tidal_station
+    tags: [description, creative]
+    prompt: >
+      Write one vivid sentence about a train station that appears only at low tide.
+
+  - id: ash_librarian
+    tags: [dialogue, creative]
+    prompt: >
+      Write a short exchange between a librarian and a fire that insists it only burns bad metaphors.
+
+  - id: stitched_constellation
+    tags: [description, style]
+    prompt: >
+      Describe an embroidered night sky as if it were a historical artifact.
+
+  - id: glass_viaduct
+    tags: [scene, sensory]
+    prompt: >
+      Describe walking across a glass viaduct at dusk while freight trains thunder below.
+
+  - id: snowfall_ledger
+    tags: [story, premise]
+    prompt: >
+      Open a story in which every snowfall is recorded as a debt someone will eventually have to repay.
+
+  - id: borrowed_echoes
+    tags: [story, creative]
+    prompt: >
+      Begin a tale about a city that rents out echoes the way other places rent umbrellas.
+
+  - id: oath_gardener
+    tags: [dialogue, creative]
+    prompt: >
+      Write a brief conversation between a gardener and an oath that has started growing roots.
+
+  - id: impossible_pharmacy
+    tags: [branding, ideation]
+    prompt: >
+      Invent a name and a two-sentence pitch for a pharmacy that dispenses remedies for abstract problems.
+
+  - id: museum_tag
+    tags: [description, style]
+    prompt: >
+      Write a museum placard for an artifact called "The Compass That Preferred Regret."
+
+  - id: quiet_substation
+    tags: [poetry, creative]
+    prompt: >
+      Write a compact free-verse poem about the last minute of silence inside an electrical substation before dawn.
+
+  - id: weather_registry
+    tags: [premise, creative]
+    prompt: >
+      Pitch a novel in which storms must file paperwork before crossing national borders.
+
+  - id: ferry_slogans
+    tags: [branding, ideation]
+    prompt: >
+      Create five taglines for a ferry service that carries passengers between versions of the same city.
+
+  - id: midnight_orchids
+    tags: [description, sensory]
+    prompt: >
+      Describe a midnight greenhouse where the orchids open only when no one is looking directly at them.
+
+  - id: ledger_of_tides
+    tags: [story, style]
+    prompt: >
+      Write the first paragraph of a story about an accountant who audits tides.
+
+  - id: attic_forecast
+    tags: [dialogue, creative]
+    prompt: >
+      Write a short exchange between a meteorologist and an attic that predicts weather through creaks.
+
+  - id: ceremonial_bridge
+    tags: [description, scene]
+    prompt: >
+      Describe a bridge being opened for the first time after a hundred-year ceremony of silence.
+
+  - id: apology_engine
+    tags: [brainstorming, ideation]
+    prompt: >
+      Give seven surprising applications for a machine that turns embarrassment into electricity.
+
+  - id: choir_of_elevators
+    tags: [premise, style]
+    prompt: >
+      Pitch a speculative drama about elevators that form a choir after the building closes.
+
+  - id: brass_rain
+    tags: [poetry, creative]
+    prompt: >
+      Write a short poem about rainfall that sounds like brass instruments warming up.
+
+  - id: memory_post_office
+    tags: [branding, ideation]
+    prompt: >
+      Invent a business name and three service tiers for a post office that ships memories.
+
+  - id: antique_satellite
+    tags: [description, style]
+    prompt: >
+      Write a catalog description for an antique satellite displayed in a terrestrial museum.
+
+  - id: statute_of_shadows
+    tags: [story, premise]
+    prompt: >
+      Begin a legend about a legal code that applies only to shadows.
+
+  - id: orchard_minutes
+    tags: [brainstorming, ideation]
+    prompt: >
+      Suggest six specific events for a festival held in an orchard where each tree grows a different hour of the day.
+
+  - id: lantern_border
+    tags: [scene, sensory]
+    prompt: >
+      Describe a border crossing lit only by hand-carried lanterns during heavy fog.

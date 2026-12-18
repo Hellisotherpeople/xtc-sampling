@@ -1,0 +1,102 @@
+name: repetition_metric_expansion_q6
+description: Expanded long-form repetition run on q6 measuring compression, formulaicity, and semantic spread with late-horizon XTC traces for quantization robustness.
+api_base: http://127.0.0.1:5005
+model_name: gemma-3-27b-it-abliterated.q6_k.gguf
+client_timeout_seconds: 600
+prompt_suite: ../prompt_suites/repetition_eval_v2.yaml
+prompt_limit: 8
+samples_per_prompt: 4
+seed_start: 28500
+prompt_seed_stride: 1000
+load_args:
+  gpu_layers: 63
+  ctx_size: 8192
+  threads: 0
+  threads_batch: 0
+  batch_size: 256
+  cache_type: q4_0
+generation_defaults:
+  max_tokens: 320
+  temperature: 1.0
+  top_p: 1.0
+  top_k: 0
+  min_p: 0.0
+  typical_p: 1.0
+  repetition_penalty: 1.0
+  stream: false
+  enable_thinking: false
+semantic:
+  enabled: true
+  batch_size: 12
+  cluster_similarity_threshold: 0.85
+analysis:
+  baseline_condition: baseline
+  significance_metrics:
+    - distinct_2
+    - distinct_3
+    - ngram_diversity_3
+    - ngram_diversity_4
+    - compression_gzip
+    - compression_xz
+    - homogenization_rougel
+    - homogenization_bleu
+    - self_repetition
+    - repeat_bigram_rate
+    - repeat_trigram_rate
+    - duplicate_sentence_rate
+    - template_rate
+    - templates_per_token
+    - max_token_run
+    - embedding_pairwise_cosine_distance
+    - remote_clique
+    - chamfer_dist
+    - semantic_cluster_entropy
+  bootstrap_trials: 2500
+  permutation_trials: 6000
+  frontiers:
+    - name: compression_vs_self_repetition
+      x_metric: compression_xz
+      x_goal: higher
+      y_metric: self_repetition
+      y_goal: lower
+    - name: remote_clique_vs_repeat_trigram
+      x_metric: remote_clique
+      x_goal: higher
+      y_metric: repeat_trigram_rate
+      y_goal: lower
+    - name: ngram_diversity_vs_template_rate
+      x_metric: ngram_diversity_4
+      x_goal: higher
+      y_metric: template_rate
+      y_goal: lower
+conditions:
+  - name: baseline
+    params:
+      xtc_probability: 0.0
+      xtc_threshold: 0.1
+  - name: xtc_medium
+    params:
+      xtc_probability: 0.5
+      xtc_threshold: 0.1
+  - name: xtc_strong
+    params:
+      xtc_probability: 1.0
+      xtc_threshold: 0.1
+  - name: repetition_105_xtc_medium
+    params:
+      xtc_probability: 0.5
+      xtc_threshold: 0.1
+      repetition_penalty: 1.05
+diagnostics:
+  first_token_xtc: false
+  trace_tokens: 64
+  trace_start_token: 64
+  trace_samples_per_prompt: 2
+  top_logits: 128
+human_eval_pairs:
+  - left: baseline
+    right: xtc_medium
+  - left: baseline
+    right: xtc_strong
+  - left: xtc_medium
+    right: repetition_105_xtc_medium

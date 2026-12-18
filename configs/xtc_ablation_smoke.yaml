@@ -1,0 +1,53 @@
+name: xtc_ablation_smoke
+description: Small XTC threshold and probability sweep on open-ended prompts.
+api_base: http://127.0.0.1:5005
+model_name: gemma-3-27b-it-abliterated-v2.q4_k_m.gguf
+prompt_suite: ../prompt_suites/creative_v1.yaml
+prompt_limit: 2
+samples_per_prompt: 2
+seed_start: 300
+prompt_seed_stride: 1000
+load_args:
+  gpu_layers: 63
+  ctx_size: 8192
+  threads: 0
+  threads_batch: 0
+  batch_size: 256
+  cache_type: q4_0
+generation_defaults:
+  max_tokens: 128
+  temperature: 1.0
+  top_p: 1.0
+  top_k: 0
+  min_p: 0.02
+  stream: false
+  enable_thinking: false
+conditions:
+  - name: baseline
+    params:
+      xtc_probability: 0.0
+      xtc_threshold: 0.1
+  - name: xtc_p03_t010
+    params:
+      xtc_probability: 0.3
+      xtc_threshold: 0.1
+  - name: xtc_p05_t010
+    params:
+      xtc_probability: 0.5
+      xtc_threshold: 0.1
+  - name: xtc_p10_t010
+    params:
+      xtc_probability: 1.0
+      xtc_threshold: 0.1
+  - name: xtc_p10_t005
+    params:
+      xtc_probability: 1.0
+      xtc_threshold: 0.05
+  - name: xtc_p10_t015
+    params:
+      xtc_probability: 1.0
+      xtc_threshold: 0.15
+diagnostics:
+  first_token_xtc: true
+  top_logits: 50
+

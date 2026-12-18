@@ -1,0 +1,115 @@
+{
+  "tag": "llama8b_f16",
+  "task": "mmlu",
+  "n_prompts": 400,
+  "n_steps": 802,
+  "topk_returned": 64,
+  "curve": {
+    "0.01": {
+      "activation_rate": 0.7581047381546134,
+      "mean_removed_mass_given_active": 0.8806198592766186,
+      "mean_eligible_size_given_active": 2.6463815789473686,
+      "mean_top1_prob_given_active": 0.7630619579409075,
+      "unconditional_removed_mass": 0.6676020878306534,
+      "n_steps": 802
+    },
+    "0.02": {
+      "activation_rate": 0.6945137157107232,
+      "mean_removed_mass_given_active": 0.861639340133961,
+      "mean_eligible_size_given_active": 2.601436265709156,
+      "mean_top1_prob_given_active": 0.7429569973820007,
+      "unconditional_removed_mass": 0.598420339718973,
+      "n_steps": 802
+    },
+    "0.03": {
+      "activation_rate": 0.64214463840399,
+      "mean_removed_mass_given_active": 0.8443008588646793,
+      "mean_eligible_size_given_active": 2.5766990291262135,
+      "mean_top1_prob_given_active": 0.7244204974928247,
+      "unconditional_removed_mass": 0.5421632697198377,
+      "n_steps": 802
+    },
+    "0.05": {
+      "activation_rate": 0.5810473815461347,
+      "mean_removed_mass_given_active": 0.8184146279575284,
+      "mean_eligible_size_given_active": 2.517167381974249,
+      "mean_top1_prob_given_active": 0.7006896274016745,
+      "unconditional_removed_mass": 0.4755376765937758,
+      "n_steps": 802
+    },
+    "0.075": {
+      "activation_rate": 0.5236907730673317,
+      "mean_removed_mass_given_active": 0.7869019727827326,
+      "mean_eligible_size_given_active": 2.4571428571428573,
+      "mean_top1_prob_given_active": 0.675603524432553,
+      "unconditional_removed_mass": 0.4120933024547976,
+      "n_steps": 802
+    },
+    "0.1": {
+      "activation_rate": 0.470074812967581,
+      "mean_removed_mass_given_active": 0.7465481103709315,
+      "mean_eligible_size_given_active": 2.3793103448275863,
+      "mean_top1_prob_given_active": 0.651053614900892,
+      "unconditional_removed_mass": 0.3509334633539167,
+      "n_steps": 802
+    },
+    "0.125": {
+      "activation_rate": 0.42643391521197005,
+      "mean_removed_mass_given_active": 0.7097102507024504,
+      "mean_eligible_size_given_active": 2.304093567251462,
+      "mean_top1_prob_given_active": 0.6299674146846915,
+      "unconditional_removed_mass": 0.3026445208731148,
+      "n_steps": 802
+    },
+    "0.15": {
+      "activation_rate": 0.37531172069825436,
+      "mean_removed_mass_given_active": 0.6734665419605841,
+      "mean_eligible_size_given_active": 2.259136212624585,
+      "mean_top1_prob_given_active": 0.6024749317327123,
+      "unconditional_removed_mass": 0.2527598866959299,
+      "n_steps": 802
+    },
+    "0.2": {
+      "activation_rate": 0.30798004987531175,
+      "mean_removed_mass_given_active": 0.6023266145337663,
+      "mean_eligible_size_given_active": 2.1295546558704452,
+      "mean_top1_prob_given_active": 0.5660397893857255,
+      "unconditional_removed_mass": 0.185504580785337,
+      "n_steps": 802
+    },
+    "0.25": {
+      "activation_rate": 0.243142144638404,
+      "mean_removed_mass_given_active": 0.5534301148442946,
+      "mean_eligible_size_given_active": 2.0358974358974358,
+      "mean_top1_prob_given_active": 0.5423462281993306,
+      "unconditional_removed_mass": 0.13456218503072,
+      "n_steps": 802
+    },
+    "0.3": {
+      "activation_rate": 0.16708229426433915,
+      "mean_removed_mass_given_active": 0.5266450297535243,
+      "mean_eligible_size_given_active": 2.0,
+      "mean_top1_prob_given_active": 0.5266450297535242,
+      "unconditional_removed_mass": 0.08799305983413,
+      "n_steps": 802
+    },
+    "0.4": {
+      "activation_rate": 0.06234413965087282,
+      "mean_removed_mass_given_active": 0.5350536143557254,
+      "mean_eligible_size_given_active": 2.0,
+      "mean_top1_prob_given_active": 0.5350536143557254,
+      "unconditional_removed_mass": 0.0333574572540976,
+      "n_steps": 802
+    }
+  },
+  "tau_for_activation": {
+    "0.10": 0.36404761904761906,
+    "0.20": 0.2783606557377049,
+    "0.30": 0.2061538461538462,
+    "0.40": 0.13792682926829267,
+    "0.50": 0.08604651162790698
+  },
+  "mean_top1_prob": 0.8197585160862219,
+  "median_top1_prob": 0.9036977306676961,
+  "frac_steps_top1_over_90pct": 0.5099750623441397
+}

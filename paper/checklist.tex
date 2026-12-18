@@ -1,0 +1,85 @@
+\section*{NeurIPS Paper Checklist}
+
+\begin{enumerate}
+
+\item {\bf Claims}
+    \item[] Question: Do the main claims made in the abstract and introduction accurately reflect the paper's contributions and scope?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: The abstract and introduction state method-level, analytical, and empirical claims backed by the experiments in Section~\ref{sec:experiments} and Appendices~\ref{app:crossmodel}--\ref{app:llm_judge}, including explicit capability limitations and inter-judge disagreement.
+
+\item {\bf Limitations}
+    \item[] Question: Does the paper discuss the limitations of the work performed by the authors?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Appendix~\ref{sec:limitations} discusses task-mismatch failure modes (including multi-step reasoning and code degradation), parameter sensitivity, formatting/EOS interactions, absence of a human preference study, the DeepSeek~R1 reasoning-trace measurement basis, and inability to address training-time homogenization.
+
+\item {\bf Theory assumptions and proofs}
+    \item[] Question: For each theoretical result, does the paper provide the full set of assumptions and a complete (and correct) proof?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Five formal propositions are stated in Appendix~\ref{app:formal} and proved in full in Appendix~\ref{app:proofs}.
+
+\item {\bf Experimental result reproducibility}
+    \item[] Question: Does the paper fully disclose all the information needed to reproduce the main experimental results of the paper?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Section~\ref{sec:setup} specifies models, quantization/precision, prompt suites, sample counts, hyperparameter grids, metric definitions, and bootstrap/permutation test protocols.
+
+\item {\bf Open access to data and code}
+    \item[] Question: Does the paper provide open access to the data and code?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Code, configs, prompt suites, verified summary JSONs, figure-generation scripts, and automated verification scripts are released at \url{https://github.com/Hellisotherpeople/xtc-sampling}.
+
+\item {\bf Experimental setting/details}
+    \item[] Question: Does the paper specify all experimental settings and hyperparameters?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: All sampler parameters ($\tau$, $\rho$, temperature, top-$p$, typical-$p$, min-$p$, repetition penalty) and evaluation settings are stated in Section~\ref{sec:setup} and the table/figure captions.
+
+\item {\bf Experiment statistical significance}
+    \item[] Question: Does the paper report error bars and statistical significance?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: 95\% bootstrap CIs are reported across all main tables and figures, alongside two-sided paired permutation tests and per-prompt win/tie/loss counts.
+
+\item {\bf Experiments compute resources}
+    \item[] Question: Does the paper provide sufficient information on compute resources?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Quantized creative evaluations ran via \texttt{text-generation-webui} on local/cloud GPUs (A100 for 70B), capability benchmarks ran on unquantized F16 cloud GPU instances, and LLM-as-judge evaluations used hosted Anthropic APIs.
+
+\item {\bf Code of ethics}
+    \item[] Question: Does the research conform with the NeurIPS Code of Ethics?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: The work studies a sampling-time decoding rule and discusses limitations and misuse risks in Appendix~\ref{sec:discussion}.
+
+\item {\bf Broader impacts}
+    \item[] Question: Does the paper discuss both positive and negative societal impacts?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Appendix~\ref{sec:broader} discusses creative/exploratory benefits alongside potential misuse for more varied spam or disinformation.
+
+\item {\bf Safeguards}
+    \item[] Question: Does the paper describe safeguards for responsible deployment?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Appendix~\ref{sec:discussion} outlines task gating, protected tokens, and transparent logging.
+
+\item {\bf Licenses for existing assets}
+    \item[] Question: Are existing models, benchmarks, and software properly credited?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Gemma~3, DeepSeek~R1, Llama~3, all benchmarks (TruthfulQA, MMLU, TriviaQA, GSM8K, HumanEval), and prior samplers are cited and used under their published licenses.
+
+\item {\bf New assets}
+    \item[] Question: Are new assets documented?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Algorithm~\ref{alg:xtc}, prompt suites, configs, and scripts are documented in the repository README.
+
+\item {\bf Crowdsourcing and research with human subjects}
+    \item[] Question: Does the paper include instructions, screenshots, and compensation details for crowdsourcing or human-subjects research?
+    \item[] Answer: \answerNA{}
+    \item[] Justification: No crowdsourcing or human-subjects evaluation was conducted in this version; open-ended quality is assessed with automatic metrics and a three-judge LLM panel (Section~\ref{sec:exp_llm_judge}).
+
+\item {\bf Institutional review board (IRB) approvals or equivalent for research with human subjects}
+    \item[] Question: Does the paper describe IRB approvals or equivalent?
+    \item[] Answer: \answerNA{}
+    \item[] Justification: No human-subjects research requiring IRB approval was conducted.
+
+\item {\bf Declaration of LLM usage}
+    \item[] Question: Does the paper describe LLM usage where core to the methodology?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Autoregressive LLMs are the direct subject of this decoding study, and all evaluated models and LLM judges are explicitly specified in Section~\ref{sec:experiments}.
+
+\end{enumerate}

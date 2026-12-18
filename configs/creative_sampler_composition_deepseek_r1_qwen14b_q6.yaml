@@ -1,0 +1,105 @@
+name: creative_sampler_composition_deepseek_r1_qwen14b_q6
+description: Sampler-composition study (H7) on DeepSeek-R1-Distill-Qwen 14B Q6. Tests whether XTC composes with tuned top-p, temperature, and repetition penalty.
+api_base: http://127.0.0.1:5005
+model_name: DeepSeek-R1-Distill-Qwen-14B-Q6_K.unsloth.gguf
+client_timeout_seconds: 900
+prompt_suite: ../prompt_suites/creative_eval_v2.yaml
+prompt_limit: 24
+samples_per_prompt: 5
+seed_start: 40000
+prompt_seed_stride: 1000
+load_args:
+  gpu_layers: 63
+  ctx_size: 8192
+  threads: 0
+  threads_batch: 0
+  batch_size: 256
+  cache_type: q4_0
+generation_defaults:
+  max_tokens: 160
+  temperature: 1.0
+  top_p: 1.0
+  top_k: 0
+  min_p: 0.0
+  typical_p: 1.0
+  repetition_penalty: 1.0
+  stream: false
+  enable_thinking: false
+semantic:
+  enabled: true
+  batch_size: 16
+  cluster_similarity_threshold: 0.85
+analysis:
+  baseline_condition: baseline
+  significance_metrics:
+    - distinct_2
+    - self_bleu_4
+    - embedding_pairwise_cosine_distance
+    - semantic_cluster_entropy
+    - repeat_trigram_rate
+  bootstrap_trials: 2000
+  permutation_trials: 5000
+  frontiers:
+    - name: semantic_diversity_vs_repetition
+      x_metric: embedding_pairwise_cosine_distance
+      x_goal: higher
+      y_metric: repeat_trigram_rate
+      y_goal: lower
+    - name: lexical_diversity_vs_self_bleu
+      x_metric: distinct_2
+      x_goal: higher
+      y_metric: self_bleu_4
+      y_goal: lower
+conditions:
+  - name: baseline
+    params:
+      xtc_probability: 0.0
+      xtc_threshold: 0.1
+  - name: xtc_medium
+    params:
+      xtc_probability: 0.5
+      xtc_threshold: 0.1
+  - name: top_p_095
+    params:
+      xtc_probability: 0.0
+      xtc_threshold: 0.1
+      top_p: 0.95
+  - name: top_p_095_xtc_medium
+    params:
+      xtc_probability: 0.5
+      xtc_threshold: 0.1
+      top_p: 0.95
+  - name: repetition_105
+    params:
+      xtc_probability: 0.0
+      xtc_threshold: 0.1
+      repetition_penalty: 1.05
+  - name: repetition_105_xtc_medium
+    params:
+      xtc_probability: 0.5
+      xtc_threshold: 0.1
+      repetition_penalty: 1.05
+  - name: temp_110
+    params:
+      xtc_probability: 0.0
+      xtc_threshold: 0.1
+      temperature: 1.1
+  - name: temp_110_xtc_medium
+    params:
+      xtc_probability: 0.5
+      xtc_threshold: 0.1
+      temperature: 1.1
+diagnostics:
+  first_token_xtc: true
+  trace_tokens: 16
+  trace_samples_per_prompt: 1
+  top_logits: 64
+human_eval_pairs:
+  - left: baseline
+    right: xtc_medium
+  - left: top_p_095
+    right: top_p_095_xtc_medium
+  - left: repetition_105
+    right: repetition_105_xtc_medium
+  - left: temp_110
+    right: temp_110_xtc_medium

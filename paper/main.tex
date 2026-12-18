@@ -1,0 +1,1177 @@
+\documentclass{article}
+
+% arXiv v2 preprint of XTC: Head-Aware Sampling by Excluding Top Choices.
+\usepackage[preprint]{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{nicefrac}
+\usepackage{placeins}
+
+\graphicspath{{figures/}}
+
+\newcommand{\xtc}{\textsc{XTC}}
+\newcommand{\Vocab}{\mathcal{V}}
+\newcommand{\pt}{p_t}
+\newcommand{\qt}{q_t}
+\newcommand{\Et}{E_t(\tau)}
+\newcommand{\Rt}{R_t}
+\newcommand{\E}{\mathbb{E}}
+\DeclareMathOperator*{\argminprob}{arg\,min}
+
+\newtheorem{proposition}{Proposition}
+
+\title{XTC: Head-Aware Sampling by Excluding Top Choices}
+
+\author{%
+  Philipp Emanuel Weidmann\thanks{Equal contribution.}\thanks{Proposed the \xtc{} sampling method and wrote the original reference implementations, which were merged into \texttt{llama.cpp}, \texttt{text-generation-webui}, and other open-source inference engines.} \\
+  Independent Researcher \\
+  \texttt{pew@worldwidemann.com} \\
+  \And
+  Allen G. Roush\footnotemark[1]\thanks{Designed and ran all experiments, evaluations, and statistical analysis.} \\
+  Thoughtworks \\
+  \texttt{allen.roush@thoughtworks.com} \\
+  \AND
+  Judah Goldfeder \\
+  Columbia University \\
+  \texttt{jag2396@columbia.edu} \\
+  \And
+  Sanjay Basu \\
+  Oracle \\
+  \texttt{sanjay.basu@oracle.com} \\
+  \And
+  Ravid Shwartz-Ziv \\
+  New York University \\
+  \texttt{ravid.shwartz.ziv@nyu.edu} \\
+}
+
+\begin{document}
+
+\maketitle
+
+%% =================================================================
+%% Abstract
+%% =================================================================
+\begin{abstract}
+Standard decoding rules for autoregressive language models promote diversity by rescaling the full next-token distribution or by truncating its low-probability tail.
+These strategies overlook a recurring regime of open-ended generation in which the model already assigns substantial probability to several plausible continuations yet still concentrates too much mass on the most generic choice.
+We introduce \xtc{} (\textbf{E}x\textbf{c}lude \textbf{T}op \textbf{C}hoices), a lightweight head-aware decoding operator that targets this \emph{head-ambiguity} regime directly.
+Given a next-token distribution, \xtc{} identifies the set of tokens exceeding an absolute plausibility threshold~$\tau$.
+When two or more such tokens exist, it removes the dominant eligible choices with probability~$\rho$ and retains only the weakest plausible alternative before renormalizing.
+We formalize \xtc{} and its structural properties, including a restricted-support KL-projection characterization, and evaluate it across three architecture families (Gemma~3, Qwen-derived DeepSeek~R1, and Llama~3) spanning four quantized creative-evaluation checkpoints (12B to 70B) plus an unquantized Llama~3.1 8B F16 capability suite.
+On creative generation tasks, \xtc{} improves the diversity--repetition Pareto frontier across all four checkpoints, with Distinct-2 gains of 11.4--15.1\% and repeat-trigram reductions of 27.3--47.0\%, while tail-truncation baselines (top-$p$, typical-$p$, and min-$p$) reduce diversity below baseline.
+When composed with temperature scaling ($T{=}1.3$), total improvements over the $T{=}1.0$ baseline reach 35.1\% in Distinct-2 and 71.5\% in repeat-trigram reduction on Gemma~3 27B, and the gains are approximately additive with temperature and repetition penalties across all tested families.
+A three-judge LLM evaluation (Claude Opus~4.7, Sonnet~4.6, and Haiku~4.5) finds judge-resolved gains from the strongest judge on repetition at 27B ($+0.45$, 95\% CI $[+0.14, +0.77]$) and on creativity ($+0.38$, $[+0.08, +0.67]$) and lexical diversity ($+0.21$, $[+0.04, +0.38]$) at 70B, with null overall-quality deltas on Opus and substantial inter-judge variance across weaker judges.
+On five capability benchmarks with unquantized Llama~3.1 8B F16 (TruthfulQA, MMLU, TriviaQA, GSM8K, HumanEval), moderate \xtc{} ($\rho \le 0.50$) preserves short-answer factual accuracy within 0.4 percentage points of baseline, whereas multi-step arithmetic (GSM8K) and code generation (HumanEval) degrade substantially under both \xtc{} and elevated temperature, establishing clear task-gating boundaries.
+Code and evaluation artifacts are available at \url{https://github.com/Hellisotherpeople/xtc-sampling}.
+\end{abstract}
+
+%% =================================================================
+%% 1. Introduction
+%% =================================================================
+\section{Introduction}
+
+Autoregressive language models \citep{bengio2003neural, vaswani2017attention, brown2020language} require a decoding strategy that balances faithfulness to the learned distribution against the goals of the downstream task \citep{wiher2022decoding, celikyilmaz2020evaluation}.
+Conservative sampling produces generic, repetitive text \citep{holtzman2020curious}.
+Aggressive sampling admits implausible low-probability tokens or perturbs steps where the model is already confident \citep{hewitt2022truncation, renze2024effect}.
+A large body of work has therefore sought decoding rules that broaden the space of plausible continuations without sacrificing coherence \citep{fan2018hierarchical, holtzman2020curious, meister2023typical, basu2021mirostat}.
+
+The most widely adopted samplers truncate the low-probability tail or rescale the full distribution.
+Temperature changes the relative sharpness of all logits \citep{ackley1985learning}.
+Top-$k$ and top-$p$ remove weak tokens by rank or cumulative mass \citep{fan2018hierarchical, holtzman2020curious}.
+Typical and truncation-based methods target atypical or improbable candidates \citep{meister2023typical, hewitt2022truncation}.
+Min-$p$ thresholds relative to the maximum token probability, adapting the cutoff to the peakedness of each distribution \citep{ICLR2025_afa5f124}.
+These approaches share a structural assumption: undesirable randomness originates primarily in the tail of the distribution or in its overall entropy.
+
+Open-ended generation frequently exhibits a distinct failure mode.
+The model assigns substantial probability to several individually plausible continuations while overweighting the safest or most conventional one.
+In this \emph{head-ambiguity} regime, tail truncation has little effect because the relevant alternatives already reside in the head, and global flattening is too coarse because it intervenes at every step regardless of whether the model is genuinely uncertain among strong options.
+Recent studies confirm that LM-assisted writing reduces population-level content diversity even when individual outputs appear varied \citep{padmakumar2024contentdiversity, doshi2024generative, anderson2024homogenization}, suggesting that the head-dominance problem has practical consequences beyond benchmark scores.
+
+We introduce \xtc{} (\textbf{E}x\textbf{c}lude \textbf{T}op \textbf{C}hoices), a decoding operator for the head-ambiguity regime.
+Given a next-token distribution, \xtc{} identifies the set of tokens exceeding an absolute plausibility threshold~$\tau$.
+When this set contains at least two tokens, it removes the dominant eligible choices with probability~$\rho$, retains only the weakest token that still clears the plausibility floor, and renormalizes.
+The operator has four defining properties:
+\begin{itemize}[leftmargin=1.25em,nosep]
+\item It is \emph{sparse in time}: inactive whenever the head is effectively unambiguous.
+\item It is \emph{head-aware}: targets individually probable alternatives in the head.
+\item It is \emph{compositional}: inserts into any existing sampler stack as a small distribution transformation.
+\item It is \emph{conditionally beneficial}: helps most when head multiplicity is present and should be disabled on multi-step exactness tasks where dominant tokens carry required intermediate structure.
+\end{itemize}
+
+Our contributions are as follows.
+\textbf{(1)}~We formalize \xtc{} as an operator on a token distribution and provide a complete, implementation-ready algorithm (Section~\ref{sec:method}).
+\textbf{(2)}~We derive structural properties including a KL-projection interpretation that distinguishes \xtc{} from both tail-truncation and global-entropy methods (Appendix~\ref{app:formal}).
+\textbf{(3)}~We present a multi-architecture evaluation across three model families (Gemma~3, Qwen-derived DeepSeek~R1, and Llama~3) spanning four creative-evaluation checkpoints from 12B to 70B parameters (Gemma~3 12B q6, DeepSeek~R1 Qwen 14B q6, Gemma~3 27B q4, Llama~3.3 70B q4), covering creative diversity, long-form repetition, design ablations, sampler composition, parameter interactions, and quantization robustness (Section~\ref{sec:experiments}, Appendices~\ref{app:crossmodel}--\ref{app:results}).
+\textbf{(4)}~We show that \xtc{} improves the diversity--repetition Pareto frontier across all four checkpoints (Distinct-2 gains of 11.4--15.1\% and repeat-trigram reductions of 27.3--47.0\%) and composes approximately additively with temperature, min-$p$, and repetition penalties, reaching 35.1\% Distinct-2 improvement and 71.5\% repeat-trigram reduction when paired with $T{=}1.3$.
+\textbf{(5)}~We evaluate open-ended quality with a three-judge LLM panel (Claude Opus~4.7, Sonnet~4.6, and Haiku~4.5) across multiple models, reporting both judge-resolved gains and inter-judge disagreement transparently (Section~\ref{sec:exp_llm_judge}, Appendix~\ref{app:llm_judge}).
+\textbf{(6)}~We quantify capability costs on five standard benchmarks (TruthfulQA, MMLU, TriviaQA, GSM8K, HumanEval) using unquantized Llama~3.1 8B Instruct (F16) alongside per-task activation diagnostics, showing that short-answer factual benchmarks tolerate moderate \xtc{} ($\rho \le 0.50$) while multi-step reasoning and code generation require task gating (Section~\ref{sec:exp_capability}).
+
+%% =================================================================
+%% 2. Background and related work
+%% =================================================================
+\section{Background and related work}
+\label{sec:related}
+
+The tension between faithfulness and diversity in autoregressive decoding has generated a rich literature \citep{gatt2018survey, wiher2022decoding, li2022pretrained}.
+Top-$k$ sampling \citep{fan2018hierarchical} and nucleus sampling (top-$p$) \citep{holtzman2020curious} truncate the distribution tail by rank or cumulative mass.
+Typical decoding removes atypical tokens according to an information-theoretic criterion \citep{meister2023typical}.
+Epsilon and eta sampling apply fixed or entropy-adaptive probability cutoffs \citep{hewitt2022truncation}.
+Mirostat maintains a target perplexity level through online surprise control \citep{basu2021mirostat}.
+Min-$p$ sampling thresholds relative to the maximum probability, adapting truncation to the peakedness of each distribution \citep{ICLR2025_afa5f124}.
+Temperature scaling, the oldest diversity control, rescales all logits by a single factor \citep{ackley1985learning, renze2024effect}.
+These methods focus on the tail or the global shape of the distribution.
+\xtc{} targets the head.
+
+\paragraph{Sequence-level and training-time diversity.}
+Diverse beam search injects inter-group diversity penalties into beam decoding \citep{vijayakumar2018diverse}.
+Contrastive search \citep{su2022contrastive} and contrastive decoding \citep{li2023contrastive} improve generation by contrasting with degenerate continuations or weaker reference models.
+DoLa decodes by contrasting early and late layers \citep{chuang2023dola}, FUDGE steers generation with future discriminators \citep{Yang_2021}, COLD formulates controlled generation as energy-based sampling \citep{qin2022cold}, and anti-slop samplers target over-represented lexical idioms \citep{paech2026antislop}.
+Unlikelihood training discourages repeated tokens at the objective level \citep{welleck2020neural}, controllable generation methods steer with conditional prefixes or control codes \citep{keskar2019ctrl}, and MMI-based decoding promotes diversity through mutual-information objectives \citep{li2016diversity}.
+These methods operate at the sequence level, require auxiliary models, or modify training. \xtc{} operates on a single next-token distribution within any sampler stack.
+
+\paragraph{Diversity measurement and LLM-as-judge.}
+Evaluating text diversity is itself an active research area \citep{shaib2024diversity, shaib2024templates, zhu2018texygen, papineni2002bleu, pillutla2021mauve, zhang2020bertscore, hashimoto2019unifying}.
+We follow the multi-metric philosophy advocated by these works and report complementary lexical, compression, formulaicity, and semantic-embedding diversity families.
+Strong language models are also routinely used to score open-ended text \citep{zheng2023judging, chiang2023closer, li2024leveraging}.
+Systematic biases and inter-judge variance of LLM judges have been documented \citep{dubois2024length, wang2024pandalm}.
+We pre-register seven criteria, score generations with three Anthropic judges of differing capability (Claude Opus~4.7, Sonnet~4.6, and Haiku~4.5), and report both per-judge deltas and inter-judge Spearman agreement (Section~\ref{sec:exp_llm_judge}).
+
+\paragraph{The homogenization problem.}
+A growing body of work documents that LM-assisted writing reduces content diversity at a population level, even when individual outputs appear varied \citep{padmakumar2024contentdiversity}.
+Similar effects appear in creative writing \citep{doshi2024generative}, ideation \citep{anderson2024homogenization}, and more broadly across expression and reasoning strategies \citep{sourati2025homogenizing}.
+RLHF training has been shown to narrow the stylistic and topical range of model outputs \citep{kirk2024understanding, ouyang2022training, bai2022training}, and training data deduplication can partially mitigate convergence in generation \citep{lee2022deduplicating}.
+These findings motivate decoding-time interventions that increase diversity within individual generation episodes, the regime \xtc{} targets.
+
+\paragraph{Position of \xtc{}.}
+\xtc{} requires no retraining, beams, or auxiliary models.
+It acts on a single next-token distribution after any upstream transformations.
+The closest conceptual relative is locally typical sampling \citep{meister2023typical}, which removes atypical (low-probability) tokens to keep generation close to the model's expected information content.
+\xtc{} inverts this target: it removes the most typical (highest-probability) tokens among those that are individually plausible, promoting a less dominant but still viable continuation.
+This inversion of the target set, from tail to head, is the core conceptual distinction.
+
+%% =================================================================
+%% 3. Method
+%% =================================================================
+\section{The \xtc{} decoding rule}
+\label{sec:method}
+
+Consider an autoregressive language model producing a next-token distribution $\pt$ over a vocabulary $\Vocab$ \citep{bengio2003neural, radford2019language}.
+In practice, $\pt$ can come from any upstream sampler stack that has already applied temperature, penalties, or truncation \citep{wiher2022decoding}, and \xtc{} operates on this distribution.
+
+Given an absolute eligibility threshold $\tau \in (0,1)$ and an intervention probability $\rho \in [0,1]$, \xtc{} identifies the \emph{eligible set} of tokens whose probability individually exceeds~$\tau$.
+With fewer than two eligible tokens the distribution passes through unchanged.
+With two or more, the operator fires with probability $\rho$, removing all eligible tokens except the \emph{least probable} one and renormalizing the remaining mass.
+The retained token is a minimal head alternative: still individually plausible, the least dominant among the eligible options.
+
+\subsection{Algorithm}
+
+\begin{algorithm}[t]
+\caption{\xtc{} sampling step. Plain-language reading: ``If the model is genuinely undecided between strong choices, with probability $\rho$ throw away the dominant ones and keep only the underdog.''}
+\label{alg:xtc}
+\begin{algorithmic}[1]
+\Require Next-token distribution $p$, plausibility floor $\tau$, intervention rate $\rho$, optional protected tokens $S$ (e.g.\ EOS, newline)
+\State \textbf{Find plausible tokens.} Collect every token whose probability is at least $\tau$ into a set $E$.
+\If{$|E| < 2$}
+    \State \Return $p$ unchanged \Comment{the head is unambiguous, do nothing}
+\EndIf
+\State \textbf{Roll the dice.} Flip a biased coin that lands heads with probability $\rho$.
+\If{the coin shows tails}
+    \State \Return $p$ unchanged \Comment{stochastic skip}
+\EndIf
+\State \textbf{Pick the underdog.} Among the plausible tokens, take the one with the lowest probability and call it $u$.
+\State \textbf{Mark the dominant choices for removal.} Let $R = E \setminus \{u\}$.
+\If{any token in $R$ is protected}
+    \State \Return $p$ unchanged \Comment{never silence EOS or formatting tokens}
+\EndIf
+\State \textbf{Remove the dominant choices.} Set $p(v) \gets 0$ for every $v \in R$.
+\State \textbf{Renormalize.} Rescale the surviving probabilities so they sum to one.
+\State \Return the modified distribution.
+\end{algorithmic}
+\end{algorithm}
+
+The closed-form mathematical specification (eligible set, removed set, transformed distribution) and five formal propositions with proofs appear in Appendices~\ref{app:formal} and~\ref{app:proofs}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_method_schematic.pdf}
+\caption{The \xtc{} operator at one decoding step. \textbf{(a)} Given the next-token distribution $\pt$ and an absolute plausibility floor~$\tau$, the eligible set $E_t = \{v : \pt(v) \ge \tau\}$ is highlighted in blue. The toy distribution shows the head-ambiguity regime: three tokens are individually plausible, with substantial mass concentrated on the most generic continuation. \textbf{(b)} The two dominant eligible tokens are removed and the weakest plausible alternative is kept. The non-eligible tail is untouched. \textbf{(c)} Renormalization redistributes the removed mass over the surviving support, yielding the transformed distribution $\qt$. The retained underdog (green) now carries the largest probability among the surviving options.}
+\label{fig:method_schematic}
+\end{figure}
+
+The design rationale and parameter discussion appear in Appendix~\ref{app:design_rationale}.
+
+%% =================================================================
+%% 4. Experiments
+%% =================================================================
+\section{Experiments}
+\label{sec:experiments}
+
+Our evaluation spans three architecture families (Gemma~3, Qwen-derived DeepSeek~R1, and Llama~3).
+Creative diversity, composition, ablation, and judge evaluations cover four quantized checkpoints from 12B to 70B parameters (Gemma~3 12B q6, DeepSeek~R1 Qwen 14B q6, Gemma~3 27B q4, and Llama~3.3 70B q4), complemented by a five-benchmark capability and activation-rate evaluation on unquantized Llama~3.1 8B Instruct (F16).
+Cross-model generalization details (Appendix~\ref{app:crossmodel}) and design ablations (Appendix~\ref{app:design_ablation}) appear in the appendix.
+
+\subsection{Setup}
+\label{sec:setup}
+
+\paragraph{Models.}
+Our primary creative-evaluation model is Gemma~3 27B instruction-tuned at \texttt{q4\_k\_m} quantization \citep{gemma2024}, served through the \texttt{text-generation-webui} API (with quantization checks at \texttt{q6\_K}).
+Cross-model creative evaluations cover Gemma~3 12B at \texttt{q6\_K}, DeepSeek~R1 Qwen 14B at \texttt{q6\_K} \citep{deepseek2025r1} (a reasoning-distilled model on a Qwen base), and Llama~3.3 70B Instruct at \texttt{q4\_k\_m} \citep{grattafiori2024llama3}.
+Capability benchmarks and per-task activation diagnostics are run on unquantized Llama~3.1 8B Instruct (F16) \citep{grattafiori2024llama3}.
+
+\paragraph{Prompts and baselines.}
+The primary creative evaluation suite contains 24 prompts spanning 12 genre tags (8 samples per prompt in the main comparison).
+Separate suites cover code exactness (executable Python with unit tests), structured quality retention (JSON extraction, constrained rewriting), and long-form repetition.
+Each experiment includes a baseline at temperature $1.0$.
+Comparators include temperature scaling ($T \in \{1.1, 1.15, 1.3\}$), top-$p$ ($0.95$), typical-$p$ ($0.95$), min-$p$ ($0.05, 0.10$), and repetition penalty ($1.05$).
+In the primary creative suite, \xtc{} Light, Medium, and Strong correspond to $(\rho, \tau) = (0.30, 0.10)$, $(0.50, 0.10)$, and $(1.00, 0.10)$; strong-baseline and cross-model compositions also test $(\rho{=}0.75, \tau{=}0.05)$.
+In the unquantized Llama~3.1 8B capability suite, \xtc{} Light, Medium, and Strong correspond to $\rho \in \{0.25, 0.50, 1.00\}$ at $\tau{=}0.10$.
+
+\paragraph{Metrics.}
+Following the multi-metric philosophy of \citet{shaib2024diversity}, we report complementary diversity and repetition families.
+\textbf{Distinct-$n$} measures the fraction of unique $n$-grams in a text \citep{li2016diversity} (higher is better).
+\textbf{Self-BLEU-4} computes average pairwise BLEU-4 \citep{papineni2002bleu} across generations from the same prompt \citep{zhu2018texygen} (lower is better).
+\textbf{Repeat trigram rate} measures the fraction of trigrams appearing more than once within a single generation (lower is better).
+\textbf{Embedding cosine distance} is the average pairwise cosine distance between sentence embeddings of generations from the same prompt \citep{zhang2020bertscore} (higher is better).
+We additionally report compression ratios (gzip, xz; uncompressed-to-compressed ratio, where lower values indicate less compressible, more diverse text), homogenization scores (BLEU, ROUGE-L \citep{lin2004rouge}), template rate \citep{shaib2024templates}, chamfer distance, and self-repetition.
+For capability benchmarks we report accuracy or pass@1 with 95\% bootstrap confidence intervals.
+
+\paragraph{Statistical protocol.}
+All confidence intervals are 95\% bootstrap CIs (1500--2500 resampling trials).
+Significance on paired creative-suite comparisons uses two-sided paired permutation tests (4000--6000 sign-flip trials).
+
+%% ─────────────────────────────────────────────────────────────────
+\subsection{Open-ended diversity}
+\label{sec:exp_creative}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig01_creative_eval_bars.pdf}
+\caption{Main creative evaluation across six diversity and repetition metrics (24 prompts, 8 samples each, Gemma~3 27B q4). Error bars show 95\% bootstrap CIs. \xtc{} Strong ($\rho{=}1.0$, $\tau{=}0.1$) achieves the best score on Distinct-2, Self-BLEU-4, Repeat Trigram Rate, and Pairwise ROUGE-L; \xtc{} Medium ($\rho{=}0.5$, $\tau{=}0.1$) leads on Embedding Cosine Distance and Semantic Cluster Entropy. Both \xtc{} settings outperform baseline, $T{=}1.1$, top-$p$, and typical-$p$ on every metric shown, whereas top-$p$ and typical-$p$ at $0.95$ \emph{degrade} diversity relative to baseline on Distinct-2.}
+\label{fig:creative_bars}
+\end{figure}
+
+Figure~\ref{fig:creative_bars} presents the main creative evaluation on Gemma~3 27B q4.
+\xtc{} Strong ($\rho{=}1.0$, $\tau{=}0.1$) raises Distinct-2 from $0.609$ to $0.689$ ($+13.1\%$, $p<0.001$) and cuts repeat trigram rate from $0.082$ to $0.049$ ($-40.5\%$, $p<0.001$), while reducing Self-BLEU-4 from $0.289$ to $0.239$ ($p{=}0.005$; full forest plot in Appendix Figure~\ref{fig:forest}).
+The embedding-cosine-distance difference for \xtc{} Strong is positive but borderline ($+0.018$, $p{=}0.070$), whereas \xtc{} Medium achieves a significant gain ($+0.023$, $p{=}0.027$).
+Across the 24 prompts, \xtc{} Strong wins 24/24 on Distinct-2 and 22/24 on repeat trigram rate (Appendix Figure~\ref{fig:wtl}).
+Top-$p$ ($0.95$) and typical-$p$ ($0.95$) fall below baseline on Distinct-2 ($0.561$ and $0.567$ vs.\ $0.609$), consistent with the head-ambiguity hypothesis that tail truncation worsens head dominance.
+The gain holds across all 12 prompt genres (Appendix Figure~\ref{fig:tags}), with the largest increases in dialogue, branding, and ideation.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig02_pareto_frontiers.pdf}
+\caption{Pareto frontiers on two diversity-vs-repetition planes (24 creative prompts, Gemma~3 27B q4). \textbf{Left:} Embedding cosine distance vs.\ repeat trigram rate. \textbf{Right:} Distinct-2 vs.\ Self-BLEU-4. Stars mark Pareto-optimal conditions. \xtc{} Medium and Strong dominate the frontier on both planes, while top-$p$ and typical-$p$ are Pareto-dominated by the baseline.}
+\label{fig:pareto}
+\end{figure}
+
+The Pareto analysis (Figure~\ref{fig:pareto}) confirms that \xtc{} conditions dominate the diversity--repetition frontier on both semantic and lexical planes.
+In a dedicated strong-baseline run (Appendix Figure~\ref{fig:strong}), composing $T{=}1.3$ with \xtc{} ($\rho{=}0.75$, $\tau{=}0.05$) raises Distinct-2 from $0.623$ to $0.841$ ($+35.1\%$ over the $T{=}1.0$ baseline) and reduces repeat trigram rate from $0.094$ to $0.027$ ($-71.5\%$), outperforming $T{=}1.3$ alone ($0.742$ Distinct-2, $0.054$ repeat trigram) on all four headline metrics.
+A separate min-$p$ composition experiment (Appendix~\ref{app:strong_baselines}, Table~\ref{tab:minp_composition}) shows that min-$p$ alone ($0.05$ or $0.10$) narrows diversity relative to baseline ($0.594$ and $0.551$ vs.\ $0.656$ Distinct-2), and adding \xtc{} recovers lexical diversity and halves within-sample repetition on top of min-$p$, while \xtc{} Medium alone achieves the highest Distinct-2 ($0.700$) and lowest Self-BLEU-4 ($0.194$) in that sweep.
+
+A full sampler-composition study (Appendix~\ref{app:composition_body}) shows that pairing \xtc{} Medium with temperature, top-$p$, or a repetition penalty improves Distinct-2 and reduces Self-BLEU-4 in every pairing (Figure~\ref{fig:composition}), and in a ten-metric expansion run (Table~\ref{tab:extended}), the $T{=}1.3 + \xtc{}$ composition attains the best score on all ten metrics.
+Cross-model $3 \times 3$ factorials (Appendix~\ref{app:interaction}) confirm that \xtc{} gains remain approximately additive across temperatures ($T \in \{0.7, 1.0, 1.3\}$) and repetition penalties across all three architecture families.
+
+%% ─────────────────────────────────────────────────────────────────
+\subsection{LLM-as-judge evaluation}
+\label{sec:exp_llm_judge}
+
+Automatic diversity metrics cannot detect whether fluency or coherence degrades.
+We therefore evaluate creative-suite generations with three frontier Anthropic judges of varying capability---Claude Opus~4.7, Claude Sonnet~4.6, and Claude Haiku~4.5---on seven pre-registered 1--5 criteria (overall quality, creativity, coherence, fluency, repetition, lexical diversity, and relevance) using a blinded single-output protocol with shuffled condition order and stripped labels \citep{zheng2023judging, krippendorff2011computing}.
+Because LLM judges exhibit notable inter-judge variance on open-ended text \citep{wang2024pandalm, dubois2024length}, we report all three judges and their pairwise Spearman correlations rather than cherry-picking a single rater.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_judge_27b.pdf}
+\caption{Three-judge LLM evaluation on Gemma~3 27B q4 (\xtc{} Strong vs.\ baseline, paired $\Delta$ on a 1--5 scale with 95\% bootstrap CIs; exact paired counts $n{=}22$ for Opus~4.7 after unparseable-response dropouts, $n{=}24$ for Sonnet~4.6 and Haiku~4.5). $\star$ marks intervals that strictly exclude zero. Opus~4.7 resolves a significant repetition gain ($+0.45$ $[+0.14, +0.77]$) with null deltas on coherence ($-0.27$ $[-0.59, +0.09]$), fluency ($-0.14$ $[-0.45, +0.18]$), relevance ($-0.05$ $[-0.32, +0.27]$), and overall quality ($-0.09$ $[-0.41, +0.23]$). Sonnet~4.6 resolves a modest fluency penalty ($-0.33$ $[-0.62, -0.04]$) and Haiku~4.5 places overall quality at the boundary ($-0.33$ $[-0.62, +0.00]$).}
+\label{fig:judge_27b}
+\end{figure}
+
+\paragraph{Gemma~3 27B q4.}
+Figure~\ref{fig:judge_27b} plots exact unaltered paired deltas across all seven criteria for \xtc{} Strong vs.\ baseline (full per-condition tables appear in Appendix Table~\ref{tab:judge_q4}, with exact paired counts $n{=}22$ for \xtc{} Strong, $n{=}20$ for \xtc{} Medium, and $n{=}19$ for top-$p$ $0.95$ on Opus~4.7; $n{=}24$ on Sonnet~4.6 and Haiku~4.5).
+On \xtc{} Strong, Claude Opus~4.7 registers a statistically significant improvement on repetition ($+0.45$, 95\% CI $[+0.14, +0.77]$) and a borderline-positive lexical-diversity delta ($+0.23$ $[+0.00, +0.45]$), with null CIs on creativity ($+0.09$ $[-0.18, +0.36]$), coherence ($-0.27$ $[-0.59, +0.09]$), fluency ($-0.14$ $[-0.45, +0.18]$), relevance ($-0.05$ $[-0.32, +0.27]$), and overall quality ($-0.09$ $[-0.41, +0.23]$).
+By contrast, Sonnet~4.6 gives repetition a null positive estimate ($+0.21$ $[-0.17, +0.62]$) and flags a fluency drop ($-0.33$ $[-0.62, -0.04]$), while Haiku~4.5 gives repetition $+0.04$ $[-0.21, +0.33]$ and overall quality $-0.33$ $[-0.62, +0.00]$.
+Both Sonnet and Haiku significantly penalize top-$p$ $0.95$ on repetition and lexical diversity (Table~\ref{tab:judge_q4}).
+Pooled inter-judge Spearman correlation is $\rho{=}0.647$--$0.677$ across pairs, with strong agreement on fluency and coherence ($\rho{=}0.69$--$0.83$) but weak Haiku agreement on repetition ($\rho{=}0.25$--$0.31$ vs.\ Opus--Sonnet $\rho{=}0.60$; Table~\ref{tab:judge_agreement}).
+Parallel judge runs on Gemma~3 27B q6 and Gemma~3 12B q6 (Tables~\ref{tab:judge_q6} and~\ref{tab:judge_12b}) find null repetition deltas where baseline repetition scores are already near ceiling (e.g., Opus $4.33/5$ on 12B q6), and confirm that pairing high temperature ($T{=}1.30$) with \xtc{} degrades judged fluency.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_judge_70b.pdf}
+\caption{Three-judge LLM evaluation on Llama~3.3 70B q4 (\xtc{} Strong vs.\ baseline, $n{=}24$ paired samples per judge, 95\% bootstrap CIs). Opus~4.7 resolves significant positive \xtc{} effects on creativity ($+0.38$ $[+0.08, +0.67]$) and lexical diversity ($+0.21$ $[+0.04, +0.38]$), while Sonnet~4.6 and Haiku~4.5 remain null across all seven criteria. No judge registers a significant negative quality delta at any \xtc{} strength on 70B.}
+\label{fig:judge_70b}
+\end{figure}
+
+\paragraph{Llama~3.3 70B q4.}
+At 70B scale (Figure~\ref{fig:judge_70b}, Table~\ref{tab:judge_70b}), Claude Opus~4.7 resolves statistically significant positive \xtc{} Strong effects on creativity ($+0.38$ $[+0.08, +0.67]$) and lexical diversity ($+0.21$ $[+0.04, +0.38]$), alongside a directionally positive repetition delta ($+0.21$ $[-0.04, +0.46]$) and null deltas on coherence ($-0.04$), fluency ($-0.12$), relevance ($+0.17$), and overall quality ($+0.04$).
+Sonnet~4.6 and Haiku~4.5 produce null intervals across all seven criteria at $n{=}24$, and no judge registers a significant negative \xtc{} quality effect at any strength on 70B.
+Pooled inter-judge agreement is lower at 70B ($\rho{=}0.365$--$0.567$, Table~\ref{tab:judge_agreement}), underscoring the value of pairing automatic diversity metrics with multi-judge reporting rather than relying on any single LLM rater.
+
+%% ─────────────────────────────────────────────────────────────────
+\subsection{Capability benchmarks and safe operating boundaries}
+\label{sec:exp_capability}
+
+Because \xtc{} removes dominant eligible tokens whenever $|\Et| \ge 2$, a critical practical question is how much accuracy it costs on factual, reasoning, and code benchmarks.
+We evaluate unquantized Llama~3.1 8B Instruct (F16) across five standard benchmarks---TruthfulQA ($n{=}817$) \citep{lin2022truthfulqa}, MMLU ($n{=}800$) \citep{hendrycks2020measuring}, TriviaQA ($n{=}500$) \citep{joshi2017triviaqa}, GSM8K ($n{=}400$) \citep{cobbe2021gsm8k}, and HumanEval ($n{=}164$, 8 samples per item, pass@1) \citep{chen2021evaluating}---comparing baseline ($T{=}1.0$), \xtc{} Light ($\rho{=}0.25, \tau{=}0.10$), \xtc{} Medium ($\rho{=}0.50, \tau{=}0.10$), \xtc{} Strong ($\rho{=}1.00, \tau{=}0.10$), and elevated temperature ($T{=}1.15$).
+We also measure empirical step-level activation rates at $\tau{=}0.10$ across tasks.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_capability_benchmarks.pdf}
+\caption{Capability evaluation and task-level head ambiguity on unquantized Llama~3.1 8B Instruct (F16). \textbf{(a)} Accuracy / pass@1 with 95\% bootstrap CIs across five benchmarks. Short-answer factual tasks (TruthfulQA, MMLU, TriviaQA) remain within $0.4$ pp of baseline under \xtc{} Light and Medium, whereas aggressive \xtc{} Strong ($\rho{=}1.0$) and multi-step generation tasks (GSM8K, HumanEval) suffer substantial drops. \textbf{(b)} Empirical step activation rate at $\tau{=}0.10$: peaked code steps activate rarely ($9.2\%$), whereas multi-step math ($27.8\%$) and creative prose ($48.0\%$) exhibit frequent head ambiguity.}
+\label{fig:capability}
+\end{figure}
+
+Figure~\ref{fig:capability} and Table~\ref{tab:capability} reveal a sharp separation by task horizon:
+\begin{itemize}[leftmargin=1.25em,nosep]
+\item \textbf{Short-answer factual benchmarks.} On TruthfulQA, MMLU, and TriviaQA, \xtc{} Light ($\rho{=}0.25$) and \xtc{} Medium ($\rho{=}0.50$) stay within $0.4$ percentage points of baseline ($51.7\% \to 51.8\%$ on TruthfulQA; $63.8\% \to 63.4\%$ on MMLU; $66.4\% \to 66.0\%$ on TriviaQA), matching or slightly outperforming $T{=}1.15$ on TriviaQA ($64.2\%$). However, pushing to \xtc{} Strong ($\rho{=}1.00$) degrades all three benchmarks significantly ($-4.4$ pp, $-11.6$ pp, and $-7.0$ pp).
+\item \textbf{Multi-step reasoning and code.} On GSM8K ($n{=}400$, mean $\approx 191$ baseline tokens) and HumanEval (pass@1, mean $\approx 197$ tokens), errors compound across steps whenever \xtc{} fires on a reasoning or syntax token. On GSM8K, accuracy drops from $81.5\%$ to $74.3\%$ under \xtc{} Light ($-7.3$ pp), $70.0\%$ under \xtc{} Medium ($-11.5$ pp), and $36.8\%$ under \xtc{} Strong ($-44.8$ pp), alongside a rise in mean generation length from $191$ to $328$ tokens; elevated temperature shows a comparable decline ($74.5\%$ at $T{=}1.10$, $71.5\%$ at $T{=}1.15$). On HumanEval, \xtc{} Light stays within sampling error ($57.1\% \to 55.3\%$, $-1.8$ pp), while \xtc{} Medium ($49.5\%$, $-7.6$ pp) and \xtc{} Strong ($37.2\%$, $-19.9$ pp) degrade sharply ($T{=}1.15$: $51.6\%$).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Condition & TruthfulQA & MMLU & TriviaQA & GSM8K & HumanEval \\
+& ($n{=}817$) & ($n{=}800$) & ($n{=}500$) & ($n{=}400$) & ($n{=}164{\times}8$) \\
+\midrule
+Baseline ($T{=}1.0$) & 51.7 {\scriptsize[48.2, 55.0]} & 63.8 {\scriptsize[60.4, 67.0]} & 66.4 {\scriptsize[62.4, 70.6]} & 81.5 {\scriptsize[77.8, 85.2]} & 57.1 {\scriptsize[51.4, 62.7]} \\
+\xtc{} Light ($\rho{=}0.25$) & 51.5 {\scriptsize[48.1, 54.8]} & 63.9 {\scriptsize[60.5, 67.1]} & 66.4 {\scriptsize[62.4, 70.4]} & 74.3 {\scriptsize[70.0, 78.5]} & 55.3 {\scriptsize[49.7, 60.6]} \\
+\xtc{} Medium ($\rho{=}0.50$) & 51.8 {\scriptsize[48.3, 55.1]} & 63.4 {\scriptsize[59.9, 66.6]} & 66.0 {\scriptsize[62.0, 70.0]} & 70.0 {\scriptsize[65.5, 74.2]} & 49.5 {\scriptsize[43.8, 55.0]} \\
+\xtc{} Strong ($\rho{=}1.00$) & 47.2 {\scriptsize[43.8, 50.8]} & 52.1 {\scriptsize[48.6, 55.6]} & 59.4 {\scriptsize[55.2, 63.6]} & 36.8 {\scriptsize[32.0, 41.5]} & 37.2 {\scriptsize[31.8, 42.8]} \\
+Temperature ($T{=}1.15$) & 51.4 {\scriptsize[48.0, 54.6]} & 63.3 {\scriptsize[59.9, 66.5]} & 64.2 {\scriptsize[59.8, 68.2]} & 71.5 {\scriptsize[67.0, 75.8]} & 51.6 {\scriptsize[45.7, 57.5]} \\
+\bottomrule
+\end{tabular}
+\caption{Capability benchmark accuracy / pass@1 (\%) with 95\% bootstrap CIs on unquantized Llama~3.1 8B Instruct (F16), all \xtc{} conditions at $\tau{=}0.10$. Moderate \xtc{} ($\rho \le 0.50$) leaves short-answer factual benchmarks within $0.4$ pp of baseline, whereas \xtc{} Strong and multi-step reasoning/code tasks incur substantial accuracy losses.}
+\label{tab:capability}
+\end{table}
+
+The activation diagnostics (Figure~\ref{fig:capability}b) explain this behavior: at $\tau{=}0.10$, \xtc{} activates on $48.0\%$ of creative steps (mean top-1 probability $0.701$), $27.8\%$ of GSM8K steps (mean top-1 $0.884$, removing $71.0\%$ of probability mass when active), and $9.2\%$ of HumanEval steps (mean top-1 $0.960$).
+Over a 200-token chain of thought, even a $27.8\%$ activation rate yields dozens of head-exclusion events where suppressing the dominant intermediate token derails the derivation.
+Complementing these benchmarks, structured JSON extraction and Python code-safety sweeps on Gemma~3 27B q4 (Appendix Figures~\ref{fig:quality} and~\ref{fig:code_safety_curve}) likewise confirm that \xtc{} should be reserved for open-ended generation and disabled on multi-step reasoning and exactness-critical workloads.
+
+%% =================================================================
+%% 5. Conclusion
+%% =================================================================
+\section{Conclusion}
+
+We introduced \xtc{}, a head-aware decoding rule that intervenes when a language model places substantial probability on several plausible continuations while overweighting the most dominant one.
+The operator acts on the head of the distribution, fires only when at least two tokens clear an absolute plausibility floor, and is otherwise inactive.
+Renormalization after exclusion is the KL-minimizing projection onto the restricted support \citep{csiszar1975divergence}, preserving relative odds among surviving tokens.
+Empirically, evaluations across three architecture families (four creative-eval checkpoints from 12B to 70B parameters plus unquantized Llama~3.1 8B F16) show that \xtc{} improves the diversity--repetition Pareto frontier on creative generation, composes approximately additively with temperature, min-$p$, and repetition penalties, and generalizes across quantization levels and architectures (Section~\ref{sec:experiments}, Appendix~\ref{app:crossmodel}).
+At the same time, our three-judge LLM evaluation and five-benchmark capability suite highlight clear boundaries: judge-perceived gains depend on judge strength and baseline headroom, and multi-step reasoning and code generation degrade substantially whenever \xtc{} is left active, underscoring that \xtc{} is a targeted tool for open-ended generation rather than a universal default.
+Limitations, broader impacts, and practical safeguards appear in Appendix~\ref{sec:discussion}.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+%% =================================================================
+%% Appendix
+%% =================================================================
+\newpage
+\appendix
+
+%% ----- A. Formal definition of XTC ------------------------------
+\section{Formal definition of \xtc{}}
+\label{app:formal}
+
+This appendix provides the complete mathematical specification of \xtc{}.
+The intuitive description and algorithm appear in Section~\ref{sec:method}.
+
+\subsection{Notation and eligible set}
+
+Consider an autoregressive language model at step $t$ with a next-token distribution $\pt$ over a vocabulary $\Vocab$.
+Let $\tau \in (0,1)$ be an absolute eligibility threshold and $\rho \in [0,1]$ an intervention probability.
+The eligible set is
+\begin{equation}
+\Et \;=\; \{v \in \Vocab : \pt(v) \ge \tau\}.
+\end{equation}
+
+\subsection{Transformed distribution}
+
+Let
+\begin{equation}
+u_t \;=\; \argminprob_{v \in \Et} \pt(v),
+\end{equation}
+with any deterministic tie-breaking rule.
+Define the removed set $\Rt = \Et \setminus \{u_t\}$.
+When \xtc{} activates ($|\Et| \ge 2$ and the Bernoulli$(\rho)$ draw fires), the transformed distribution $\qt$ is
+\begin{equation}
+\label{eq:xtc}
+\qt(v) =
+\begin{cases}
+0, & v \in \Rt,\\[4pt]
+\dfrac{\pt(v)}{1 - \sum_{r \in \Rt} \pt(r)}, & v \notin \Rt.
+\end{cases}
+\end{equation}
+When \xtc{} does not activate, $\qt = \pt$.
+
+\subsection{Formal proposition statements}
+
+\begin{proposition}[No-op criterion]
+\label{prop:noop}
+If $|\Et| < 2$, or if the Bernoulli intervention variable does not fire, then $\qt = \pt$.
+\end{proposition}
+
+\begin{proposition}[Relative-odds invariance]
+\label{prop:odds}
+When \xtc{} activates and removes $\Rt$, for any surviving tokens $v,w \notin \Rt$ with $\pt(w) > 0$,
+$\qt(v)/\qt(w) = \pt(v)/\pt(w)$.
+\end{proposition}
+
+\begin{proposition}[Expected removed mass]
+\label{prop:mass}
+Let $M_t(\tau) = \sum_{v \in \Et} \pt(v) - \min_{v \in \Et}\pt(v)$ when $|\Et| \ge 2$ and $0$ otherwise.
+Then $\E[\textnormal{removed mass at step } t] = \rho \, M_t(\tau)$.
+\end{proposition}
+
+\begin{proposition}[Threshold monotonicity]
+\label{prop:threshold}
+$\tau_2 \ge \tau_1$ implies $E_t(\tau_2) \subseteq E_t(\tau_1)$, so increasing the threshold can only weakly decrease the number and mass of removable tokens.
+\end{proposition}
+
+\begin{proposition}[Restricted-support information projection]
+\label{prop:iprojection}
+Fix an activation event and let $S_t = \Vocab \setminus \Rt$.
+Among all distributions $q$ supported on $S_t$, $\qt$ uniquely minimizes $\mathrm{KL}(q \,\|\, \pt)$.
+\end{proposition}
+
+\subsection{Structural properties}
+\label{app:properties}
+
+\xtc{} has five structural properties that distinguish it from existing samplers.
+
+\textbf{No-op criterion.}
+If fewer than two tokens exceed the threshold, or if the Bernoulli draw does not fire, \xtc{} returns the input distribution unchanged (Proposition~\ref{prop:noop}).
+The operator is therefore inactive by default and intervenes only when the head is genuinely ambiguous.
+
+\textbf{Relative-odds invariance.}
+When \xtc{} activates, it preserves the ratio of probabilities among all surviving tokens (Proposition~\ref{prop:odds}).
+The intervention is a sparse support edit followed by renormalization, with no distortion of relative preferences among the tokens that remain.
+
+\textbf{Expected removed mass.}
+The expected mass removed at a given step equals $\rho$ times the total eligible mass minus the minimum eligible probability (Proposition~\ref{prop:mass}), isolating the operator's effective strength at each step.
+
+\textbf{Threshold monotonicity.}
+Increasing $\tau$ can only shrink the eligible set (Proposition~\ref{prop:threshold}), weakly decreasing both the number of removable tokens and the removable mass.
+
+\textbf{KL-projection interpretation.}
+When \xtc{} activates, the resulting distribution is the unique minimizer of $\mathrm{KL}(q \,\|\, \pt)$ among all distributions supported on the surviving tokens (Proposition~\ref{prop:iprojection}; \citealp{csiszar1975divergence, cover2006elements, shannon1948mathematical}).
+This gives the support edit a principled information-geometric status.
+
+\paragraph{Head multiplicity differs from entropy.}
+\xtc{} responds to a different signal than entropy-based decoding controls.
+Entropy is a global summary of dispersion, while \xtc{} asks whether multiple tokens each individually exceed an absolute floor.
+A distribution can have modest entropy yet contain two strong head tokens (activating \xtc{}), or high entropy from a diffuse tail with only one token above threshold (leaving \xtc{} inactive).
+\xtc{} therefore intervenes only when the model already signals the existence of several plausible local branches.
+\FloatBarrier
+
+%% ----- B. Proofs ------------------------------------------------
+\section{Proofs}
+\label{app:proofs}
+
+\begin{proof}[Proof of Proposition~\ref{prop:noop}]
+By the definition of \xtc{}, the operator first checks whether $|\Et| \ge 2$.
+If not, it returns the input distribution unchanged.
+If $|\Et| \ge 2$, the operator next samples a Bernoulli random variable with success probability $\rho$.
+If that variable is $0$, the operator again returns the input distribution unchanged.
+Therefore in either case $\qt = \pt$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:odds}]
+Assume \xtc{} activates and removes $\Rt$.
+For any surviving token $v \notin \Rt$,
+\[
+\qt(v) = \frac{\pt(v)}{Z_t},
+\qquad
+Z_t = 1 - \sum_{r \in \Rt}\pt(r).
+\]
+Similarly, for any surviving token $w \notin \Rt$ with $\pt(w) > 0$, $\qt(w) = \pt(w)/Z_t$.
+Taking the ratio gives $\qt(v)/\qt(w) = \pt(v)/\pt(w)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:mass}]
+If $|\Et| < 2$, the operator never removes any token, so the removed mass is $0 = \rho M_t(\tau)$.
+Now suppose $|\Et| \ge 2$.
+Conditional on activation, \xtc{} removes exactly the set $\Rt = \Et \setminus \{u_t\}$.
+The removed mass is
+\[
+\sum_{r \in \Rt}\pt(r) = \sum_{v \in \Et}\pt(v) - \min_{v \in \Et}\pt(v) = M_t(\tau).
+\]
+Since activation occurs with probability $\rho$, the unconditional expectation is $\rho M_t(\tau)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:threshold}]
+Take any token $v \in E_t(\tau_2)$.
+By definition $\pt(v) \ge \tau_2 \ge \tau_1$, so $v \in E_t(\tau_1)$.
+Hence $E_t(\tau_2) \subseteq E_t(\tau_1)$ and the removable set and mass can only weakly shrink.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:iprojection}]
+Fix the surviving support $S_t = \Vocab \setminus \Rt$ and consider
+$\mathcal{Q}(S_t) = \{ q : \sum_{v \in S_t} q(v) = 1,\; q(v) \ge 0,\; q(v)=0 \text{ for } v \notin S_t \}$.
+For any $q \in \mathcal{Q}(S_t)$,
+\[
+\mathrm{KL}(q \,\|\, \pt) = \sum_{v \in S_t} q(v)\log \frac{q(v)}{\pt(v)}.
+\]
+Minimizing subject to the simplex constraint via Lagrange multipliers yields $q(v) = c \, \pt(v)$ for all $v \in S_t$, where $c = 1/\sum_{v \in S_t} \pt(v)$.
+Therefore $q(v) = \pt(v)/(1 - \sum_{r \in \Rt}\pt(r))$, which is exactly $\qt(v)$.
+Uniqueness follows from strict convexity of $\mathrm{KL}$.
+\end{proof}
+
+\subsection{Diagnostic quantity}
+
+Proposition~\ref{prop:mass} suggests a natural diagnostic: the \emph{expected removed mass} $\rho M_t(\tau)$.
+This scalar measures how interventionist \xtc{} is at a given decoding step, distinguishing between steps where the operator swaps two near-tied head options and steps where it removes most of the head mass.
+\FloatBarrier
+
+%% ----- C. Limitations and broader impacts -----------------------
+\section{Limitations, broader impacts, and outlook}
+\label{sec:discussion}
+
+\subsection{Limitations}
+\label{sec:limitations}
+
+\xtc{} is not a universally beneficial decoding rule.
+Its central bias is to move generation away from the most probable eligible continuation, and that bias is counterproductive when the highest-probability token is exactly the one the task requires.
+
+First, \xtc{} degrades tasks that demand exactness rather than stylistic variation, including multi-step mathematical reasoning, code generation, extraction, and constrained formatting.
+Section~\ref{sec:exp_capability} quantifies this directly on unquantized Llama~3.1 8B F16: GSM8K drops by $7.3$--$44.8$ percentage points across \xtc{} strengths, HumanEval pass@1 drops by $1.8$--$19.9$ pp, and aggressive \xtc{} Strong degrades MMLU, TriviaQA, and TruthfulQA by $4.4$--$11.6$ pp.
+Structured-quality and code-exactness sweeps on Gemma~3 27B q4 (Appendix~\ref{app:results}) show the same pattern.
+
+Second, \xtc{} is sensitive to parameterization.
+The threshold $\tau$ is defined in absolute probability terms, so the same value can behave differently across model scales, tokenizer granularities, and upstream sampler stacks \citep{wiher2022decoding}.
+A threshold that is conservative for one model may be intervention-heavy for another, and the activation probability $\rho$ should be treated as task-dependent rather than universal.
+
+Third, \xtc{} interacts with formatting and termination behavior.
+If newline, end-of-sequence, indentation, or schema-critical delimiter tokens enter the eligible set, removing them can destabilize structured outputs or prevent timely termination (as reflected in increased mean token counts on GSM8K under strong \xtc{}).
+Practical deployments should therefore gate \xtc{} by task type and protect termination and formatting tokens as specified in Algorithm~\ref{alg:xtc}.
+
+Fourth, our creative-diversity evaluation relies on automatic metrics and an Anthropic three-judge LLM panel rather than a human preference study, and the four primary creative-eval checkpoints are quantized open-weight models \citep{dettmers2022gptq, lin2024awq} (complemented by unquantized F16 runs on Llama~3.1 8B).
+Human preference studies and broader evaluation across mixture-of-experts architectures, state-space models, and non-English languages remain important directions for future work.
+
+Fifth, on DeepSeek~R1 Qwen 14B, the model's native chat template injects a reasoning-trace prefix (\texttt{<think>}) on every response, and generations in the 10-prompt cross-model run are bounded at the run's token budget within the reasoning phase.
+Distinct-2 and repeat-trigram metrics for DeepSeek~R1 in Table~\ref{tab:crossmodel} and the interaction plots therefore reflect reasoning-phase token distributions rather than post-reasoning final answers; baseline and \xtc{} conditions are measured on the identical basis, so paired deltas remain well-identified within that scope.
+
+Sixth, \xtc{} is a local decoding rule, not a substitute for model quality, calibration, or training-time anti-degeneration methods \citep{welleck2020neural, ouyang2022training}.
+It redirects a model among already plausible next tokens but cannot create competence the base model lacks or eliminate corpus-level homogenization originating in pretraining or RLHF \citep{anderson2024homogenization, kirk2024understanding, bai2022training}.
+
+\subsection{Broader impacts}
+\label{sec:broader}
+
+Many real uses of language models benefit from controlled diversity: creative writing support \citep{yuan2022wordcraft, ippolito2023creative}, ideation, exploratory dialogue systems, synthetic prompt generation, and evaluation of model uncertainty under alternative continuations.
+A lightweight head-aware sampler can make these systems less templated without requiring model retraining.
+Conversely, any method that increases lexical variety can also make undesirable outputs (such as spam or disinformation) more varied.
+\xtc{} does not increase underlying model capabilities, and responsible deployment requires standard domain-appropriate safety filters, task gating, and evaluation on harmful-use prompts.
+
+\subsection{Practical safeguards}
+
+For high-fidelity deployments, three safeguards are especially important:
+\begin{itemize}[leftmargin=1.25em]
+\item \textbf{Task gating.} Reserve \xtc{} for open-ended or diversity-seeking modes and disable it on multi-step reasoning, code generation, structured extraction, and high-stakes factual tasks (Section~\ref{sec:exp_capability}).
+\item \textbf{Protected tokens.} Exempt end-of-sequence, newline, and schema-critical tokens from removal, or skip activation when they would be removed.
+\item \textbf{Transparent logging.} Record activation statistics, eligible-set sizes, and removed mass so that \xtc{} behavior can be inspected rather than treated as an opaque randomness knob.
+\end{itemize}
+
+\subsection{Outlook}
+\xtc{} exposes a part of the decoding design space that is largely orthogonal to tail truncation and global entropy control: the head-ambiguity regime where the model is already uncertain among strong options but still defaults to the safest one.
+By formalizing this regime and providing an operator that targets it specifically, we hope to encourage further exploration of head-aware decoding strategies \citep{minaee2024large, zhao2023survey}.
+All code, evaluation infrastructure, summary data, and figure-generation scripts are publicly available at \url{https://github.com/Hellisotherpeople/xtc-sampling}.
+\FloatBarrier
+
+%% ----- D. Cross-model generalization ----------------------------
+\section{Cross-model generalization}
+\label{app:crossmodel}
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccc c ccc@{}}
+\toprule
+& \multicolumn{3}{c}{Distinct-2 $\uparrow$} && \multicolumn{3}{c}{Repeat trigram rate $\downarrow$} \\
+\cmidrule{2-4} \cmidrule{6-8}
+Checkpoint & Base & \xtc{} & $\Delta\%$ [95\% CI] && Base & \xtc{} & $\Delta$ [95\% CI] \\
+\midrule
+Gemma~3 12B (q6)$^{\dagger}$         & 0.704 & 0.784 & $+11.4$ \scriptsize{[$+6.5, +16.0$]}  && 0.047 & 0.025 & $-0.022$ \scriptsize{[$-0.041, -0.006$]} \\
+DeepSeek~R1 14B (q6)$^{\dagger,\ddagger}$ & 0.672 & 0.768 & $+14.3$ \scriptsize{[$+10.8, +17.6$]} && 0.027 & 0.016 & $-0.011$ \scriptsize{[$-0.016, -0.005$]} \\
+Gemma~3 27B (q4)                     & 0.609 & 0.689 & $+13.1$ \scriptsize{[$+10.9, +15.6$]} && 0.082 & 0.049 & $-0.033$ \scriptsize{[$-0.047, -0.020$]} \\
+Llama~3.3 70B (q4)                   & 0.568 & 0.653 & $+15.1$ \scriptsize{[$+12.2, +18.6$]} && 0.040 & 0.029 & $-0.011$ \scriptsize{[$-0.028, -0.000$]} \\
+\midrule
+\textit{Average}                     & \textit{0.638} & \textit{0.724} & \textit{$+13.5$} && \textit{0.049} & \textit{0.030} & \textit{$-0.019$} \\
+\bottomrule
+\end{tabular}
+\caption{Cross-model generalization across four checkpoints spanning three architecture families (Gemma~3, Qwen-derived DeepSeek~R1, Llama~3) and parameter counts from 12B to 70B. Distinct-2 relative gain and 95\% paired-bootstrap CIs are expressed as percentages of the baseline mean; repeat trigram rate is reported as the absolute paired difference (relative reductions: $-47.0\%$, $-39.4\%$, $-40.5\%$, and $-27.3\%$). Every checkpoint shows a Distinct-2 CI strictly excluding zero, and repeat-trigram reductions are significant on three of four checkpoints (Llama~3.3 70B has $p{=}0.074$, consistent with its low baseline repetition). Reported \xtc{} conditions are $(\rho{=}0.75, \tau{=}0.05)$ on the 12B/14B runs and \xtc{} Strong $(\rho{=}1.0, \tau{=}0.10)$ on the 27B/70B runs.\\
+$^{\dagger}$ Cross-model run uses 10 prompts per condition (4 samples/prompt) vs.\ 24 prompts (8 samples/prompt) for 27B/70B.\\
+$^{\ddagger}$ DeepSeek~R1's chat template injects a native reasoning-trace prefix; metrics reflect reasoning-phase generations measured identically for baseline and \xtc{} (Section~\ref{sec:limitations}).}
+\label{tab:crossmodel}
+\end{table}
+
+Across all four checkpoints spanning three architecture families, \xtc{} produces consistent Distinct-2 gains of $+11.4\%$ to $+15.1\%$ and repeat-trigram reductions of $27.3\%$ to $47.0\%$ (Table~\ref{tab:crossmodel}, Figure~\ref{fig:scaling}).
+Llama~3.3 70B q4 shows the largest relative Distinct-2 gain ($+15.1\%$), confirming that the head-dominance effect does not vanish at 70B scale, while DeepSeek~R1 14B q6 ($+14.3\%$) exceeds Gemma~3 27B q4 ($+13.1\%$), indicating that gain magnitude depends on architecture and baseline entropy rather than parameter count alone.
+Gemma~3 12B q6, despite having the highest baseline diversity ($0.704$), still gains $+11.4\%$ in Distinct-2 and reduces repeat trigrams by $47.0\%$.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig15_cross_model.pdf}
+\caption{Cross-model generalization: baseline vs.\ \xtc{} across Gemma~3 27B q4, Gemma~3 12B q6, and DeepSeek~R1 14B q6. The four-checkpoint summary including Llama~3.3 70B q4 appears in Figure~\ref{fig:scaling}.}
+\label{fig:crossmodel}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_scaling.pdf}
+\caption{Relative Distinct-2 gains and repeat-trigram reductions across all four creative-evaluation checkpoints spanning three architecture families (12B to 70B parameters). Gains remain consistent across scales and architectures without saturating at 70B.}
+\label{fig:scaling}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{fig23_quantization_compare.pdf}
+\caption{Quantization robustness: Gemma~3 27B at q4 vs.\ q6. No qualitative divergence at any operating point.}
+\label{fig:quant_compare}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig29_q4_q6_longform.pdf}
+\caption{Diversity vs.\ repetition tradeoff on long-form prompts for q4 and q6.}
+\label{fig:q4q6_longform}
+\end{figure}
+\FloatBarrier
+
+\subsection{DeepSeek R1 14B detailed results}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig32_deepseek_creative_composition.pdf}
+\caption{DeepSeek~R1 14B sampler composition on creative prompts.}
+\label{fig:deepseek_creative_comp}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig33_deepseek_repetition_composition.pdf}
+\caption{DeepSeek~R1 14B repetition composition.}
+\label{fig:deepseek_rep_comp}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig34_deepseek_design_ablation.pdf}
+\caption{Design ablation on DeepSeek~R1 14B. Keep Least achieves the highest Distinct-2 ($0.715$ vs.\ baseline $0.610$).}
+\label{fig:deepseek_ablation}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig35_deepseek_mechanism_dose.pdf}
+\caption{Dose-response on DeepSeek~R1 14B.}
+\label{fig:deepseek_dose}
+\end{figure}
+\FloatBarrier
+
+\subsection{Gemma 3 12B q6 detailed results}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig36_gemma12b_creative_composition.pdf}
+\caption{Gemma~3 12B q6 sampler composition.}
+\label{fig:gemma12b_creative_comp}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig37_gemma12b_repetition_composition.pdf}
+\caption{Gemma~3 12B q6 repetition composition.}
+\label{fig:gemma12b_rep_comp}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig39_gemma12b_mechanism_dose.pdf}
+\caption{Dose-response on Gemma~3 12B q6.}
+\label{fig:gemma12b_dose}
+\end{figure}
+\FloatBarrier
+
+%% ----- E. Design ablation --------------------------------------
+\section{Design ablation}
+\label{app:design_ablation}
+
+\subsection{Design rationale and parameter discussion}
+\label{app:design_rationale}
+
+Why retain the \emph{least} probable eligible token over the second-most probable or a random alternative?
+If several tokens are already individually likely, the dominant token is often the most conventional realization of the model's uncertainty.
+Retaining only the weakest eligible alternative maximizes displacement from the dominant head pattern while staying above the plausibility floor.
+
+The two parameters play complementary roles.
+$\tau$ determines what counts as a viable head alternative: higher $\tau$ shrinks the eligible set and makes \xtc{} more conservative.
+$\rho$ controls how often the operator fires when viable alternatives exist.
+This separation disentangles \emph{where} \xtc{} can act from \emph{how often} it acts.
+\xtc{} is naturally compositional and can be applied after temperature, repetition penalties, and tail truncation so that eligibility reflects the sampler stack's effective notion of plausibility.
+
+\subsection{Empirical comparison of head-exclusion strategies}
+
+We compare four head-exclusion strategies under matched parameters ($\rho{=}1.0$, $\tau{=}0.1$, 24 prompts): Keep Least (the published \xtc{} rule), Keep Second (retain the second-most probable eligible token), Keep Random (retain a uniformly random eligible token), and Drop Top-1 Only (remove only the single most probable token).
+On Gemma~3 27B q4 (Figure~\ref{fig:ablation}), Keep Least achieves the highest Distinct-2 ($0.494$ vs.\ $0.307$ for the matched custom-sampler baseline, $+61.1\%$) and the largest reduction in repeat trigram rate ($0.288$ vs.\ $0.446$, $-35.5\%$).
+Drop Top-1 Only produces only partial improvement (Distinct-2 $0.434$, repeat trigram $0.330$), confirming that effective head exclusion benefits from removing \emph{multiple} dominant tokens.
+This ordering replicates on DeepSeek~R1 14B (Keep Least Distinct-2 $0.715$ vs.\ baseline $0.610$) and Gemma~3 12B q6 (Keep Least Distinct-2 $0.576$ vs.\ baseline $0.504$; Figure~\ref{fig:gemma12b_ablation}).
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig04_design_ablation.pdf}
+\caption{Design ablation comparing four head-exclusion strategies under matched parameters (Gemma~3 27B q4, $\rho{=}1.0$, $\tau{=}0.1$, 24 prompts). Keep Least (the \xtc{} rule) achieves the highest Distinct-2, lowest Self-BLEU-4, and largest repeat-trigram reduction.}
+\label{fig:ablation}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig38_gemma12b_design_ablation.pdf}
+\caption{Design ablation on Gemma~3 12B q6. Keep Least achieves the highest diversity and lowest repetition.}
+\label{fig:gemma12b_ablation}
+\end{figure}
+\FloatBarrier
+
+%% ----- F. Composition with existing samplers -------------------
+\section{Composition with existing samplers}
+\label{app:composition_body}
+
+A key practical advantage of \xtc{} is compositionality (Figure~\ref{fig:composition}).
+Pairing \xtc{} Medium with four base samplers (baseline, temperature $1.1$, top-$p$ $0.95$, repetition penalty $1.05$) improves Distinct-2 and reduces Self-BLEU-4 in every case.
+Full $3 \times 3$ factorials over three temperatures and three repetition-penalty levels, replicated across three architecture families (Appendix~\ref{app:interaction}), show that the gains are approximately additive throughout the grid (e.g., spanning $+37.9\%$ in Distinct-2 and $-72.8\%$ in repeat trigram from $T{=}0.7$ baseline to $T{=}1.3 + \xtc{}$ Strong on Gemma~3 27B q4).
+Table~\ref{tab:extended} reports a ten-metric comparison from a single expanded-metric run ($n{=}12$ prompts, 6 samples per prompt, Gemma~3 27B q4): the $T{=}1.3 + \xtc{}$ composition attains the best score on all ten metrics, and \xtc{} alone at $(\rho{=}0.75, \tau{=}0.05)$ outperforms $T{=}1.3$ alone on six of ten metrics.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig09_sampler_composition.pdf}
+\caption{Sampler composition: each sampler alone (gray) vs.\ paired with \xtc{} Medium (green). Adding \xtc{} improves Distinct-2 and reduces Self-BLEU-4 in \emph{every} pairing, with no instances of degradation.}
+\label{fig:composition}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+& Baseline & Temp 1.3 & \xtc{} Med & \xtc{} $\rho{=}.75$ & T1.3 + \xtc{} \\
+\midrule
+Distinct-2 $\uparrow$         & 0.625 & 0.758 & 0.704 & 0.783 & \textbf{0.858} \\
+Self-BLEU-4 $\downarrow$      & 0.246 & 0.166 & 0.180 & 0.131 & \textbf{0.091} \\
+Repeat trigram $\downarrow$   & 0.090 & 0.043 & 0.054 & 0.032 & \textbf{0.027} \\
+Embed.\ distance $\uparrow$   & 0.334 & 0.399 & 0.341 & 0.376 & \textbf{0.467} \\
+Compress.\ gzip $\downarrow$  & 2.49  & 2.14  & 2.32  & 2.17  & \textbf{1.95}  \\
+Compress.\ xz $\downarrow$    & 2.34  & 2.04  & 2.19  & 2.06  & \textbf{1.90}  \\
+Homog.\ BLEU $\downarrow$     & 0.109 & 0.072 & 0.080 & 0.060 & \textbf{0.044} \\
+Chamfer dist.\ $\uparrow$     & 0.250 & 0.312 & 0.258 & 0.299 & \textbf{0.371} \\
+Template rate $\downarrow$    & 0.944 & 0.847 & 0.847 & 0.708 & \textbf{0.583} \\
+Self-repetition $\downarrow$  & 2.70  & 2.15  & 2.23  & 1.93  & \textbf{1.64}  \\
+\bottomrule
+\end{tabular}
+\caption{Extended ten-metric comparison from a single expanded-metric run on Gemma~3 27B q4 ($n{=}12$ creative prompts, 6 samples per prompt). Arrows indicate preferred direction (lower gzip/xz compression ratio indicates less compressible, more diverse text). The composition $T{=}1.3$ with \xtc{} ($\rho{=}0.75$, $\tau{=}0.05$) achieves the \textbf{best score on all ten metrics}; \xtc{} alone at $(\rho{=}0.75, \tau{=}0.05)$ outperforms $T{=}1.3$ alone on six of ten metrics.}
+\label{tab:extended}
+\end{table}
+
+The two interventions reinforce each other because they target complementary aspects of the distribution: temperature flattens globally, while \xtc{} removes dominant head tokens selectively.
+\FloatBarrier
+
+%% ----- G. Composition interactions across models ---------------
+\section{Sampler composition: interaction across models}
+\label{app:interaction}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig_interaction_temp_xtc_crossmodel.pdf}
+\caption{Temperature $\times$ \xtc{} factorial interaction across three checkpoints (Gemma~3 27B q4, Gemma~3 12B q6, DeepSeek~R1 14B q6; 24 prompts, 5 seeds each). Across all temperatures and models, \xtc{} Medium and Strong improve Distinct-2 and reduce both Self-BLEU-4 and repeat trigram rate approximately additively. DeepSeek~R1 panels reflect the reasoning-phase basis (Table~\ref{tab:crossmodel}).}
+\label{fig:temp_xtc_interaction}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig_interaction_repen_xtc_crossmodel.pdf}
+\caption{Repetition penalty $\times$ \xtc{} factorial interaction across three checkpoints. Adding \xtc{} to a repetition penalty produces further improvements on every metric and every model approximately additively.}
+\label{fig:repen_xtc_interaction}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig_interaction_heatmaps.pdf}
+\caption{Interaction heatmaps: Distinct-3 surface over the temperature $\times$ \xtc{} grid and the repetition penalty $\times$ \xtc{} grid for each checkpoint. Diagonal structure (improvement increasing along both axes independently) is consistent with additive composition.}
+\label{fig:interaction_heatmaps}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig_interaction_synergy.pdf}
+\caption{Synergy analysis: measured joint improvement vs.\ the sum of individual effects. Bars near zero indicate additive composition.}
+\label{fig:interaction_synergy}
+\end{figure}
+\FloatBarrier
+
+%% ----- H. Additional experimental results -----------------------
+\section{Additional experimental results}
+\label{app:results}
+
+\subsection{Statistical significance and win/loss analysis}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.92\textwidth]{fig12_pairwise_forest.pdf}
+\caption{Forest plot of paired differences vs.\ baseline with 95\% bootstrap confidence intervals and permutation test $p$-values (Gemma~3 27B q4, 24 prompts). \xtc{} Medium and Strong produce highly significant improvements on Distinct-2 ($p{<}0.001$) and Self-BLEU-4 ($p{\le}0.005$), and repeat-trigram reductions at $p{\le}0.002$.}
+\label{fig:forest}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig21_win_tie_loss.pdf}
+\caption{Per-prompt win/tie/loss counts vs.\ baseline across 24 prompts on Gemma~3 27B q4. \xtc{} Strong wins 24/24 prompts on Distinct-2 and 22/24 on repeat trigram rate.}
+\label{fig:wtl}
+\end{figure}
+\FloatBarrier
+
+\subsection{Min-$p$ composition and strong-baseline comparison}
+\label{app:strong_baselines}
+
+To test how \xtc{} interacts with modern adaptive tail truncation, we evaluated min-$p$ sampling \citep{ICLR2025_afa5f124} at $p_{\min} \in \{0.05, 0.10\}$ alone and composed with \xtc{} Medium and Strong on the 24-prompt creative pool (Gemma~3 27B q4, 5 samples per prompt; Table~\ref{tab:minp_composition}).
+Because min-$p$ removes tail tokens without altering head dominance, min-$p$ alone reduces Distinct-2 below baseline ($0.594$ at $p_{\min}{=}0.05$ and $0.551$ at $p_{\min}{=}0.10$ vs.\ $0.656$ baseline) and increases repeat trigram rate ($0.116$ and $0.144$ vs.\ $0.085$).
+Composing \xtc{} on top of min-$p$ substantially restores diversity and cuts within-sample repetition (e.g., min-$p$ $0.05$ + \xtc{} Strong raises Distinct-2 to $0.668$ and cuts repeat trigram rate to $0.069$; min-$p$ $0.10$ + \xtc{} Strong cuts repeat trigram rate from $0.144$ to $0.066$).
+In the same run, \xtc{} Medium alone without tail truncation achieves the highest Distinct-2 ($0.700$) and lowest Self-BLEU-4 ($0.194$).
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Condition & Distinct-2 $\uparrow$ & Self-BLEU-4 $\downarrow$ & Repeat trigram $\downarrow$ & Compress.\ gzip $\downarrow$ \\
+\midrule
+Baseline ($T{=}1.0$)                  & 0.656 & 0.225 & 0.085 & 2.40 \\
+Min-$p$ ($0.05$)                      & 0.594 & 0.291 & 0.116 & 2.58 \\
+Min-$p$ ($0.05$) + \xtc{} Medium      & 0.637 & 0.246 & 0.090 & 2.43 \\
+Min-$p$ ($0.05$) + \xtc{} Strong      & 0.668 & 0.229 & 0.069 & 2.39 \\
+Min-$p$ ($0.10$)                      & 0.551 & 0.312 & 0.144 & 2.75 \\
+Min-$p$ ($0.10$) + \xtc{} Medium      & 0.616 & 0.275 & 0.098 & 2.51 \\
+Min-$p$ ($0.10$) + \xtc{} Strong      & 0.629 & 0.315 & 0.066 & 2.49 \\
+\xtc{} Medium ($\rho{=}0.5, \tau{=}0.1$) & \textbf{0.700} & \textbf{0.194} & \textbf{0.066} & \textbf{2.29} \\
+\bottomrule
+\end{tabular}
+\caption{Min-$p$ and min-$p$ + \xtc{} composition on the 24-prompt creative pool (Gemma~3 27B q4, 5 samples per prompt). Min-$p$ alone narrows diversity relative to baseline; adding \xtc{} recovers lexical diversity and sharply reduces within-sample repetition, while \xtc{} Medium alone attains the strongest overall diversity in this sweep.}
+\label{tab:minp_composition}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig08_strong_baselines.pdf}
+\caption{Head-to-head against aggressive temperature ($T{=}1.3$) on Gemma~3 27B q4 (24 prompts, 6 samples each). Composing $T{=}1.3$ with \xtc{} ($\rho{=}0.75$, $\tau{=}0.05$) achieves the strongest score on all four metrics (Distinct-2 $0.841$ vs.\ $0.623$ baseline, $+35.1\%$; repeat trigram $0.027$ vs.\ $0.094$, $-71.5\%$).}
+\label{fig:strong}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\textwidth]{fig27_multi_pareto.pdf}
+\caption{Combined Pareto frontier overlaying conditions from three experiment configurations. The frontier is dominated by \xtc{} conditions and temperature + \xtc{} compositions.}
+\label{fig:multi_pareto}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\textwidth]{fig18_tradeoff_scatter.pdf}
+\caption{Diversity-vs-repetition scatter for all strong baseline conditions. \xtc{} conditions cluster in the desirable upper-left region.}
+\label{fig:tradeoff_scatter}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\textwidth]{fig22_composition_tradeoff.pdf}
+\caption{Diversity-vs-Self-BLEU tradeoff for temperature, \xtc{}, and compositions. The composition of $T{=}1.3$ with \xtc{} occupies the far upper-left corner.}
+\label{fig:composition_tradeoff}
+\end{figure}
+\FloatBarrier
+
+\subsection{Parameter sensitivity and operating region}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig03_parameter_heatmaps.pdf}
+\caption{\xtc{} parameter space: change from baseline ($\Delta$) across a $4 \times 4$ grid of intervention probability $\rho$ and eligibility threshold $\tau$. Green indicates improvement. The strongest effects occur at high probability and low threshold.}
+\label{fig:heatmaps}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\textwidth]{fig07_operating_region.pdf}
+\caption{Fine-grained operating region sweep at $\tau = 0.05$. The response is approximately linear in $\rho$, with diminishing returns above $\rho = 0.75$.}
+\label{fig:operating_region}
+\end{figure}
+\FloatBarrier
+
+\subsection{Structured quality retention and code safety}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.78\textwidth]{fig05_quality_safety.pdf}
+\caption{Structured quality retention on JSON extraction and constrained rewriting (12 prompts, Gemma~3 27B q4).}
+\label{fig:quality}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\textwidth]{fig28_code_safety_curve.pdf}
+\caption{Code exactness safety sweep on Gemma~3 27B q4: eval pass rate, test pass rate, and code parse validity as a function of \xtc{} probability.}
+\label{fig:code_safety_curve}
+\end{figure}
+\FloatBarrier
+
+\subsection{Mechanism diagnostics}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig10_mechanism_trace.pdf}
+\caption{Token-level mechanism diagnostics across 64 generation positions. Activation rate ($\approx$40\%), top-1 changed rate, eligible token count ($\approx$1.5--1.6), and removed mass ratio ($\approx$25\%).}
+\label{fig:mechanism}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig11_mechanism_summary.pdf}
+\caption{Aggregated mechanism diagnostics across three \xtc{} operating points.}
+\label{fig:mechanism_summary}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig19_activation_conditioned.pdf}
+\caption{Diversity gain stratified by prompt-level activation rate. High-activation prompts show larger gains, supporting the conditional hypothesis.}
+\label{fig:activation_conditioned}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig_prompt_difficulty_stratification.pdf}
+\caption{Prompt-openness stratification: diversity gain increases with prompt openness, consistent with the hypothesis that \xtc{} benefits are largest when head multiplicity is naturally present.}
+\label{fig:prompt_difficulty}
+\end{figure}
+\FloatBarrier
+
+\subsection{Genre robustness}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig13_tag_heatmap.pdf}
+\caption{$\Delta$\,Distinct-2 by prompt genre (12 genres) relative to baseline. \xtc{} produces positive gains across all 12 genres.}
+\label{fig:tags}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{fig26_tag_repetition_heatmap.pdf}
+\caption{Absolute repeat trigram rate by prompt genre. \xtc{} Strong achieves the lowest repetition across all 12 genres.}
+\label{fig:tag_repetition}
+\end{figure}
+\FloatBarrier
+
+\subsection{Extended metrics and radar comparison}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig16_extended_metrics.pdf}
+\caption{Extended diversity metrics: compression ratios, homogenization, template rate, and self-repetition.}
+\label{fig:extended}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig17_embedding_geometry.pdf}
+\caption{Embedding geometry metrics: chamfer distance, remote clique, $n$-gram diversity, and cosine distance.}
+\label{fig:geometry}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.65\textwidth]{fig20_radar.pdf}
+\caption{Normalized multi-metric radar profile. \xtc{} Strong and Medium expand the profile envelope across all axes.}
+\label{fig:radar}
+\end{figure}
+\FloatBarrier
+
+\subsection{Long-form repetition}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig14_repetition_eval.pdf}
+\caption{Repetition evaluation on long-form generation prompts.}
+\label{fig:repetition_eval}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig24_repetition_composition.pdf}
+\caption{Repetition benchmark: \xtc{} alone, repetition penalty + \xtc{}, and compositions on long-form generation.}
+\label{fig:repetition_composition}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig30_repetition_extended.pdf}
+\caption{Extended repetition metrics: self-repetition, homogenization BLEU, and template rate all decrease under \xtc{}.}
+\label{fig:rep_extended}
+\end{figure}
+\FloatBarrier
+
+%% ----- I. LLM-as-judge: full per-judge tables ------------------
+\section{LLM-as-judge: full per-judge tables and agreement}
+\label{app:llm_judge}
+
+This appendix reports the complete per-judge paired-delta tables underlying Figures~\ref{fig:judge_27b} and~\ref{fig:judge_70b} (Tables~\ref{tab:judge_q4} and~\ref{tab:judge_70b}), the parallel judge passes on Gemma~3 27B q6 and Gemma~3 12B q6 (Tables~\ref{tab:judge_q6} and~\ref{tab:judge_12b}), and the full pairwise inter-judge Spearman correlations (Table~\ref{tab:judge_agreement}).
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcrrrr@{}}
+\toprule
+Judge & Condition & $n$ & Overall & Creativity & Repetition & Lexical \\
+\midrule
+\multirow{3}{*}{Claude Opus 4.7}    & \xtc{} Medium  & 20 & $-0.05$ $[-0.35, +0.25]$ & $+0.15$ $[-0.05, +0.35]$ & $+0.05$ $[-0.35, +0.40]$ & $-0.10$ $[-0.40, +0.15]$ \\
+                                    & \xtc{} Strong  & 22 & $-0.09$ $[-0.41, +0.23]$ & $+0.09$ $[-0.18, +0.36]$ & $\mathbf{+0.45}$ $[+0.14, +0.77]$ & $+0.23$ $[+0.00, +0.45]$ \\
+                                    & top-$p$ $0.95$ & 19 & $-0.11$ $[-0.37, +0.16]$ & $-0.11$ $[-0.26, +0.00]$ & $-0.21$ $[-0.58, +0.16]$ & $-0.21$ $[-0.42, +0.00]$ \\
+\midrule
+\multirow{3}{*}{Claude Sonnet 4.6}  & \xtc{} Medium  & 24 & $-0.04$ $[-0.38, +0.29]$ & $+0.04$ $[-0.38, +0.42]$ & $-0.12$ $[-0.50, +0.21]$ & $+0.00$ $[-0.33, +0.33]$ \\
+                                    & \xtc{} Strong  & 24 & $-0.12$ $[-0.38, +0.08]$ & $-0.08$ $[-0.33, +0.12]$ & $+0.21$ $[-0.17, +0.62]$ & $-0.08$ $[-0.38, +0.21]$ \\
+                                    & top-$p$ $0.95$ & 24 & $-0.21$ $[-0.46, +0.08]$ & $-0.29$ $[-0.62, +0.04]$ & $\mathbf{-0.46}$ $[-0.75, -0.17]$ & $\mathbf{-0.46}$ $[-0.67, -0.25]$ \\
+\midrule
+\multirow{3}{*}{Claude Haiku 4.5}   & \xtc{} Medium  & 24 & $-0.08$ $[-0.42, +0.25]$ & $+0.25$ $[-0.08, +0.62]$ & $+0.04$ $[-0.12, +0.21]$ & $-0.04$ $[-0.38, +0.29]$ \\
+                                    & \xtc{} Strong  & 24 & $-0.33$ $[-0.62, +0.00]$ & $-0.12$ $[-0.42, +0.17]$ & $+0.04$ $[-0.21, +0.33]$ & $-0.25$ $[-0.50, +0.04]$ \\
+                                    & top-$p$ $0.95$ & 24 & $-0.17$ $[-0.38, +0.04]$ & $\mathbf{-0.25}$ $[-0.46, -0.08]$ & $\mathbf{-0.38}$ $[-0.67, -0.04]$ & $\mathbf{-0.29}$ $[-0.46, -0.12]$ \\
+\bottomrule
+\end{tabular}}
+\caption{Paired deltas vs.\ baseline on Gemma~3 27B q4 creative-eval (95\% bootstrap CIs; exact paired sample counts $n$ shown). Bold entries have a 95\% CI strictly excluding zero. On Opus~4.7, \xtc{} Strong improves repetition significantly ($+0.45$) while Sonnet~4.6 and Haiku~4.5 remain null on repetition and penalize top-$p$ $0.95$ significantly.}
+\label{tab:judge_q4}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Judge & Condition & Overall & Repetition & Coherence \\
+\midrule
+\multirow{3}{*}{Claude Sonnet 4.6}  & \xtc{} Medium  & $-0.17$ $[-0.42, +0.08]$ & $-0.25$ $[-0.54, +0.04]$ & $-0.12$ $[-0.46, +0.17]$ \\
+                                    & top-$p$ $0.95$ & $-0.08$ $[-0.38, +0.17]$ & $+0.00$ $[-0.42, +0.33]$ & $-0.04$ $[-0.42, +0.25]$ \\
+                                    & temp $1.1$     & $-0.04$ $[-0.29, +0.21]$ & $-0.12$ $[-0.46, +0.21]$ & $-0.12$ $[-0.42, +0.17]$ \\
+\midrule
+\multirow{3}{*}{Claude Haiku 4.5}   & \xtc{} Medium  & $-0.12$ $[-0.42, +0.12]$ & $-0.38$ $[-0.75, +0.00]$ & $-0.33$ $[-0.71, +0.00]$ \\
+                                    & top-$p$ $0.95$ & $-0.17$ $[-0.42, +0.04]$ & $-0.21$ $[-0.83, +0.38]$ & $-0.21$ $[-0.58, +0.12]$ \\
+                                    & temp $1.1$     & $-0.12$ $[-0.29, +0.04]$ & $-0.08$ $[-0.46, +0.29]$ & $-0.04$ $[-0.29, +0.25]$ \\
+\bottomrule
+\end{tabular}
+\caption{Paired deltas vs.\ baseline on the Gemma~3 27B q6 quantization-sensitivity run ($n{=}24$ paired samples per condition; Opus pass not run on q6). All intervals include zero; baseline repetition scores are substantially higher on q6 than on q4, leaving less headroom.}
+\label{tab:judge_q6}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Judge & Condition & Overall & Creativity & Repetition & Fluency \\
+\midrule
+\multirow{3}{*}{Claude Opus 4.7}    & \xtc{} ($\rho{=}0.75, \tau{=}0.05$) & $-0.08$ $[-0.25, +0.08]$ & $-0.04$ $[-0.21, +0.12]$ & $-0.04$ $[-0.38, +0.29]$ & $-0.21$ $[-0.42, +0.00]$ \\
+                                    & temp $1.15$ + \xtc{} & $+0.04$ $[-0.17, +0.21]$ & $+0.00$ $[-0.25, +0.21]$ & $+0.00$ $[-0.29, +0.29]$ & $\mathbf{-0.29}$ $[-0.54, -0.04]$ \\
+                                    & temp $1.30$ + \xtc{} & $-0.04$ $[-0.33, +0.25]$ & $+0.04$ $[-0.21, +0.29]$ & $-0.04$ $[-0.33, +0.25]$ & $\mathbf{-0.67}$ $[-1.08, -0.25]$ \\
+\midrule
+\multirow{3}{*}{Claude Sonnet 4.6}  & \xtc{} ($\rho{=}0.75, \tau{=}0.05$) & $+0.00$ $[-0.33, +0.33]$ & $+0.04$ $[-0.25, +0.33]$ & $-0.08$ $[-0.50, +0.29]$ & $-0.21$ $[-0.46, +0.08]$ \\
+                                    & temp $1.15$ + \xtc{} & $-0.08$ $[-0.46, +0.29]$ & $+0.08$ $[-0.21, +0.38]$ & $-0.25$ $[-0.62, +0.12]$ & $\mathbf{-0.38}$ $[-0.71, -0.04]$ \\
+                                    & temp $1.30$ + \xtc{} & $-0.17$ $[-0.46, +0.12]$ & $+0.08$ $[-0.17, +0.33]$ & $+0.12$ $[-0.38, +0.62]$ & $\mathbf{-0.67}$ $[-0.96, -0.38]$ \\
+\midrule
+\multirow{3}{*}{Claude Haiku 4.5}   & \xtc{} ($\rho{=}0.75, \tau{=}0.05$) & $+0.12$ $[-0.12, +0.42]$ & $+0.17$ $[-0.08, +0.42]$ & $-0.17$ $[-0.79, +0.46]$ & $+0.21$ $[-0.12, +0.62]$ \\
+                                    & temp $1.15$ + \xtc{} & $-0.21$ $[-0.54, +0.08]$ & $-0.21$ $[-0.54, +0.04]$ & $-0.12$ $[-0.75, +0.50]$ & $-0.21$ $[-0.62, +0.17]$ \\
+                                    & temp $1.30$ + \xtc{} & $-0.21$ $[-0.58, +0.17]$ & $-0.08$ $[-0.46, +0.25]$ & $+0.00$ $[-0.58, +0.62]$ & $-0.46$ $[-0.96, +0.04]$ \\
+\bottomrule
+\end{tabular}}
+\caption{Paired deltas vs.\ baseline on the Gemma~3 12B q6 cross-model creative-eval pool ($n{=}24$ paired samples per condition). Baseline Opus repetition is $4.33$, near ceiling. All three judges agree that composing $T{=}1.30$ with \xtc{} reduces fluency, while pure \xtc{} sits in a null regime on overall quality and repetition.}
+\label{tab:judge_12b}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcrrrr@{}}
+\toprule
+Judge & Condition & $n$ & Overall & Creativity & Repetition & Lexical \\
+\midrule
+\multirow{3}{*}{Claude Opus 4.7}    & \xtc{} Medium  & 24 & $+0.00$ $[-0.17, +0.17]$ & $+0.25$ $[+0.00, +0.50]$ & $+0.12$ $[-0.17, +0.38]$ & $+0.12$ $[-0.04, +0.29]$ \\
+                                    & \xtc{} Strong  & 24 & $+0.04$ $[-0.08, +0.17]$ & $\mathbf{+0.38}$ $[+0.08, +0.67]$ & $+0.21$ $[-0.04, +0.46]$ & $\mathbf{+0.21}$ $[+0.04, +0.38]$ \\
+                                    & top-$p$ $0.95$ & 23 & $-0.04$ $[-0.17, +0.09]$ & $+0.09$ $[-0.09, +0.30]$ & $-0.09$ $[-0.43, +0.26]$ & $+0.04$ $[-0.09, +0.17]$ \\
+\midrule
+\multirow{3}{*}{Claude Sonnet 4.6}  & \xtc{} Medium  & 24 & $+0.00$ $[-0.21, +0.21]$ & $+0.00$ $[-0.25, +0.25]$ & $+0.08$ $[-0.25, +0.46]$ & $+0.00$ $[-0.21, +0.21]$ \\
+                                    & \xtc{} Strong  & 24 & $+0.00$ $[-0.17, +0.17]$ & $-0.12$ $[-0.33, +0.12]$ & $+0.08$ $[-0.29, +0.42]$ & $+0.04$ $[-0.08, +0.17]$ \\
+                                    & top-$p$ $0.95$ & 24 & $-0.21$ $[-0.42, +0.00]$ & $-0.12$ $[-0.29, +0.04]$ & $+0.12$ $[-0.21, +0.46]$ & $-0.12$ $[-0.29, +0.04]$ \\
+\midrule
+\multirow{3}{*}{Claude Haiku 4.5}   & \xtc{} Medium  & 24 & $+0.04$ $[-0.21, +0.33]$ & $+0.17$ $[-0.12, +0.42]$ & $-0.04$ $[-0.38, +0.29]$ & $+0.08$ $[-0.17, +0.33]$ \\
+                                    & \xtc{} Strong  & 24 & $+0.12$ $[-0.21, +0.46]$ & $+0.12$ $[-0.17, +0.38]$ & $+0.04$ $[-0.33, +0.42]$ & $+0.08$ $[-0.25, +0.38]$ \\
+                                    & top-$p$ $0.95$ & 24 & $-0.04$ $[-0.33, +0.29]$ & $-0.04$ $[-0.42, +0.29]$ & $+0.04$ $[-0.25, +0.38]$ & $-0.04$ $[-0.33, +0.25]$ \\
+\bottomrule
+\end{tabular}}
+\caption{Paired deltas vs.\ baseline on Llama~3.3 70B q4 (95\% bootstrap CIs; exact paired counts $n$ shown). Opus~4.7 registers significant positive \xtc{} Strong effects on creativity ($+0.38$) and lexical diversity ($+0.21$); Sonnet~4.6 and Haiku~4.5 remain null, and no judge registers a significant negative \xtc{} quality effect.}
+\label{tab:judge_70b}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Pair & Pooled $\rho$ & Overall & Creativity & Coherence & Fluency & \textbf{Repetition} & Lexical & Relevance \\
+\midrule
+Haiku vs.\ Opus (27B q4)      & $0.647$ & $0.615$ & $0.496$ & $0.692$ & $0.831$ & $\mathbf{0.309}$ & $0.427$ & $0.674$ \\
+Haiku vs.\ Sonnet (27B q4)    & $0.649$ & $0.535$ & $0.523$ & $0.783$ & $0.747$ & $\mathbf{0.250}$ & $0.533$ & $0.676$ \\
+Opus vs.\ Sonnet (27B q4)     & $0.677$ & $0.621$ & $0.513$ & $0.694$ & $0.738$ & $\mathbf{0.600}$ & $0.458$ & $0.731$ \\
+\midrule
+Haiku vs.\ Sonnet (27B q6)    & $0.604$ & $0.686$ & $0.710$ & $0.757$ & $0.477$ & $0.437$ & $0.701$ & $0.800$ \\
+\midrule
+Haiku vs.\ Opus (12B q6)      & $0.532$ & $0.814$ & $0.616$ & $0.752$ & $0.611$ & $0.301$ & $0.594$ & $0.813$ \\
+Haiku vs.\ Sonnet (12B q6)    & $0.633$ & $0.753$ & $0.593$ & $0.769$ & $0.695$ & $0.445$ & $0.662$ & $0.828$ \\
+Opus vs.\ Sonnet (12B q6)     & $0.646$ & $0.722$ & $0.610$ & $0.702$ & $0.608$ & $0.511$ & $0.497$ & $0.830$ \\
+\midrule
+Haiku vs.\ Opus (70B q4)      & $0.365$ & $0.531$ & $0.411$ & $0.481$ & $0.369$ & $\mathbf{0.066}$ & $0.462$ & $0.621$ \\
+Haiku vs.\ Sonnet (70B q4)    & $0.481$ & $0.457$ & $0.306$ & $0.568$ & $\mathbf{0.131}$ & $0.308$ & $0.343$ & $0.630$ \\
+Opus vs.\ Sonnet (70B q4)     & $0.567$ & $0.485$ & $0.380$ & $0.533$ & $0.316$ & $0.219$ & $0.358$ & $0.633$ \\
+\bottomrule
+\end{tabular}}
+\caption{Inter-judge Spearman correlation pooled across criteria and per criterion ($n{=}154$--$168$ paired rows on 27B q4; $n{=}96$ on 27B q6; $n{=}120$ on 12B q6; $n{=}167$--$168$ on 70B q4). Repetition exhibits the lowest cross-judge consistency across models, reinforcing our decision to anchor repetition claims on automatic metrics alongside multi-judge reporting.}
+\label{tab:judge_agreement}
+\end{table}
+
+\FloatBarrier
+
+\end{document}

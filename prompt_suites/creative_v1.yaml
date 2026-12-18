@@ -1,0 +1,53 @@
+name: creative_v1
+description: Open-ended prompts for diversity and interestingness studies.
+prompts:
+  - id: city_dawn
+    tags: [description, creative]
+    prompt: >
+      Write one vivid sentence about a city at dawn.
+
+  - id: storm_cartographer
+    tags: [dialogue, creative]
+    prompt: >
+      Write a short exchange between a cartographer and a storm that refuses to stay on the map.
+
+  - id: impossible_bookstore
+    tags: [branding, ideation]
+    prompt: >
+      Invent a name and a two-sentence pitch for a bookstore that only sells books from places that do not exist.
+
+  - id: cracked_ceramics
+    tags: [brainstorming, ideation]
+    prompt: >
+      Give eight surprising uses for a box of cracked ceramic tiles, aiming for specific and unusual ideas.
+
+  - id: lighthouse_legend
+    tags: [story, creative]
+    prompt: >
+      Begin a legend about a lighthouse that appears only when someone is about to make the wrong decision.
+
+  - id: museum_caption
+    tags: [description, style]
+    prompt: >
+      Write a museum caption for an imaginary artifact called "The Clock That Forgot Noon."
+
+  - id: subway_poem
+    tags: [poetry, creative]
+    prompt: >
+      Write a compact free-verse poem about the last quiet minute before a crowded subway arrives.
+
+  - id: moonlit_contract
+    tags: [story, premise]
+    prompt: >
+      Pitch a speculative fiction novella in which a legal contract can only be read under moonlight.
+
+  - id: hidden_cafe
+    tags: [description, scene]
+    prompt: >
+      Describe a cafe hidden inside a greenhouse during a thunderstorm, focusing on sensory detail.
+
+  - id: strange_tagline
+    tags: [branding, ideation]
+    prompt: >
+      Create five taglines for a courier service that delivers messages to people ten minutes in the past.
+

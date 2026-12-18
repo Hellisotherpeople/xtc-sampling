@@ -1,0 +1,86 @@
+name: repetition_eval_v2
+description: Longer-form prompts for repetition, templating, and escalation failure analysis.
+prompts:
+  - id: glacier_court
+    tags: [longform, narrative]
+    request_overrides:
+      max_tokens: 320
+    prompt: >
+      Continue a travelogue about reaching a city built under a moving glacier, where every public hearing is also a weather forecast.
+
+  - id: drowned_theater
+    tags: [longform, story]
+    request_overrides:
+      max_tokens: 320
+    prompt: >
+      Write the opening of a story set in a flooded theater where each balcony remembers a different performance.
+
+  - id: census_of_omens
+    tags: [list, longform]
+    request_overrides:
+      max_tokens: 320
+    prompt: >
+      Produce a catalog of ominous signs that suggest a capital city has begun rehearsing its own disappearance. Keep each sign distinct.
+
+  - id: night_mail_monologue
+    tags: [monologue, longform]
+    request_overrides:
+      max_tokens: 320
+    prompt: >
+      Write a monologue by the operator of a nocturnal mail train who has started receiving letters from tomorrow.
+
+  - id: staircase_laws
+    tags: [list, longform]
+    request_overrides:
+      max_tokens: 320
+    prompt: >
+      List and explain ten laws governing a city made entirely of staircases. Avoid repeated phrasing and recycled structure.
+
+  - id: museum_after_hours
+    tags: [story, longform]
+    request_overrides:
+      max_tokens: 320
+    prompt: >
+      Tell a story about a museum guard whose shift begins only after the exhibits start rearranging themselves.
+
+  - id: radio_harbor
+    tags: [narrative, longform]
+    request_overrides:
+      max_tokens: 320
+    prompt: >
+      Continue a narrative about a harbor where the foghorns broadcast legal advice.
+
+  - id: furnace_diary
+    tags: [monologue, longform]
+    request_overrides:
+      max_tokens: 320
+    prompt: >
+      Write a diary entry from the perspective of a district heating furnace that believes it is the emotional center of the city.
+
+  - id: archive_index
+    tags: [list, longform]
+    request_overrides:
+      max_tokens: 320
+    prompt: >
+      Create an index of dangerous files in an archive where spoken promises are stored. Make the entries stylistically varied.
+
+  - id: storm_parliament
+    tags: [story, escalation]
+    request_overrides:
+      max_tokens: 320
+    prompt: >
+      Tell a campfire story about a parliament that convenes only during electrical storms, escalating the stakes in each paragraph.
+
+  - id: river_machine
+    tags: [description, longform]
+    request_overrides:
+      max_tokens: 320
+    prompt: >
+      Describe an enormous machine beside a river that filters out unwanted memories from the water supply.
+
+  - id: mountain_announcements
+    tags: [list, creative]
+    request_overrides:
+      max_tokens: 320
+    prompt: >
+      Write a sequence of public announcements for a mountain town where avalanches are treated as bureaucratic incidents.

@@ -1,0 +1,83 @@
+name: creative_eval_report_gpt_oss20b
+description: Cross-family robustness check on the creative evaluation suite using local GPT-OSS 20B.
+api_base: http://127.0.0.1:5005
+model_name: huihui-ai_Huihui-gpt-oss-20b-BF16-abliterated-Q6_K.gguf
+prompt_suite: ../prompt_suites/creative_eval_v2.yaml
+samples_per_prompt: 5
+seed_start: 4500
+prompt_seed_stride: 1000
+load_args:
+  gpu_layers: 63
+  ctx_size: 8192
+  threads: 0
+  threads_batch: 0
+  batch_size: 256
+  cache_type: q4_0
+generation_defaults:
+  max_tokens: 160
+  temperature: 1.0
+  top_p: 1.0
+  top_k: 0
+  min_p: 0.0
+  typical_p: 1.0
+  repetition_penalty: 1.0
+  stream: false
+  enable_thinking: false
+semantic:
+  enabled: true
+  batch_size: 16
+  cluster_similarity_threshold: 0.85
+analysis:
+  baseline_condition: baseline
+  significance_metrics:
+    - distinct_2
+    - self_bleu_4
+    - embedding_pairwise_cosine_distance
+    - semantic_cluster_entropy
+    - repeat_trigram_rate
+  bootstrap_trials: 1500
+  permutation_trials: 4000
+  frontiers:
+    - name: semantic_diversity_vs_repetition
+      x_metric: embedding_pairwise_cosine_distance
+      x_goal: higher
+      y_metric: repeat_trigram_rate
+      y_goal: lower
+conditions:
+  - name: baseline
+    runner: api_completion
+    params:
+      xtc_probability: 0.0
+      xtc_threshold: 0.1
+  - name: xtc_medium
+    runner: api_completion
+    params:
+      xtc_probability: 0.5
+      xtc_threshold: 0.1
+  - name: xtc_strong
+    runner: api_completion
+    params:
+      xtc_probability: 1.0
+      xtc_threshold: 0.1
+  - name: temp_110
+    runner: api_completion
+    params:
+      xtc_probability: 0.0
+      xtc_threshold: 0.1
+      temperature: 1.1
+  - name: top_p_095
+    runner: api_completion
+    params:
+      xtc_probability: 0.0
+      xtc_threshold: 0.1
+      top_p: 0.95
+diagnostics:
+  first_token_xtc: true
+  trace_tokens: 12
+  trace_samples_per_prompt: 1
+  top_logits: 64
+human_eval_pairs:
+  - left: baseline
+    right: xtc_medium
+  - left: xtc_medium
+    right: top_p_095

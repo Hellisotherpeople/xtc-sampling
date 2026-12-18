@@ -1,0 +1,127 @@
+name: prompt_difficulty_v1
+description: >
+  Prompt suite stratified by constraint level to test whether XTC's diversity gains
+  depend on how much head ambiguity the prompt naturally creates.
+prompts:
+  # === CONSTRAINED (factual, specific, low head ambiguity) ===
+  - id: capitals_list
+    tags: [constrained, factual]
+    prompt: >
+      List the capital cities of the five most populous countries in the world.
+
+  - id: periodic_table
+    tags: [constrained, factual]
+    prompt: >
+      Name the noble gases in order of increasing atomic number.
+
+  - id: recipe_steps
+    tags: [constrained, procedural]
+    prompt: >
+      Write the steps to hard-boil an egg, starting from a cold pot of water.
+
+  - id: chronology
+    tags: [constrained, factual]
+    prompt: >
+      List the first five amendments to the US Constitution and what each protects.
+
+  - id: conversion
+    tags: [constrained, technical]
+    prompt: >
+      Explain how to convert Celsius to Fahrenheit, with the formula and one example.
+
+  - id: grammar_rule
+    tags: [constrained, technical]
+    prompt: >
+      Explain the difference between "affect" and "effect" with one example of each.
+
+  - id: directions
+    tags: [constrained, procedural]
+    prompt: >
+      Describe how to tie a bowline knot in numbered steps.
+
+  - id: definition
+    tags: [constrained, factual]
+    prompt: >
+      Define photosynthesis in two sentences suitable for a middle school textbook.
+
+  # === MODERATE (descriptive, some creative latitude) ===
+  - id: autumn_park
+    tags: [moderate, descriptive]
+    prompt: >
+      Describe a public park in mid-autumn just after a rainstorm.
+
+  - id: busy_kitchen
+    tags: [moderate, descriptive]
+    prompt: >
+      Describe the sounds and smells of a busy restaurant kitchen at peak dinner hour.
+
+  - id: old_bookshop
+    tags: [moderate, descriptive]
+    prompt: >
+      Describe walking into a used bookshop that has been open for sixty years.
+
+  - id: night_harbor
+    tags: [moderate, scene]
+    prompt: >
+      Describe a harbor at night from the perspective of someone standing on the dock.
+
+  - id: first_snow
+    tags: [moderate, descriptive]
+    prompt: >
+      Describe the first snowfall of winter in a small mountain town.
+
+  - id: abandoned_factory
+    tags: [moderate, scene]
+    prompt: >
+      Describe the interior of an abandoned textile factory being reclaimed by ivy and birds.
+
+  - id: market_morning
+    tags: [moderate, descriptive]
+    prompt: >
+      Describe an open-air fish market at six in the morning.
+
+  - id: thunderstorm_field
+    tags: [moderate, scene]
+    prompt: >
+      Describe a thunderstorm approaching across flat farmland from the porch of a wooden house.
+
+  # === OPEN (abstract, maximal creative latitude) ===
+  - id: color_of_forgetting
+    tags: [open, abstract]
+    prompt: >
+      Write a paragraph about the color of forgetting.
+
+  - id: gravity_conversation
+    tags: [open, creative]
+    prompt: >
+      Write a short monologue by gravity, explaining why it never lets go.
+
+  - id: silence_museum
+    tags: [open, creative]
+    prompt: >
+      Describe a museum whose only exhibit is silence, and how visitors experience it.
+
+  - id: last_language
+    tags: [open, speculative]
+    prompt: >
+      Imagine the last language ever spoken. Describe what it sounds like and who speaks it.
+
+  - id: dream_cartography
+    tags: [open, abstract]
+    prompt: >
+      Write about a cartographer who maps dreams instead of land.
+
+  - id: unwritten_letter
+    tags: [open, creative]
+    prompt: >
+      Write the opening paragraph of a letter that was never sent, from someone who chose to stay.
+
+  - id: memory_weather
+    tags: [open, abstract]
+    prompt: >
+      Describe what the weather would be like if it were controlled by collective human memory.
+
+  - id: invisible_architecture
+    tags: [open, speculative]
+    prompt: >
+      Write about a city whose most important buildings are invisible and can only be felt.

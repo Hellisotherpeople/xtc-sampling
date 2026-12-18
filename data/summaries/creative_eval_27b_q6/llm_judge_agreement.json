@@ -1,0 +1,132 @@
+{
+  "judges": [
+    "anthropic:claude-haiku-4-5-20251001",
+    "anthropic:claude-sonnet-4-6"
+  ],
+  "per_judge_stats": {
+    "anthropic:claude-haiku-4-5-20251001": {
+      "n_rows": 96,
+      "criteria": {
+        "overall": {
+          "mean": 3.4375,
+          "std": 0.8757437315409876,
+          "n": 96
+        },
+        "creativity": {
+          "mean": 3.8333333333333335,
+          "std": 0.9965217285917831,
+          "n": 96
+        },
+        "coherence": {
+          "mean": 3.6041666666666665,
+          "std": 1.1408984641744222,
+          "n": 96
+        },
+        "fluency": {
+          "mean": 3.8020833333333335,
+          "std": 1.0064354556497346,
+          "n": 96
+        },
+        "repetition": {
+          "mean": 3.0833333333333335,
+          "std": 1.0374916331657278,
+          "n": 96
+        },
+        "lexical": {
+          "mean": 4.114583333333333,
+          "std": 0.8148337211085189,
+          "n": 96
+        },
+        "relevance": {
+          "mean": 4.010416666666667,
+          "std": 1.5308956506096538,
+          "n": 96
+        }
+      }
+    },
+    "anthropic:claude-sonnet-4-6": {
+      "n_rows": 96,
+      "criteria": {
+        "overall": {
+          "mean": 3.3020833333333335,
+          "std": 0.8431067506879277,
+          "n": 96
+        },
+        "creativity": {
+          "mean": 3.8333333333333335,
+          "std": 0.9537935951882998,
+          "n": 96
+        },
+        "coherence": {
+          "mean": 3.5104166666666665,
+          "std": 0.9013276280329787,
+          "n": 96
+        },
+        "fluency": {
+          "mean": 4.041666666666667,
+          "std": 0.6441510347391795,
+          "n": 96
+        },
+        "repetition": {
+          "mean": 3.78125,
+          "std": 1.1199248951752672,
+          "n": 96
+        },
+        "lexical": {
+          "mean": 3.59375,
+          "std": 0.5696878714114716,
+          "n": 96
+        },
+        "relevance": {
+          "mean": 3.5625,
+          "std": 1.2400646824527608,
+          "n": 96
+        }
+      }
+    }
+  },
+  "per_pair": {
+    "anthropic:claude-haiku-4-5-20251001 vs anthropic:claude-sonnet-4-6": {
+      "n_pairs_shared": 96,
+      "pooled_spearman": 0.6038363108045702,
+      "pooled_exact_agreement": 0.5238095238095238,
+      "per_criterion": {
+        "overall": {
+          "spearman": 0.6856223369615541,
+          "exact_agreement": 0.6458333333333334,
+          "n": 96
+        },
+        "creativity": {
+          "spearman": 0.7104644597078384,
+          "exact_agreement": 0.6145833333333334,
+          "n": 96
+        },
+        "coherence": {
+          "spearman": 0.7568893687246264,
+          "exact_agreement": 0.625,
+          "n": 96
+        },
+        "fluency": {
+          "spearman": 0.47689210346752914,
+          "exact_agreement": 0.4166666666666667,
+          "n": 96
+        },
+        "repetition": {
+          "spearman": 0.43666376072467344,
+          "exact_agreement": 0.4583333333333333,
+          "n": 96
+        },
+        "lexical": {
+          "spearman": 0.7006273561166959,
+          "exact_agreement": 0.4583333333333333,
+          "n": 96
+        },
+        "relevance": {
+          "spearman": 0.7999612055039746,
+          "exact_agreement": 0.4479166666666667,
+          "n": 96
+        }
+      }
+    }
+  }
+}

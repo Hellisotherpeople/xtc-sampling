@@ -1,0 +1,47 @@
+name: creative_diversity_full
+description: Broader open-ended diversity sweep for the main XTC claim.
+api_base: http://127.0.0.1:5005
+model_name: gemma-3-27b-it-abliterated-v2.q4_k_m.gguf
+prompt_suite: ../prompt_suites/creative_v1.yaml
+samples_per_prompt: 8
+seed_start: 100
+prompt_seed_stride: 1000
+load_args:
+  gpu_layers: 63
+  ctx_size: 8192
+  threads: 0
+  threads_batch: 0
+  batch_size: 256
+  cache_type: q4_0
+generation_defaults:
+  max_tokens: 160
+  temperature: 1.0
+  top_p: 1.0
+  top_k: 0
+  min_p: 0.02
+  stream: false
+  enable_thinking: false
+conditions:
+  - name: baseline
+    params:
+      xtc_probability: 0.0
+      xtc_threshold: 0.1
+  - name: xtc_light
+    params:
+      xtc_probability: 0.3
+      xtc_threshold: 0.1
+  - name: xtc_medium
+    params:
+      xtc_probability: 0.5
+      xtc_threshold: 0.1
+  - name: xtc_strong
+    params:
+      xtc_probability: 1.0
+      xtc_threshold: 0.1
+diagnostics:
+  first_token_xtc: true
+  top_logits: 50
+human_eval_pairs:
+  - baseline
+  - xtc_medium
+

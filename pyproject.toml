@@ -1,0 +1,25 @@
+[project]
+name = "xtc-lab"
+version = "0.1.0"
+description = "Local experiment harness for XTC studies via text-generation-webui."
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "PyYAML>=6.0.2,<7",
+    "anthropic>=0.40.0",
+]
+
+[project.scripts]
+xtc-lab = "xtc_lab.cli:main"
+
+[tool.uv]
+package = true
+
+[dependency-groups]
+dev = [
+    "matplotlib>=3.10.8",
+    "pandas>=3.0.1",
+    "scipy>=1.17.1",
+    "seaborn>=0.13.2",
+]
+

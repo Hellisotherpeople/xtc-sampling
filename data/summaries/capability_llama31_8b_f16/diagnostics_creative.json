@@ -1,0 +1,115 @@
+{
+  "tag": "llama8b_f16",
+  "task": "creative",
+  "n_prompts": 40,
+  "n_steps": 6896,
+  "topk_returned": 64,
+  "curve": {
+    "0.01": {
+      "activation_rate": 0.7346287703016241,
+      "mean_removed_mass_given_active": 0.8852661149420648,
+      "mean_eligible_size_given_active": 6.6115278326095535,
+      "mean_top1_prob_given_active": 0.5940668356350237,
+      "unconditional_removed_mass": 0.6503419574095852,
+      "n_steps": 6896
+    },
+    "0.02": {
+      "activation_rate": 0.6947505800464037,
+      "mean_removed_mass_given_active": 0.8300254486665701,
+      "mean_eligible_size_given_active": 4.832394072218744,
+      "mean_top1_prob_given_active": 0.5727451267977911,
+      "unconditional_removed_mass": 0.576660661914376,
+      "n_steps": 6896
+    },
+    "0.03": {
+      "activation_rate": 0.6682134570765661,
+      "mean_removed_mass_given_active": 0.7858012720807975,
+      "mean_eligible_size_given_active": 4.020399305555555,
+      "mean_top1_prob_given_active": 0.5587873166065627,
+      "unconditional_removed_mass": 0.525082984592273,
+      "n_steps": 6896
+    },
+    "0.05": {
+      "activation_rate": 0.6164443155452436,
+      "mean_removed_mass_given_active": 0.7084998218906254,
+      "mean_eligible_size_given_active": 3.1976005645730416,
+      "mean_top1_prob_given_active": 0.5349881206779729,
+      "unconditional_removed_mass": 0.4367506877692936,
+      "n_steps": 6896
+    },
+    "0.075": {
+      "activation_rate": 0.5529292343387471,
+      "mean_removed_mass_given_active": 0.6382467800542974,
+      "mean_eligible_size_given_active": 2.708366115919224,
+      "mean_top1_prob_given_active": 0.5145014578986202,
+      "unconditional_removed_mass": 0.35290530341459336,
+      "n_steps": 6896
+    },
+    "0.1": {
+      "activation_rate": 0.4796983758700696,
+      "mean_removed_mass_given_active": 0.591614034832686,
+      "mean_eligible_size_given_active": 2.4573760580411124,
+      "mean_top1_prob_given_active": 0.5010866896346042,
+      "unconditional_removed_mass": 0.28379629165117826,
+      "n_steps": 6896
+    },
+    "0.125": {
+      "activation_rate": 0.4144431554524362,
+      "mean_removed_mass_given_active": 0.5583028263558392,
+      "mean_eligible_size_given_active": 2.2844646606018193,
+      "mean_top1_prob_given_active": 0.49595096507426284,
+      "unconditional_removed_mass": 0.23138478505292753,
+      "n_steps": 6896
+    },
+    "0.15": {
+      "activation_rate": 0.3486078886310905,
+      "mean_removed_mass_given_active": 0.5374810057777016,
+      "mean_eligible_size_given_active": 2.1867720465890184,
+      "mean_top1_prob_given_active": 0.492658362696631,
+      "unconditional_removed_mass": 0.18737011860347952,
+      "n_steps": 6896
+    },
+    "0.2": {
+      "activation_rate": 0.23404872389791184,
+      "mean_removed_mass_given_active": 0.5098320574078612,
+      "mean_eligible_size_given_active": 2.0749690210656753,
+      "mean_top1_prob_given_active": 0.4893749228645267,
+      "unconditional_removed_mass": 0.11932554243855684,
+      "n_steps": 6896
+    },
+    "0.25": {
+      "activation_rate": 0.14704176334106728,
+      "mean_removed_mass_given_active": 0.506946269445373,
+      "mean_eligible_size_given_active": 2.0226824457593686,
+      "mean_top1_prob_given_active": 0.5001067684609944,
+      "unconditional_removed_mass": 0.07454227337842348,
+      "n_steps": 6896
+    },
+    "0.3": {
+      "activation_rate": 0.0843967517401392,
+      "mean_removed_mass_given_active": 0.5165831266336856,
+      "mean_eligible_size_given_active": 2.006872852233677,
+      "mean_top1_prob_given_active": 0.5143611770337052,
+      "unconditional_removed_mass": 0.04359793789164806,
+      "n_steps": 6896
+    },
+    "0.4": {
+      "activation_rate": 0.021026682134570766,
+      "mean_removed_mass_given_active": 0.5132107600611099,
+      "mean_eligible_size_given_active": 2.0,
+      "mean_top1_prob_given_active": 0.5132107600611099,
+      "unconditional_removed_mass": 0.010791119519846425,
+      "n_steps": 6896
+    }
+  },
+  "tau_for_activation": {
+    "0.10": 0.2875462962962963,
+    "0.20": 0.21956666666666666,
+    "0.30": 0.17121518987341772,
+    "0.40": 0.13048458149779735,
+    "0.50": 0.09306930693069307
+  },
+  "mean_top1_prob": 0.7009659484184801,
+  "median_top1_prob": 0.7697311972961155,
+  "frac_steps_top1_over_90pct": 0.3806554524361949
+}

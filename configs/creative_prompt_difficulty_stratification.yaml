@@ -1,0 +1,74 @@
+name: creative_prompt_difficulty_stratification
+description: >
+  Prompt-entropy stratification study. Tests whether XTC's benefit depends on how
+  "constrained" vs "open" the prompt is. Uses 3 prompt categories: highly constrained
+  (specific factual asks), moderately open (scene descriptions), and maximally open
+  (abstract creative). If XTC helps more on open prompts where the model has genuine
+  head ambiguity, this directly supports H2 (activation-conditioned gains) with a
+  more intuitive framing than pure activation-rate bucketing.
+api_base: http://127.0.0.1:5005
+api_mode: llama_server
+model_name: gemma-3-27b-it-abliterated-v2.q4_k_m.gguf
+prompt_suite: ../prompt_suites/prompt_difficulty_v1.yaml
+samples_per_prompt: 5
+seed_start: 95000
+prompt_seed_stride: 1000
+load_args:
+  gpu_layers: 63
+  ctx_size: 8192
+  threads: 0
+  threads_batch: 0
+  batch_size: 256
+  cache_type: q4_0
+generation_defaults:
+  max_tokens: 160
+  temperature: 1.0
+  top_p: 1.0
+  top_k: 0
+  min_p: 0.0
+  typical_p: 1.0
+  repetition_penalty: 1.0
+  stream: false
+  enable_thinking: false
+semantic:
+  enabled: true
+  batch_size: 16
+  cluster_similarity_threshold: 0.85
+analysis:
+  baseline_condition: baseline
+  significance_metrics:
+    - distinct_2
+    - self_bleu_4
+    - embedding_pairwise_cosine_distance
+    - semantic_cluster_entropy
+    - repeat_trigram_rate
+  bootstrap_trials: 2000
+  permutation_trials: 5000
+  frontiers:
+    - name: semantic_diversity_vs_repetition
+      x_metric: embedding_pairwise_cosine_distance
+      x_goal: higher
+      y_metric: repeat_trigram_rate
+      y_goal: lower
+conditions:
+  - name: baseline
+    params:
+      xtc_probability: 0.0
+      xtc_threshold: 0.1
+  - name: xtc_light
+    params:
+      xtc_probability: 0.25
+      xtc_threshold: 0.05
+  - name: xtc_medium
+    params:
+      xtc_probability: 0.5
+      xtc_threshold: 0.1
+  - name: xtc_strong
+    params:
+      xtc_probability: 1.0
+      xtc_threshold: 0.1
+diagnostics:
+  first_token_xtc: true
+  trace_tokens: 16
+  trace_samples_per_prompt: 1
+  top_logits: 64

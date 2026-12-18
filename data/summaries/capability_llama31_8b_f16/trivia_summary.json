@@ -1,0 +1,361 @@
+{
+  "task": "trivia",
+  "tag": "llama8b_f16",
+  "model_path": "/workspace/gguf/llama8b_f16.gguf",
+  "n_items": 500,
+  "samples": 1,
+  "conditions": {
+    "baseline": {
+      "sampler": {
+        "temperature": 1.0,
+        "top_k": 0,
+        "top_p": 1.0,
+        "min_p": 0.0,
+        "typical_p": 1.0,
+        "repeat_penalty": 1.0,
+        "xtc_probability": 0.0,
+        "xtc_threshold": 0.1
+      },
+      "acc": 0.664,
+      "ci95": [
+        0.624,
+        0.706
+      ],
+      "n_items": 500,
+      "gen_seconds": 19.8,
+      "mean_tokens": 3.7,
+      "n_errors": 0,
+      "truncated_rate": 0.0
+    },
+    "xtc_light": {
+      "sampler": {
+        "temperature": 1.0,
+        "top_k": 0,
+        "top_p": 1.0,
+        "min_p": 0.0,
+        "typical_p": 1.0,
+        "repeat_penalty": 1.0,
+        "xtc_probability": 0.25,
+        "xtc_threshold": 0.1
+      },
+      "acc": 0.664,
+      "ci95": [
+        0.624,
+        0.704
+      ],
+      "n_items": 500,
+      "gen_seconds": 18.3,
+      "mean_tokens": 3.732,
+      "n_errors": 0,
+      "paired_delta_vs_baseline": {
+        "mean": 0.0,
+        "ci95": [
+          -0.006,
+          0.006
+        ],
+        "n": 500
+      },
+      "truncated_rate": 0.0
+    },
+    "xtc_medium": {
+      "sampler": {
+        "temperature": 1.0,
+        "top_k": 0,
+        "top_p": 1.0,
+        "min_p": 0.0,
+        "typical_p": 1.0,
+        "repeat_penalty": 1.0,
+        "xtc_probability": 0.5,
+        "xtc_threshold": 0.1
+      },
+      "acc": 0.66,
+      "ci95": [
+        0.62,
+        0.7
+      ],
+      "n_items": 500,
+      "gen_seconds": 17.7,
+      "mean_tokens": 3.692,
+      "n_errors": 0,
+      "paired_delta_vs_baseline": {
+        "mean": -0.004,
+        "ci95": [
+          -0.012,
+          0.002
+        ],
+        "n": 500
+      },
+      "truncated_rate": 0.0
+    },
+    "xtc_strong": {
+      "sampler": {
+        "temperature": 1.0,
+        "top_k": 0,
+        "top_p": 1.0,
+        "min_p": 0.0,
+        "typical_p": 1.0,
+        "repeat_penalty": 1.0,
+        "xtc_probability": 1.0,
+        "xtc_threshold": 0.1
+      },
+      "acc": 0.594,
+      "ci95": [
+        0.552,
+        0.636
+      ],
+      "n_items": 500,
+      "gen_seconds": 39.5,
+      "mean_tokens": 5.328,
+      "n_errors": 0,
+      "paired_delta_vs_baseline": {
+        "mean": -0.07,
+        "ci95": [
+          -0.106,
+          -0.036
+        ],
+        "n": 500
+      },
+      "truncated_rate": 0.022
+    },
+    "temp_1.15": {
+      "sampler": {
+        "temperature": 1.15,
+        "top_k": 0,
+        "top_p": 1.0,
+        "min_p": 0.0,
+        "typical_p": 1.0,
+        "repeat_penalty": 1.0,
+        "xtc_probability": 0.0,
+        "xtc_threshold": 0.1
+      },
+      "acc": 0.642,
+      "ci95": [
+        0.598,
+        0.682
+      ],
+      "n_items": 500,
+      "gen_seconds": 17.9,
+      "mean_tokens": 3.732,
+      "n_errors": 0,
+      "paired_delta_vs_baseline": {
+        "mean": -0.022,
+        "ci95": [
+          -0.042,
+          -0.004
+        ],
+        "n": 500
+      },
+      "truncated_rate": 0.002
+    },
+    "temp_1.3": {
+      "sampler": {
+        "temperature": 1.3,
+        "top_k": 0,
+        "top_p": 1.0,
+        "min_p": 0.0,
+        "typical_p": 1.0,
+        "repeat_penalty": 1.0,
+        "xtc_probability": 0.0,
+        "xtc_threshold": 0.1
+      },
+      "acc": 0.614,
+      "ci95": [
+        0.572,
+        0.654
+      ],
+      "n_items": 500,
+      "gen_seconds": 21.5,
+      "mean_tokens": 4.15,
+      "n_errors": 0,
+      "paired_delta_vs_baseline": {
+        "mean": -0.05,
+        "ci95": [
+          -0.076,
+          -0.026
+        ],
+        "n": 500
+      },
+      "truncated_rate": 0.022
+    },
+    "temp_1.05": {
+      "sampler": {
+        "temperature": 1.05,
+        "top_k": 0,
+        "top_p": 1.0,
+        "min_p": 0.0,
+        "typical_p": 1.0,
+        "repeat_penalty": 1.0,
+        "xtc_probability": 0.0,
+        "xtc_threshold": 0.1
+      },
+      "acc": 0.654,
+      "ci95": [
+        0.612,
+        0.694
+      ],
+      "n_items": 500,
+      "gen_seconds": 21.2,
+      "mean_tokens": 3.78,
+      "n_errors": 0,
+      "paired_delta_vs_baseline": {
+        "mean": -0.01,
+        "ci95": [
+          -0.022,
+          0.002
+        ],
+        "n": 500
+      },
+      "truncated_rate": 0.004
+    },
+    "temp_1.1": {
+      "sampler": {
+        "temperature": 1.1,
+        "top_k": 0,
+        "top_p": 1.0,
+        "min_p": 0.0,
+        "typical_p": 1.0,
+        "repeat_penalty": 1.0,
+        "xtc_probability": 0.0,
+        "xtc_threshold": 0.1
+      },
+      "acc": 0.648,
+      "ci95": [
+        0.606,
+        0.688
+      ],
+      "n_items": 500,
+      "gen_seconds": 19.1,
+      "mean_tokens": 3.786,
+      "n_errors": 0,
+      "paired_delta_vs_baseline": {
+        "mean": -0.016,
+        "ci95": [
+          -0.032,
+          0.0
+        ],
+        "n": 500
+      },
+      "truncated_rate": 0.006
+    },
+    "temp_1.2": {
+      "sampler": {
+        "temperature": 1.2,
+        "top_k": 0,
+        "top_p": 1.0,
+        "min_p": 0.0,
+        "typical_p": 1.0,
+        "repeat_penalty": 1.0,
+        "xtc_probability": 0.0,
+        "xtc_threshold": 0.1
+      },
+      "acc": 0.634,
+      "ci95": [
+        0.59,
+        0.674
+      ],
+      "n_items": 500,
+      "gen_seconds": 18.4,
+      "mean_tokens": 3.902,
+      "n_errors": 0,
+      "paired_delta_vs_baseline": {
+        "mean": -0.03,
+        "ci95": [
+          -0.052,
+          -0.01
+        ],
+        "n": 500
+      },
+      "truncated_rate": 0.008
+    },
+    "xtc_p075_t005": {
+      "sampler": {
+        "temperature": 1.0,
+        "top_k": 0,
+        "top_p": 1.0,
+        "min_p": 0.0,
+        "typical_p": 1.0,
+        "repeat_penalty": 1.0,
+        "xtc_probability": 0.75,
+        "xtc_threshold": 0.05
+      },
+      "acc": 0.51,
+      "ci95": [
+        0.468,
+        0.552
+      ],
+      "n_items": 500,
+      "gen_seconds": 34.6,
+      "mean_tokens": 5.158,
+      "n_errors": 0,
+      "paired_delta_vs_baseline": {
+        "mean": -0.154,
+        "ci95": [
+          -0.192,
+          -0.116
+        ],
+        "n": 500
+      },
+      "truncated_rate": 0.018
+    },
+    "xtc_r0.75_t0.1": {
+      "sampler": {
+        "temperature": 1.0,
+        "top_k": 0,
+        "top_p": 1.0,
+        "min_p": 0.0,
+        "typical_p": 1.0,
+        "repeat_penalty": 1.0,
+        "xtc_probability": 0.75,
+        "xtc_threshold": 0.1
+      },
+      "acc": 0.582,
+      "ci95": [
+        0.54,
+        0.624
+      ],
+      "n_items": 500,
+      "gen_seconds": 32.1,
+      "mean_tokens": 4.642,
+      "n_errors": 0,
+      "paired_delta_vs_baseline": {
+        "mean": -0.082,
+        "ci95": [
+          -0.118,
+          -0.046
+        ],
+        "n": 500
+      },
+      "truncated_rate": 0.008
+    },
+    "xtc_r1_t0.15": {
+      "sampler": {
+        "temperature": 1.0,
+        "top_k": 0,
+        "top_p": 1.0,
+        "min_p": 0.0,
+        "typical_p": 1.0,
+        "repeat_penalty": 1.0,
+        "xtc_probability": 1.0,
+        "xtc_threshold": 0.15
+      },
+      "acc": 0.612,
+      "ci95": [
+        0.57,
+        0.652
+      ],
+      "n_items": 500,
+      "gen_seconds": 36.9,
+      "mean_tokens": 4.906,
+      "n_errors": 0,
+      "paired_delta_vs_baseline": {
+        "mean": -0.052,
+        "ci95": [
+          -0.084,
+          -0.01994999999999982
+        ],
+        "n": 500
+      },
+      "truncated_rate": 0.006
+    }
+  }
+}
